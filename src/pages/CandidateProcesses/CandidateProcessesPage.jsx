@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
 import SearchBar from '../../components/SearchBar/SearchBar'
@@ -6,125 +6,45 @@ import Filters from '../../components/Filters/Filters'
 import ProcessCard from '../../components/ProcessCard/ProcessCard'
 import Pagination from '../../components/Pagination/Pagination'
 import ProcessDetailsModal from '../../components/ProcessDetailsModal/ProcessDetailsModal'
-import { DEFAULT_PAGE_SIZE } from '../../constants/selectionProcessConstants'
-import { getCandidateProcesses } from '../../services/candidateProcessesService'
+import { useCandidateProcesses } from '../../hooks/useCandidateProcesses'
 import './CandidateProcessesPage.css'
 
 /** Candidate selection processes page integrating shared components, grid, pagination, and details modal. */
 export default function CandidateProcessesPage({ onStartExam }) {
-  const [searchInput, setSearchInput] = useState('')
-  const [submittedQuery, setSubmittedQuery] = useState('')
-  const [filters, setFilters] = useState({})
-  const [currentPage, setCurrentPage] = useState(1)
-  const [processes, setProcesses] = useState([])
-  const [totalItems, setTotalItems] = useState(0)
-  const [totalPages, setTotalPages] = useState(1)
-  const [summary, setSummary] = useState({ totalProcesses: 0, availableExams: 0 })
-  const [isLoading, setIsLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState('')
+  const {
+    searchInput,
+    filters,
+    currentPage,
+    processes,
+    totalItems,
+    totalPages,
+    summary,
+    isLoading,
+    errorMessage,
+    hasActiveCriteria,
+    rangeStart,
+    rangeEnd,
+    handleSearchInputChange,
+    handleSearchSubmit,
+    handleFiltersChange,
+    handleResetAll,
+    handleRetry,
+    handlePageChange,
+  } = useCandidateProcesses()
+
   const [selectedProcess, setSelectedProcess] = useState(null)
   const [examNotice, setExamNotice] = useState(null)
-  const [retryToken, setRetryToken] = useState(0)
   const resultsTopRef = useRef(null)
 
-  useEffect(() => {
-    let cancelled = false
+  const handleCloseModal = useCallback(() => {
+    setSelectedProcess(null)
+  }, [])
 
-    async function fetchProcesses() {
-      try {
-        const result = await getCandidateProcesses({
-          query: submittedQuery,
-          filters,
-          page: currentPage,
-          pageSize: DEFAULT_PAGE_SIZE,
-        })
-        if (cancelled) return
-        setProcesses(result.items)
-        setTotalItems(result.totalItems)
-        setTotalPages(result.totalPages)
-        if (result.currentPage !== currentPage) {
-          setCurrentPage(result.currentPage)
-        }
-        setSummary(result.summary)
-        setErrorMessage('')
-      } catch (error) {
-        if (cancelled) return
-        setErrorMessage(
-          error instanceof Error
-            ? error.message
-            : 'Não foi possível carregar os processos seletivos.'
-        )
-      } finally {
-        if (!cancelled) {
-          setIsLoading(false)
-        }
-      }
+  function handlePageSelect(nextPage) {
+    const changed = handlePageChange(nextPage)
+    if (changed) {
+      resultsTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-
-    fetchProcesses()
-
-    return () => {
-      cancelled = true
-    }
-  }, [submittedQuery, filters, currentPage, retryToken])
-
-  const activeFiltersCount = useMemo(
-    () => Object.values(filters).filter(Boolean).length,
-    [filters]
-  )
-
-  const hasActiveCriteria = Boolean(submittedQuery) || activeFiltersCount > 0
-
-  const rangeStart = totalItems === 0 ? 0 : (currentPage - 1) * DEFAULT_PAGE_SIZE + 1
-  const rangeEnd = Math.min(currentPage * DEFAULT_PAGE_SIZE, totalItems)
-
-  function handleSearchInputChange(nextValue) {
-    setSearchInput(nextValue)
-    if (nextValue === '' && submittedQuery !== '') {
-      setIsLoading(true)
-      setErrorMessage('')
-      setCurrentPage(1)
-      setSubmittedQuery('')
-    }
-  }
-
-  function handleSearchSubmit(trimmedQuery) {
-    if (trimmedQuery !== submittedQuery || currentPage !== 1) {
-      setIsLoading(true)
-      setErrorMessage('')
-    }
-    setCurrentPage(1)
-    setSubmittedQuery(trimmedQuery)
-  }
-
-  function handleFiltersChange(nextFilters) {
-    setIsLoading(true)
-    setErrorMessage('')
-    setCurrentPage(1)
-    setFilters(nextFilters)
-  }
-
-  function handleResetAll() {
-    setIsLoading(true)
-    setErrorMessage('')
-    setSearchInput('')
-    setSubmittedQuery('')
-    setFilters({})
-    setCurrentPage(1)
-  }
-
-  function handleRetry() {
-    setIsLoading(true)
-    setErrorMessage('')
-    setRetryToken(prev => prev + 1)
-  }
-
-  function handlePageChange(nextPage) {
-    if (nextPage === currentPage) return
-    setIsLoading(true)
-    setErrorMessage('')
-    setCurrentPage(nextPage)
-    resultsTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   function handleStartExam(process) {
@@ -293,8 +213,9 @@ export default function CandidateProcessesPage({ onStartExam }) {
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onPageChange={handlePageChange}
+                onPageChange={handlePageSelect}
                 disabled={isLoading}
+                ariaLabel="Paginação de processos seletivos"
               />
             )}
           </>
@@ -303,7 +224,7 @@ export default function CandidateProcessesPage({ onStartExam }) {
 
       <ProcessDetailsModal
         process={selectedProcess}
-        onClose={() => setSelectedProcess(null)}
+        onClose={handleCloseModal}
         onStartExam={handleStartExam}
       />
 

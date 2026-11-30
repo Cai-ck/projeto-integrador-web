@@ -17,6 +17,18 @@
   list-style: none;
 }
 
+.mainrh-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 40px;
+  color: var(--mainrh-text-muted, #595959);
+  font-size: 0.875rem;
+  font-weight: 600;
+  user-select: none;
+}
+
 .mainrh-pagination__nav,
 .mainrh-pagination__page {
   display: inline-flex;

@@ -3,7 +3,10 @@ import {
   CANDIDATE_STATUS_CONFIG,
   STAGE_CONTEXT_DESCRIPTIONS,
 } from '../../constants/selectionProcessConstants'
-import { formatCurrencyBRL } from '../../utils/selectionProcessUtils'
+import {
+  formatCurrencyBRL,
+  getExamAvailability,
+} from '../../utils/selectionProcessUtils'
 import ProcessStepper from '../ProcessStepper/ProcessStepper'
 import './ProcessDetailsModal.css'
 
@@ -11,17 +14,23 @@ import './ProcessDetailsModal.css'
 export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
   const titleId = useId()
   const closeButtonRef = useRef(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!process) return undefined
 
+    const previousActiveElement = document.activeElement
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeButtonRef.current?.focus()
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        onClose()
+        onCloseRef.current?.()
       }
     }
 
@@ -29,15 +38,19 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
     return () => {
       document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', handleKeyDown)
+      if (previousActiveElement instanceof HTMLElement) {
+        previousActiveElement.focus()
+      }
     }
-  }, [process, onClose])
+  }, [process])
 
   if (!process) return null
 
   const statusInfo = CANDIDATE_STATUS_CONFIG[process.candidateStatus] ?? CANDIDATE_STATUS_CONFIG.em_analise
-  const isExamStage = process.candidateStatus === 'em_analise' && process.currentStageKey === 'prova'
-  const isExamAvailable = isExamStage && process.exam?.availabilityState === 'available'
-  const isExamPendingRelease = isExamStage && process.exam?.availabilityState === 'pending_release'
+  const {
+    isAvailable: isExamAvailable,
+    isPendingRelease: isExamPendingRelease,
+  } = getExamAvailability(process)
 
   const contextInfo =
     process.candidateStatus === 'aprovado' || process.candidateStatus === 'reprovado'
@@ -139,8 +152,8 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
                     <div className="mainrh-modal__list-block">
                       <h4>Requisitos</h4>
                       <ul>
-                        {process.requirements.map(req => (
-                          <li key={req}>{req}</li>
+                        {process.requirements.map((req, index) => (
+                          <li key={`${index}-${req}`}>{req}</li>
                         ))}
                       </ul>
                     </div>
@@ -150,8 +163,8 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
                     <div className="mainrh-modal__list-block">
                       <h4>Atividades</h4>
                       <ul>
-                        {process.activities.map(act => (
-                          <li key={act}>{act}</li>
+                        {process.activities.map((act, index) => (
+                          <li key={`${index}-${act}`}>{act}</li>
                         ))}
                       </ul>
                     </div>

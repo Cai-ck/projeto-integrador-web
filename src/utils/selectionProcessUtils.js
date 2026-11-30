@@ -19,14 +19,23 @@ export function getStageProgressSummary(stages = [], currentStageKey) {
 
   const currentStepNumber = matchedMeta?.stepNumber ?? 1
   const currentStageLabel = matchedStage?.label ?? matchedMeta?.label ?? PROCESS_STAGES[0].label
-  const completedCount = stages.filter(stage => stage.status === 'completed').length
-  const progressPercent = Math.round((completedCount / totalSteps) * 100)
 
   return {
     currentStepNumber,
     totalSteps,
     currentStageLabel,
-    completedCount,
-    progressPercent,
+  }
+}
+
+export function getExamAvailability(process) {
+  const isExamStage =
+    process?.candidateStatus === 'em_analise' &&
+    process?.currentStageKey === 'prova'
+  const availabilityState = process?.exam?.availabilityState
+
+  return {
+    isExamStage,
+    isAvailable: isExamStage && availabilityState === 'available',
+    isPendingRelease: isExamStage && availabilityState === 'pending_release',
   }
 }

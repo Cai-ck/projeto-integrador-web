@@ -1,4 +1,5 @@
 import { DEFAULT_PAGE_SIZE } from '../constants/selectionProcessConstants'
+import { getExamAvailability } from '../utils/selectionProcessUtils'
 import { CANDIDATE_PROCESSES_MOCK } from './mocks/candidateProcesses.mock'
 
 const USE_MOCK = true
@@ -40,12 +41,7 @@ function adaptProcessFromApi(raw) {
 
 function computeSummary(allProcesses) {
   const totalProcesses = allProcesses.length
-  const availableExams = allProcesses.filter(
-    item =>
-      item.candidateStatus === 'em_analise' &&
-      item.currentStageKey === 'prova' &&
-      item.exam?.availabilityState === 'available'
-  ).length
+  const availableExams = allProcesses.filter(item => getExamAvailability(item).isAvailable).length
 
   return {
     totalProcesses,
@@ -78,8 +74,13 @@ export async function getCandidateProcesses({
   filters = {},
   page = 1,
   pageSize = DEFAULT_PAGE_SIZE,
+  signal,
 } = {}) {
   const safePageSize = Math.max(1, Number(pageSize) || DEFAULT_PAGE_SIZE)
+
+  if (signal?.aborted) {
+    throw new DOMException('A requisição foi cancelada.', 'AbortError')
+  }
 
   if (USE_MOCK) {
     const normalizedList = CANDIDATE_PROCESSES_MOCK.map(adaptProcessFromApi)
@@ -112,13 +113,20 @@ export async function getCandidateProcesses({
   const url = `${API_ENDPOINT}?${params.toString()}`
   const response = await fetch(url, {
     headers: { Accept: 'application/json' },
+    signal,
   })
 
   if (!response.ok) {
     throw new Error(`Erro ao carregar processos seletivos (${response.status}).`)
   }
 
-  const payload = await response.json()
+  let payload
+  try {
+    payload = await response.json()
+  } catch {
+    throw new Error('Resposta inválida do servidor ao carregar os processos seletivos.')
+  }
+
   const rawItems = Array.isArray(payload) ? payload : payload.items ?? []
   const items = rawItems.map(adaptProcessFromApi)
   const totalItems = typeof payload.totalItems === 'number' ? payload.totalItems : items.length

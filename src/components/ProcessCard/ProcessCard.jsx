@@ -4,6 +4,7 @@ import {
 } from '../../constants/selectionProcessConstants'
 import {
   formatCurrencyBRL,
+  getExamAvailability,
   getStageProgressSummary,
 } from '../../utils/selectionProcessUtils'
 import './ProcessCard.css'
@@ -18,15 +19,10 @@ export default function ProcessCard({ process, onSelect }) {
       ? STAGE_STATUS_LABELS.closed
       : STAGE_STATUS_LABELS[currentStageObj?.status ?? 'in_progress']
 
-  const isExamAvailable =
-    process.candidateStatus === 'em_analise' &&
-    process.currentStageKey === 'prova' &&
-    process.exam?.availabilityState === 'available'
-
-  const isExamPendingRelease =
-    process.candidateStatus === 'em_analise' &&
-    process.currentStageKey === 'prova' &&
-    process.exam?.availabilityState === 'pending_release'
+  const {
+    isAvailable: isExamAvailable,
+    isPendingRelease: isExamPendingRelease,
+  } = getExamAvailability(process)
 
   const badgeTone = isExamAvailable ? 'available' : statusInfo.tone
   const badgeLabel = isExamAvailable ? 'Prova disponível' : statusInfo.label
