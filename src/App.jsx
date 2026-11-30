@@ -1,11 +1,19 @@
-import './App.css'
+import { PerfilCandidato } from './pages/PerfilCandidato/PerfilCandidato';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
-function App() {
+export function App() {
   return (
-    <main>
-      <h1>Projeto Integrador Web</h1>
-    </main>
-  )
+    <BrowserRouter>
+      <Routes>
+        {/* Rota da tela PerfilCandidato */}
+        <Route path="/perfil" element={<PerfilCandidato />} />
+        {/* Rota dos zotos*/}
+        
+        {/* Rota fallback (caso acessar caminho inexistente)*/}
+        <Route path="*" element={<Navigate to="/perfil" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

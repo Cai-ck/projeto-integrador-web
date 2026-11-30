@@ -1,0 +1,26 @@
+.mainrh-footer { width: 100%; padding: 36px 24px 20px; background: #E2EEFF; color: #343434; }
+.mainrh-footer__container { width: 100%; max-width: 1072px; margin: 0 auto; }
+.mainrh-footer__top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 40px 64px; padding-bottom: 28px; }
+.mainrh-footer__brand a { display: inline-flex; }
+.mainrh-footer__brand img { display: block; width: 174px; max-width: 100%; height: auto; }
+.mainrh-footer__brand p { margin: 12px 0 0; color: #595959; font-size: .875rem; line-height: 1.5; }
+.mainrh-footer__navigation { display: flex; gap: 56px; flex-wrap: wrap; }
+.mainrh-footer__group h2 { margin: 0 0 12px; color: #153a63; font-size: .875rem; font-weight: 600; }
+.mainrh-footer__group ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.mainrh-footer a { color: inherit; font-size: .875rem; line-height: 1.5; text-decoration: none; }
+.mainrh-footer a:not([aria-label]) { display: inline-flex; align-items: center; min-height: 32px; }
+.mainrh-footer a:hover { color: #234E83; text-decoration: underline; text-underline-offset: 3px; }
+.mainrh-footer a:focus-visible { outline: 3px solid #087ca0; outline-offset: 4px; }
+.mainrh-footer__bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-top: 16px; border-top: 1px solid #bfd1e9; }
+.mainrh-footer__bottom small { color: #595959; font-size: .75rem; line-height: 1.5; }
+.mainrh-footer__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+@media (max-width: 600px) {
+  .mainrh-footer { padding: 26px 20px 20px; }
+  .mainrh-footer__top { flex-direction: column; gap: 26px; }
+  .mainrh-footer__navigation { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .mainrh-footer__group { min-width: 0; }
+  .mainrh-footer__group a { overflow-wrap: anywhere; }
+  .mainrh-footer__bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .mainrh-footer__legal { gap: 4px 20px; }
+}
