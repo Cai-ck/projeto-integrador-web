@@ -1,14 +1,8 @@
-import { TelaProva } from './pages/TelaProva/TelaProva'
-import './App.css'
+import { TelaQuestoes } from './pages/TelaProvaQuest/TelaQuestoes';
+import './App.css';
 
 function App() {
-  function handleIniciarProva() {
-    alert('Iniciando a prova!')
-  }
-
-  return (
-    <TelaProva onIniciarProva={handleIniciarProva} />
-  )
+  return <TelaQuestoes />;
 }
 
-export default App
+export default App;
