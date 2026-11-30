@@ -1,144 +1,257 @@
 import { useState } from "react";
-
-import Header from "./components/Header/Header";
-import Footer from "./components/Footer/Footer";
-
 import "./App.css";
 
-function App() {
-  const [notaTecnica, setNotaTecnica] = useState(4);
-  const [notaExperiencia, setNotaExperiencia] = useState(4);
-  const [notaFormacao, setNotaFormacao] = useState(5);
-  const [observacao, setObservacao] = useState("");
-  const [status, setStatus] = useState("Em análise");
+export default function App() {
+  const [candidatos, setCandidatos] = useState([
+    {
+      id: 1,
+      nome: "João Silva",
+      cargo: "Desenvolvedor Front-End",
+      experiencia: "3 anos",
+      email: "joao@email.com",
+      telefone: "(11) 99999-1111",
+      score: 85,
+      status: "Pendente",
+    },
+    {
+      id: 2,
+      nome: "Maria Souza",
+      cargo: "UX Designer",
+      experiencia: "5 anos",
+      email: "maria@email.com",
+      telefone: "(11) 99999-2222",
+      score: 91,
+      status: "Pendente",
+    },
+    {
+      id: 3,
+      nome: "Carlos Lima",
+      cargo: "Analista de Sistemas",
+      experiencia: "4 anos",
+      email: "carlos@email.com",
+      telefone: "(11) 99999-3333",
+      score: 78,
+      status: "Pendente",
+    },
+  ]);
 
-  const media =
-    (
-      Number(notaTecnica) +
-      Number(notaExperiencia) +
-      Number(notaFormacao)
-    ) / 3;
+  const [selecionado, setSelecionado] = useState(null);
+  const [modalAberto, setModalAberto] = useState(false);
+  const [acao, setAcao] = useState("");
+
+  const abrirModal = (tipo) => {
+    setAcao(tipo);
+    setModalAberto(true);
+  };
+
+  const confirmarAcao = () => {
+    const novoStatus =
+      acao === "aprovar" ? "Aprovado" : "Reprovado";
+
+    const candidatosAtualizados = candidatos.map((candidato) =>
+      candidato.id === selecionado.id
+        ? { ...candidato, status: novoStatus }
+        : candidato
+    );
+
+    setCandidatos(candidatosAtualizados);
+
+    setSelecionado({
+      ...selecionado,
+      status: novoStatus,
+    });
+
+    setModalAberto(false);
+  };
 
   return (
     <div className="app">
-      <Header />
-
-      <main className="avaliacao-container">
-        <div className="titulo-area">
-          <span>ÁREA DO RECRUTADOR</span>
-          <h1>Avaliação de Currículo</h1>
-          <p>
-            Analise as informações do candidato e registre sua avaliação.
-          </p>
+      <header className="topbar">
+        <div className="logo">
+          <h1>
+            MAIN<span>RH</span>
+          </h1>
         </div>
 
-        <div className="conteudo">
-          <section className="card curriculo">
-            <h2>Dados do Candidato</h2>
+        <button className="perfil-btn">
+          Meu perfil
+        </button>
+      </header>
 
-            <div className="info">
-              <strong>Nome:</strong> João Silva
-            </div>
+      <main className="pagina">
+        <p className="subtitulo">
+          ÁREA DO RH
+        </p>
 
-            <div className="info">
-              <strong>Email:</strong> joao@email.com
-            </div>
+        <h2 className="titulo">
+          Avaliação de Currículos
+        </h2>
 
-            <div className="info">
-              <strong>Cargo:</strong> Desenvolvedor Front-end
-            </div>
+        <p className="descricao">
+          Analise os currículos recebidos e
+          aprove ou reprova candidatos para
+          as próximas etapas do processo.
+        </p>
 
-            <div className="info">
-              <strong>Experiência:</strong> 3 anos
-            </div>
+        <div className="layout">
+          <aside className="candidatos">
+            <h3>Candidatos</h3>
 
-            <div className="info">
-              <strong>Formação:</strong> ADS - SENAC
-            </div>
-
-            <div className="info">
-              <strong>Competências:</strong>
-              React, JavaScript, CSS, Git e Figma
-            </div>
-          </section>
-
-          <section className="card avaliacao">
-            <h2>Avaliação</h2>
-
-            <label>
-              Conhecimento Técnico
-              <input
-                type="range"
-                min="1"
-                max="5"
-                value={notaTecnica}
-                onChange={(e) => setNotaTecnica(e.target.value)}
-              />
-              <span>{notaTecnica}/5</span>
-            </label>
-
-            <label>
-              Experiência Profissional
-              <input
-                type="range"
-                min="1"
-                max="5"
-                value={notaExperiencia}
-                onChange={(e) => setNotaExperiencia(e.target.value)}
-              />
-              <span>{notaExperiencia}/5</span>
-            </label>
-
-            <label>
-              Formação Acadêmica
-              <input
-                type="range"
-                min="1"
-                max="5"
-                value={notaFormacao}
-                onChange={(e) => setNotaFormacao(e.target.value)}
-              />
-              <span>{notaFormacao}/5</span>
-            </label>
-
-            <label>
-              Observações
-              <textarea
-                rows="6"
-                placeholder="Digite observações sobre o candidato..."
-                value={observacao}
-                onChange={(e) => setObservacao(e.target.value)}
-              />
-            </label>
-
-            <label>
-              Status
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
+            {candidatos.map((candidato) => (
+              <div
+                key={candidato.id}
+                className={`card ${
+                  selecionado?.id === candidato.id
+                    ? "ativo"
+                    : ""
+                }`}
+                onClick={() =>
+                  setSelecionado(candidato)
+                }
               >
-                <option>Em análise</option>
-                <option>Aprovado</option>
-                <option>Banco de Talentos</option>
-                <option>Reprovado</option>
-              </select>
-            </label>
+                <h4>{candidato.nome}</h4>
 
-            <div className="resultado">
-              <h3>Média Final</h3>
-              <span>{media.toFixed(1)}</span>
-            </div>
+                <p>{candidato.cargo}</p>
 
-            <button className="btn-salvar">
-              Salvar Avaliação
-            </button>
+                <span
+                  className={`status ${
+                    candidato.status === "Aprovado"
+                      ? "aprovado"
+                      : candidato.status ===
+                        "Reprovado"
+                      ? "reprovado"
+                      : "pendente"
+                  }`}
+                >
+                  {candidato.status}
+                </span>
+              </div>
+            ))}
+          </aside>
+
+          <section className="detalhes">
+            {selecionado ? (
+              <>
+                <h2>Detalhes do Candidato</h2>
+
+                <div className="info">
+                  <p>
+                    <strong>Nome:</strong>{" "}
+                    {selecionado.nome}
+                  </p>
+
+                  <p>
+                    <strong>Cargo:</strong>{" "}
+                    {selecionado.cargo}
+                  </p>
+
+                  <p>
+                    <strong>Experiência:</strong>{" "}
+                    {selecionado.experiencia}
+                  </p>
+
+                  <p>
+                    <strong>E-mail:</strong>{" "}
+                    {selecionado.email}
+                  </p>
+
+                  <p>
+                    <strong>Telefone:</strong>{" "}
+                    {selecionado.telefone}
+                  </p>
+
+                  <p>
+                    <strong>Score:</strong>{" "}
+                    {selecionado.score}%
+                  </p>
+
+                  <p>
+                    <strong>Status:</strong>{" "}
+                    {selecionado.status}
+                  </p>
+                </div>
+
+                <div className="acoes">
+                  <button
+                    className="btn-aprovar"
+                    onClick={() =>
+                      abrirModal("aprovar")
+                    }
+                  >
+                    Aprovar
+                  </button>
+
+                  <button
+                    className="btn-reprovar"
+                    onClick={() =>
+                      abrirModal("reprovar")
+                    }
+                  >
+                    Reprovar
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="sem-selecao">
+                <h2>
+                  Selecione um candidato
+                </h2>
+
+                <p>
+                  Clique em um candidato da
+                  lista para visualizar os
+                  detalhes.
+                </p>
+              </div>
+            )}
           </section>
         </div>
       </main>
 
-      <Footer />
+      {modalAberto && (
+        <div className="overlay">
+          <div className="modal">
+            <h2>
+              {acao === "aprovar"
+                ? "Confirmar Aprovação"
+                : "Confirmar Reprovação"}
+            </h2>
+
+            <p>
+              Deseja realmente
+              {" "}
+              {acao === "aprovar"
+                ? "aprovar"
+                : "reprovar"}
+              {" "}
+              o candidato
+              {" "}
+              <strong>
+                {selecionado.nome}
+              </strong>
+              ?
+            </p>
+
+            <div className="modal-botoes">
+              <button
+                className="btn-cancelar"
+                onClick={() =>
+                  setModalAberto(false)
+                }
+              >
+                Cancelar
+              </button>
+
+              <button
+                className="btn-confirmar"
+                onClick={confirmarAcao}
+              >
+                Confirmar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-
-export default App;
