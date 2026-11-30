@@ -1,17 +1,11 @@
 import React from 'react';
+import Header from '../../components/Header/Header';
 import './TelaProva.css';
-import logoMainRH from '../../assets/mainrh-logo.png';
 
-export function TelaProva({ onIniciarProva }) {
+export function TelaProva({ onIniciarProva, onVoltar }) {
   return (
     <div className="tela-prova-container">
-      <header className="tela-prova-header">
-        <img 
-          src={logoMainRH} 
-          alt="Logo MainRH" 
-          className="tela-prova-logo" 
-        />
-      </header>
+      <Header />
 
       <main className="tela-prova-main">
         <section className="aviso-card" aria-labelledby="titulo-aviso">
@@ -48,8 +42,15 @@ export function TelaProva({ onIniciarProva }) {
             </div>
           </div>
 
-          {/* Botão de ação */}
           <div className="aviso-acoes">
+            <button 
+              type="button" 
+              className="btn-voltar"
+              onClick={onVoltar}
+            >
+              Voltar
+            </button>
+
             <button 
               type="button" 
               className="btn-iniciar-prova"

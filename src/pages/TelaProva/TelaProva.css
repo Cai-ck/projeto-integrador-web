@@ -7,20 +7,6 @@
   color: #1e1e1e;
 }
 
-.tela-prova-header {
-  width: 100%;
-  background-color: #E2EEFF;
-  padding: 16px 48px;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-}
-
-.tela-prova-logo {
-  height: 36px;
-  object-fit: contain;
-}
-
 .tela-prova-main {
   flex: 1;
   display: flex;
@@ -30,11 +16,12 @@
 }
 
 .aviso-card {
-  background-color: #d9d9d9;
+  background-color: transparent;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
   width: 100%;
   max-width: 780px;
   padding: 48px 64px;
-  border-radius: 4px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -75,34 +62,44 @@
   margin-top: 36px;
   display: flex;
   justify-content: center;
+  gap: 16px;
 }
 
+.btn-voltar,
 .btn-iniciar-prova {
-  background-color: #2b2b2b;
+  background-color: #234E83;
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  padding: 12px 32px;
+  padding: 12px 24px;
+  min-width: 160px;
+  text-align: center;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
+.btn-voltar:hover,
 .btn-iniciar-prova:hover {
-  background-color: #444444;
+  background-color: #234E83;
 }
 
 @media (max-width: 600px) {
-  .tela-prova-header {
-    padding: 16px 24px;
-  }
-
   .aviso-card {
     padding: 32px 24px;
   }
 
   .aviso-recuo {
     padding-left: 16px;
+  }
+
+  .aviso-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .btn-voltar,
+  .btn-iniciar-prova {
+    width: 100%;
   }
 }
