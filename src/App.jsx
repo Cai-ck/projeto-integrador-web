@@ -1,3 +1,19 @@
+import { TelaProva } from './pages/TelaProva/TelaProva'
+import './App.css'
+
+function App() {
+  function handleIniciarProva() {
+    alert('Iniciando a prova!')
+  }
+
+  return (
+    <TelaProva onIniciarProva={handleIniciarProva} />
+  )
+}
+
+export default App
+
+/* --- CÓDIGO TEMPORÁRIO ORIGINAL DE TESTE DOS COMPONENTES (NÃO APAGAR) ---
 import { useState } from 'react'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
@@ -27,7 +43,6 @@ function App() {
         onRegister={() => setMessage('Cadastrar: ação aguardando integração com a página de cadastro.')}
       />
       <main className="component-test__main">
-        {/* Texto temporário para testar os componentes; substituir na integração da página definitiva. */}
         <h1>Encontre sua próxima oportunidade</h1>
         <p className="component-test__description">Teste temporário dos componentes compartilhados do MainRH.</p>
         <div className="component-test__search">
@@ -44,3 +59,4 @@ function App() {
 }
 
 export default App
+*/
