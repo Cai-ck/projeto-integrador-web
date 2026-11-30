@@ -1,0 +1,231 @@
+.mainrh-process-card {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--mainrh-border, #c4d6ed);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(31, 53, 80, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.mainrh-process-card:hover {
+  border-color: var(--mainrh-blue, #234E83);
+  box-shadow: 0 8px 20px rgba(31, 53, 80, 0.09);
+  transform: translateY(-2px);
+}
+
+.mainrh-process-card--highlight {
+  border-color: var(--mainrh-teal, #0DB190);
+}
+
+.mainrh-process-card--highlight:hover {
+  border-color: var(--mainrh-teal-dark, #098a70);
+}
+
+.mainrh-process-card__trigger {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mainrh-process-card__trigger:focus-visible {
+  outline: 3px solid var(--mainrh-focus, #087ca0);
+  outline-offset: 2px;
+}
+
+.mainrh-process-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mainrh-process-card__period {
+  color: var(--mainrh-text-muted, #595959);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mainrh-process-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mainrh-process-card__badge--info {
+  background: var(--mainrh-surface, #E2EEFF);
+  color: var(--mainrh-blue, #234E83);
+}
+
+.mainrh-process-card__badge--available,
+.mainrh-process-card__badge--success {
+  background: var(--mainrh-teal-soft, #e6f9f5);
+  color: var(--mainrh-teal-dark, #098a70);
+}
+
+.mainrh-process-card__badge--danger {
+  background: #fdeaea;
+  color: #a62b2b;
+}
+
+.mainrh-process-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mainrh-process-card__title {
+  margin: 0;
+  color: var(--mainrh-navy, #1F3550);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mainrh-process-card__process-name {
+  margin: 0;
+  color: var(--mainrh-text-muted, #595959);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.mainrh-process-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mainrh-process-card__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--mainrh-border-soft, #d9e4f2);
+  border-radius: 6px;
+  background: var(--mainrh-surface-soft, #f8fbff);
+  color: var(--mainrh-navy, #1F3550);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mainrh-process-card__meta {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--mainrh-surface-soft, #f8fbff);
+}
+
+.mainrh-process-card__meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+}
+
+.mainrh-process-card__meta-row dt {
+  color: var(--mainrh-text-muted, #595959);
+}
+
+.mainrh-process-card__meta-row dd {
+  margin: 0;
+  color: var(--mainrh-navy, #1F3550);
+  font-weight: 600;
+  text-align: right;
+}
+
+.mainrh-process-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.mainrh-process-card__progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.mainrh-process-card__stage-label {
+  color: var(--mainrh-navy, #1F3550);
+  font-weight: 600;
+}
+
+.mainrh-process-card__stage-state {
+  color: var(--mainrh-text-muted, #595959);
+}
+
+.mainrh-process-card__segments {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mainrh-process-card__segment {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mainrh-border-soft, #d9e4f2);
+}
+
+.mainrh-process-card__segment--completed {
+  background: var(--mainrh-teal, #0DB190);
+}
+
+.mainrh-process-card__segment--in_progress {
+  background: var(--mainrh-blue, #234E83);
+}
+
+.mainrh-process-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mainrh-border-soft, #d9e4f2);
+}
+
+.mainrh-process-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mainrh-blue, #234E83);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mainrh-process-card__cta--exam {
+  color: var(--mainrh-teal-dark, #098a70);
+}
+
+.mainrh-process-card__cta--pending {
+  color: var(--mainrh-text-muted, #595959);
+  font-size: 0.8125rem;
+}
+
+.mainrh-process-card__arrow {
+  flex-shrink: 0;
+  color: var(--mainrh-blue, #234E83);
+  transition: transform 0.2s ease;
+}
+
+.mainrh-process-card:hover .mainrh-process-card__arrow {
+  transform: translateX(3px);
+}
