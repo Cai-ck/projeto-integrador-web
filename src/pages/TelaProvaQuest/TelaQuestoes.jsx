@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from '../../components/Header/Header';
 import './TelaQuestoes.css';
 
@@ -15,25 +15,60 @@ const QUESTOES_EXEMPLO = Array.from({ length: 12 }, (_, i) => ({
   ],
 }));
 
+const TEMPO_TOTAL_SEGUNDOS = 60 * 60; // 1 hora = 3600 segundos
+
+function formatarTempo(segundosTotais) {
+  const horas = Math.floor(segundosTotais / 3600);
+  const minutos = Math.floor((segundosTotais % 3600) / 60);
+  const segundos = segundosTotais % 60;
+
+  return [horas, minutos, segundos]
+    .map((unidade) => String(unidade).padStart(2, '0'))
+    .join(':');
+}
+
 export function TelaQuestoes({ onEnviarProva }) {
   const [indiceAtual, setIndiceAtual] = useState(0);
   const [respostas, setRespostas] = useState({});
   const [visitadas, setVisitadas] = useState({ 1: true });
   const [tentouEnviarIncompleto, setTentouEnviarIncompleto] = useState(false);
   const [mostrarModalConfirmacao, setMostrarModalConfirmacao] = useState(false);
+  const [tempoRestante, setTempoRestante] = useState(TEMPO_TOTAL_SEGUNDOS);
+  const [provaFinalizada, setProvaFinalizada] = useState(false);
 
   const totalQuestoes = QUESTOES_EXEMPLO.length;
   const questaoAtual = QUESTOES_EXEMPLO[indiceAtual];
   const progressoPercentual = ((indiceAtual + 1) / totalQuestoes) * 100;
   const ehUltimaQuestao = indiceAtual === totalQuestoes - 1;
+  const tempoCritico = tempoRestante <= 300; 
 
-  // Conta quantas questões ainda estão sem resposta
   const qtdEmBranco = QUESTOES_EXEMPLO.filter((q) => !respostas[q.id]).length;
+
+  useEffect(() => {
+    if (provaFinalizada) return;
+
+    const intervalo = setInterval(() => {
+      setTempoRestante((prev) => {
+        if (prev <= 1) {
+          clearInterval(intervalo);
+          setProvaFinalizada(true);
+          if (onEnviarProva) {
+            onEnviarProva(respostas);
+          } else {
+            console.log('Tempo esgotado! Prova enviada automaticamente:', respostas);
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(intervalo);
+  }, [provaFinalizada, onEnviarProva, respostas]);
 
   const navegarParaQuestao = (novoIndice) => {
     if (novoIndice < 0 || novoIndice >= totalQuestoes) return;
 
-    // Marca a questão atual e a de destino como visitadas
     const idAtual = QUESTOES_EXEMPLO[indiceAtual].id;
     const idDestino = QUESTOES_EXEMPLO[novoIndice].id;
 
@@ -53,7 +88,6 @@ export function TelaQuestoes({ onEnviarProva }) {
     };
     setRespostas(novasRespostas);
 
-    // Se todas foram respondidas, remove o aviso de erro automaticamente
     const aindaFaltaAlguma = QUESTOES_EXEMPLO.some((q) => !novasRespostas[q.id]);
     if (!aindaFaltaAlguma) {
       setTentouEnviarIncompleto(false);
@@ -84,6 +118,7 @@ export function TelaQuestoes({ onEnviarProva }) {
 
   const confirmarEnvio = () => {
     setMostrarModalConfirmacao(false);
+    setProvaFinalizada(true);
     if (onEnviarProva) {
       onEnviarProva(respostas);
     } else {
@@ -96,9 +131,7 @@ export function TelaQuestoes({ onEnviarProva }) {
       <Header />
 
       <main className="tela-questoes-main">
-        {/* Card Principal da Questão (Subtela da esquerda) */}
         <section className="questao-card" aria-labelledby="titulo-questao">
-          {/* Barra de Progresso */}
           <div className="progresso-trilha">
             <div
               className="progresso-preenchimento"
@@ -106,7 +139,6 @@ export function TelaQuestoes({ onEnviarProva }) {
             />
           </div>
 
-          {/* Alerta quando tenta enviar com questões em branco */}
           {tentouEnviarIncompleto && qtdEmBranco > 0 && (
             <div className="alerta-incompleto" role="alert">
               Atenção: você ainda possui <strong>{qtdEmBranco}</strong>{' '}
@@ -115,7 +147,6 @@ export function TelaQuestoes({ onEnviarProva }) {
             </div>
           )}
 
-          {/* Cabeçalho da Questão */}
           <div className="questao-cabecalho">
             <h1 id="titulo-questao" className="questao-titulo">
               Questão {questaoAtual.id} de {totalQuestoes}
@@ -123,7 +154,6 @@ export function TelaQuestoes({ onEnviarProva }) {
             <p className="questao-descricao">{questaoAtual.descricao}</p>
           </div>
 
-          {/* Lista de Alternativas (A até E) */}
           <div className="alternativas-lista">
             {questaoAtual.alternativas.map((alt) => {
               const selecionada = respostas[questaoAtual.id] === alt.letra;
@@ -142,7 +172,6 @@ export function TelaQuestoes({ onEnviarProva }) {
             })}
           </div>
 
-          {/* Rodapé de Navegação */}
           <div className="questao-rodape">
             <button
               type="button"
@@ -189,57 +218,64 @@ export function TelaQuestoes({ onEnviarProva }) {
           </div>
         </section>
 
-        {/* Painel Lateral "Questionário" (Gabarito / Mapa de Questões) */}
-        <aside className="questionario-card" aria-labelledby="titulo-questionario">
-          <h2 id="titulo-questionario" className="questionario-titulo">
-            Questionário
-          </h2>
-
-          <div className="questionario-grid">
-            {QUESTOES_EXEMPLO.map((q, index) => {
-              const estaAtual = index === indiceAtual;
-              const foiRespondida = Boolean(respostas[q.id]);
-              const foiVisitadaSemResponder =
-                !foiRespondida && Boolean(visitadas[q.id]) && !estaAtual;
-
-              // Define a classe de status da bolinha no gabarito
-              let statusClasse = '';
-              if (foiRespondida) {
-                statusClasse = 'respondida'; // Verde
-              } else if (tentouEnviarIncompleto) {
-                statusClasse = 'pendente-erro'; // Vermelha após tentar enviar em branco
-              } else if (foiVisitadaSemResponder) {
-                statusClasse = 'pulada'; // Amarela se passou reto sem responder
-              }
-
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  title={`Ir para a questão ${q.id}`}
-                  aria-label={`Questão ${q.id}${
-                    foiRespondida
-                      ? ' (respondida)'
-                      : tentouEnviarIncompleto
-                      ? ' (não respondida)'
-                      : foiVisitadaSemResponder
-                      ? ' (pulada)'
-                      : ''
-                  }`}
-                  className={`questionario-bolinha ${statusClasse} ${
-                    estaAtual ? 'atual' : ''
-                  }`}
-                  onClick={() => navegarParaQuestao(index)}
-                >
-                  {q.id}
-                </button>
-              );
-            })}
+        <div className="coluna-lateral-direita">
+          <div
+            className={`cronometro-card ${tempoCritico ? 'critico' : ''}`}
+            aria-live="polite"
+          >
+            <h2 className="cronometro-titulo">Cronômetro</h2>
+            <p className="cronometro-tempo">{formatarTempo(tempoRestante)}</p>
           </div>
-        </aside>
+
+          <aside className="questionario-card" aria-labelledby="titulo-questionario">
+            <h2 id="titulo-questionario" className="questionario-titulo">
+              Questionário
+            </h2>
+
+            <div className="questionario-grid">
+              {QUESTOES_EXEMPLO.map((q, index) => {
+                const estaAtual = index === indiceAtual;
+                const foiRespondida = Boolean(respostas[q.id]);
+                const foiVisitadaSemResponder =
+                  !foiRespondida && Boolean(visitadas[q.id]) && !estaAtual;
+
+                let statusClasse = '';
+                if (foiRespondida) {
+                  statusClasse = 'respondida';
+                } else if (tentouEnviarIncompleto) {
+                  statusClasse = 'pendente-erro';
+                } else if (foiVisitadaSemResponder) {
+                  statusClasse = 'pulada';
+                }
+
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    title={`Ir para a questão ${q.id}`}
+                    aria-label={`Questão ${q.id}${
+                      foiRespondida
+                        ? ' (respondida)'
+                        : tentouEnviarIncompleto
+                        ? ' (não respondida)'
+                        : foiVisitadaSemResponder
+                        ? ' (pulada)'
+                        : ''
+                    }`}
+                    className={`questionario-bolinha ${statusClasse} ${
+                      estaAtual ? 'atual' : ''
+                    }`}
+                    onClick={() => navegarParaQuestao(index)}
+                  >
+                    {q.id}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+        </div>
       </main>
 
-      {/* Caixinha (Modal) de Confirmação de Envio */}
       {mostrarModalConfirmacao && (
         <div
           className="modal-overlay"
