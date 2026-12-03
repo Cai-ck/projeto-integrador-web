@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Header from '../../components/Header/Header';
 import './TelaQuestoes.css';
 
-// Dados simulados para testar a navegação e seleção
 const QUESTOES_EXEMPLO = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,
   descricao: 'Descrição da questão:',
@@ -33,16 +32,23 @@ export function TelaQuestoes({ onEnviarProva }) {
   const [visitadas, setVisitadas] = useState({ 1: true });
   const [tentouEnviarIncompleto, setTentouEnviarIncompleto] = useState(false);
   const [mostrarModalConfirmacao, setMostrarModalConfirmacao] = useState(false);
+  const [mostrarModalTempoEsgotado, setMostrarModalTempoEsgotado] = useState(false);
   const [tempoRestante, setTempoRestante] = useState(TEMPO_TOTAL_SEGUNDOS);
   const [provaFinalizada, setProvaFinalizada] = useState(false);
 
+  const respostasRef = useRef(respostas);
+  useEffect(() => {
+    respostasRef.current = respostas;
+  }, [respostas]);
+
   const totalQuestoes = QUESTOES_EXEMPLO.length;
   const questaoAtual = QUESTOES_EXEMPLO[indiceAtual];
-  const progressoPercentual = ((indiceAtual + 1) / totalQuestoes) * 100;
+  const qtdRespondidas = QUESTOES_EXEMPLO.filter((q) => Boolean(respostas[q.id])).length;
+  const progressoPercentual = (qtdRespondidas / totalQuestoes) * 100;
   const ehUltimaQuestao = indiceAtual === totalQuestoes - 1;
-  const tempoCritico = tempoRestante <= 300; 
+  const tempoCritico = tempoRestante <= 300; // Últimos 5 minutos
 
-  const qtdEmBranco = QUESTOES_EXEMPLO.filter((q) => !respostas[q.id]).length;
+  const qtdEmBranco = totalQuestoes - qtdRespondidas;
 
   useEffect(() => {
     if (provaFinalizada) return;
@@ -52,10 +58,16 @@ export function TelaQuestoes({ onEnviarProva }) {
         if (prev <= 1) {
           clearInterval(intervalo);
           setProvaFinalizada(true);
+          setMostrarModalConfirmacao(false);
+          setMostrarModalTempoEsgotado(true);
+
           if (onEnviarProva) {
-            onEnviarProva(respostas);
+            onEnviarProva(respostasRef.current);
           } else {
-            console.log('Tempo esgotado! Prova enviada automaticamente:', respostas);
+            console.log(
+              'Tempo esgotado! Prova enviada automaticamente do jeito que está:',
+              respostasRef.current
+            );
           }
           return 0;
         }
@@ -64,10 +76,10 @@ export function TelaQuestoes({ onEnviarProva }) {
     }, 1000);
 
     return () => clearInterval(intervalo);
-  }, [provaFinalizada, onEnviarProva, respostas]);
+  }, [provaFinalizada, onEnviarProva]);
 
   const navegarParaQuestao = (novoIndice) => {
-    if (novoIndice < 0 || novoIndice >= totalQuestoes) return;
+    if (provaFinalizada || novoIndice < 0 || novoIndice >= totalQuestoes) return;
 
     const idAtual = QUESTOES_EXEMPLO[indiceAtual].id;
     const idDestino = QUESTOES_EXEMPLO[novoIndice].id;
@@ -82,6 +94,8 @@ export function TelaQuestoes({ onEnviarProva }) {
   };
 
   const selecionarAlternativa = (letra) => {
+    if (provaFinalizada) return;
+
     const novasRespostas = {
       ...respostas,
       [questaoAtual.id]: letra,
@@ -103,6 +117,8 @@ export function TelaQuestoes({ onEnviarProva }) {
   };
 
   const handleClicarEnviar = () => {
+    if (provaFinalizada) return;
+
     if (qtdEmBranco > 0) {
       setTentouEnviarIncompleto(true);
       return;
@@ -126,6 +142,10 @@ export function TelaQuestoes({ onEnviarProva }) {
     }
   };
 
+  const fecharModalTempoEsgotado = () => {
+    setMostrarModalTempoEsgotado(false);
+  };
+
   return (
     <div className="tela-questoes-container">
       <Header />
@@ -139,7 +159,7 @@ export function TelaQuestoes({ onEnviarProva }) {
             />
           </div>
 
-          {tentouEnviarIncompleto && qtdEmBranco > 0 && (
+          {tentouEnviarIncompleto && qtdEmBranco > 0 && !provaFinalizada && (
             <div className="alerta-incompleto" role="alert">
               Atenção: você ainda possui <strong>{qtdEmBranco}</strong>{' '}
               {qtdEmBranco === 1 ? 'questão em branco' : 'questões em branco'}.
@@ -162,6 +182,7 @@ export function TelaQuestoes({ onEnviarProva }) {
                 <button
                   key={alt.letra}
                   type="button"
+                  disabled={provaFinalizada}
                   className={`alternativa-item ${selecionada ? 'selecionada' : ''}`}
                   onClick={() => selecionarAlternativa(alt.letra)}
                 >
@@ -177,7 +198,7 @@ export function TelaQuestoes({ onEnviarProva }) {
               type="button"
               className="btn-navegacao"
               onClick={irParaAnterior}
-              disabled={indiceAtual === 0}
+              disabled={indiceAtual === 0 || provaFinalizada}
             >
               <span className="seta-icone">←</span>
               <span>Anterior</span>
@@ -202,6 +223,7 @@ export function TelaQuestoes({ onEnviarProva }) {
                 type="button"
                 className="btn-enviar-prova"
                 onClick={handleClicarEnviar}
+                disabled={provaFinalizada}
               >
                 Enviar
               </button>
@@ -210,6 +232,7 @@ export function TelaQuestoes({ onEnviarProva }) {
                 type="button"
                 className="btn-navegacao"
                 onClick={irParaProxima}
+                disabled={provaFinalizada}
               >
                 <span className="seta-icone">→</span>
                 <span>Próxima</span>
@@ -252,6 +275,7 @@ export function TelaQuestoes({ onEnviarProva }) {
                   <button
                     key={q.id}
                     type="button"
+                    disabled={provaFinalizada}
                     title={`Ir para a questão ${q.id}`}
                     aria-label={`Questão ${q.id}${
                       foiRespondida
@@ -302,6 +326,34 @@ export function TelaQuestoes({ onEnviarProva }) {
                 onClick={confirmarEnvio}
               >
                 Confirmar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {mostrarModalTempoEsgotado && (
+        <div
+          className="modal-overlay"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="modal-tempo-titulo"
+        >
+          <div className="modal-box modal-tempo-esgotado">
+            <h3 id="modal-tempo-titulo" className="modal-tempo-titulo">
+              Tempo esgotado!
+            </h3>
+            <p className="modal-mensagem">
+              O seu tempo de prova terminou e suas respostas foram enviadas automaticamente do jeito que estão.
+            </p>
+
+            <div className="modal-acoes">
+              <button
+                type="button"
+                className="btn-modal-confirmar"
+                onClick={fecharModalTempoEsgotado}
+              >
+                Entendi
               </button>
             </div>
           </div>

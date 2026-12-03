@@ -20,6 +20,7 @@
   box-sizing: border-box;
 }
 
+/* Card da Questão */
 .questao-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -33,6 +34,7 @@
   box-sizing: border-box;
 }
 
+/* Barra de Progresso */
 .progresso-trilha {
   width: 100%;
   height: 10px;
@@ -49,6 +51,7 @@
   transition: width 0.3s ease;
 }
 
+/* Alerta de Questões em Branco */
 .alerta-incompleto {
   background-color: #fef2f2;
   border: 1px solid #fecaca;
@@ -61,6 +64,7 @@
   margin-bottom: 20px;
 }
 
+/* Títulos */
 .questao-cabecalho {
   margin-bottom: 24px;
 }
@@ -80,6 +84,7 @@
   color: #475569;
 }
 
+/* Alternativas */
 .alternativas-lista {
   display: flex;
   flex-direction: column;
@@ -100,15 +105,20 @@
   transition: all 0.2s ease;
 }
 
-.alternativa-item:hover {
+.alternativa-item:hover:not(:disabled) {
   border-color: #234E83;
   background-color: #f0f6ff;
   transform: translateY(-1px);
 }
 
-.alternativa-item:hover .alternativa-letra {
+.alternativa-item:hover:not(:disabled) .alternativa-letra {
   background-color: #dbeafe;
   color: #234E83;
+}
+
+.alternativa-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
 }
 
 .alternativa-item.selecionada {
@@ -143,6 +153,7 @@
   font-weight: 500;
 }
 
+/* Rodapé de Navegação */
 .questao-rodape {
   margin-top: 28px;
   padding-top: 18px;
@@ -182,6 +193,7 @@
   line-height: 1;
 }
 
+/* Botão Enviar */
 .btn-enviar-prova {
   background-color: #234E83; 
   color: #ffffff;
@@ -194,8 +206,13 @@
   transition: background-color 0.2s ease;
 }
 
-.btn-enviar-prova:hover {
+.btn-enviar-prova:hover:not(:disabled) {
   background-color: #183A64;
+}
+
+.btn-enviar-prova:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .paginacao-centro {
@@ -229,6 +246,7 @@
   color: #64748b;
 }
 
+/* Coluna Lateral Direita (Cronômetro + Questionário) */
 .coluna-lateral-direita {
   display: flex;
   flex-direction: column;
@@ -237,6 +255,7 @@
   flex-shrink: 0;
 }
 
+/* Card do Cronômetro */
 .cronometro-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -273,6 +292,7 @@
   padding-top: 2px;
 }
 
+/* Alerta visual nos últimos 5 minutos */
 .cronometro-card.critico {
   background-color: #fef2f2;
   border-color: #fecaca;
@@ -283,6 +303,7 @@
   color: #dc2626;
 }
 
+/* Painel Lateral: Questionário */
 .questionario-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -327,9 +348,13 @@
   transition: all 0.2s ease;
 }
 
-.questionario-bolinha:hover {
+.questionario-bolinha:hover:not(:disabled) {
   border-color: #234E83;
   transform: scale(1.06);
+}
+
+.questionario-bolinha:disabled {
+  cursor: not-allowed;
 }
 
 .questionario-bolinha.respondida {
@@ -355,6 +380,7 @@
   font-weight: 700;
 }
 
+/* Caixinha (Modal) de Confirmação e Aviso */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -379,6 +405,17 @@
   box-sizing: border-box;
 }
 
+.modal-tempo-esgotado {
+  border-top: 5px solid #dc2626;
+}
+
+.modal-tempo-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #dc2626;
+  margin: 0 0 12px 0;
+}
+
 .modal-mensagem {
   font-size: 1.05rem;
   font-weight: 500;
@@ -393,6 +430,7 @@
   gap: 14px;
 }
 
+/* Botões do Modal */
 .btn-modal-cancelar,
 .btn-modal-confirmar {
   border-radius: 6px;
