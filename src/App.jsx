@@ -38,6 +38,17 @@ export default function App() {
   const [selecionado, setSelecionado] = useState(null);
   const [modalAberto, setModalAberto] = useState(false);
   const [acao, setAcao] = useState("");
+  const [pesquisa, setPesquisa] = useState("");
+
+  const candidatosFiltrados = candidatos.filter(
+    (candidato) =>
+      candidato.nome
+        .toLowerCase()
+        .includes(pesquisa.toLowerCase()) ||
+      candidato.cargo
+        .toLowerCase()
+        .includes(pesquisa.toLowerCase())
+  );
 
   const abrirModal = (tipo) => {
     setAcao(tipo);
@@ -48,10 +59,14 @@ export default function App() {
     const novoStatus =
       acao === "aprovar" ? "Aprovado" : "Reprovado";
 
-    const candidatosAtualizados = candidatos.map((candidato) =>
-      candidato.id === selecionado.id
-        ? { ...candidato, status: novoStatus }
-        : candidato
+    const candidatosAtualizados = candidatos.map(
+      (candidato) =>
+        candidato.id === selecionado.id
+          ? {
+              ...candidato,
+              status: novoStatus,
+            }
+          : candidato
     );
 
     setCandidatos(candidatosAtualizados);
@@ -74,7 +89,7 @@ export default function App() {
         </div>
 
         <button className="perfil-btn">
-          Meu perfil
+          Meu Perfil
         </button>
       </header>
 
@@ -89,50 +104,69 @@ export default function App() {
 
         <p className="descricao">
           Analise os currículos recebidos e
-          aprove ou reprova candidatos para
-          as próximas etapas do processo.
+          decida quais candidatos avançarão
+          para as próximas etapas do processo.
         </p>
+
+        <div className="barra-pesquisa">
+          <input
+            type="text"
+            placeholder="Pesquisar candidato ou cargo..."
+            value={pesquisa}
+            onChange={(e) =>
+              setPesquisa(e.target.value)
+            }
+          />
+
+          <button>Buscar</button>
+        </div>
 
         <div className="layout">
           <aside className="candidatos">
             <h3>Candidatos</h3>
 
-            {candidatos.map((candidato) => (
-              <div
-                key={candidato.id}
-                className={`card ${
-                  selecionado?.id === candidato.id
-                    ? "ativo"
-                    : ""
-                }`}
-                onClick={() =>
-                  setSelecionado(candidato)
-                }
-              >
-                <h4>{candidato.nome}</h4>
-
-                <p>{candidato.cargo}</p>
-
-                <span
-                  className={`status ${
-                    candidato.status === "Aprovado"
-                      ? "aprovado"
-                      : candidato.status ===
-                        "Reprovado"
-                      ? "reprovado"
-                      : "pendente"
+            {candidatosFiltrados.map(
+              (candidato) => (
+                <div
+                  key={candidato.id}
+                  className={`card ${
+                    selecionado?.id ===
+                    candidato.id
+                      ? "ativo"
+                      : ""
                   }`}
+                  onClick={() =>
+                    setSelecionado(candidato)
+                  }
                 >
-                  {candidato.status}
-                </span>
-              </div>
-            ))}
+                  <h4>{candidato.nome}</h4>
+
+                  <p>{candidato.cargo}</p>
+
+                  <span
+                    className={`status ${
+                      candidato.status ===
+                      "Aprovado"
+                        ? "aprovado"
+                        : candidato.status ===
+                          "Reprovado"
+                        ? "reprovado"
+                        : "pendente"
+                    }`}
+                  >
+                    {candidato.status}
+                  </span>
+                </div>
+              )
+            )}
           </aside>
 
           <section className="detalhes">
             {selecionado ? (
               <>
-                <h2>Detalhes do Candidato</h2>
+                <h2>
+                  Detalhes do Candidato
+                </h2>
 
                 <div className="info">
                   <p>
@@ -146,8 +180,12 @@ export default function App() {
                   </p>
 
                   <p>
-                    <strong>Experiência:</strong>{" "}
-                    {selecionado.experiencia}
+                    <strong>
+                      Experiência:
+                    </strong>{" "}
+                    {
+                      selecionado.experiencia
+                    }
                   </p>
 
                   <p>
@@ -156,8 +194,12 @@ export default function App() {
                   </p>
 
                   <p>
-                    <strong>Telefone:</strong>{" "}
-                    {selecionado.telefone}
+                    <strong>
+                      Telefone:
+                    </strong>{" "}
+                    {
+                      selecionado.telefone
+                    }
                   </p>
 
                   <p>
@@ -175,7 +217,9 @@ export default function App() {
                   <button
                     className="btn-aprovar"
                     onClick={() =>
-                      abrirModal("aprovar")
+                      abrirModal(
+                        "aprovar"
+                      )
                     }
                   >
                     Aprovar
@@ -184,7 +228,9 @@ export default function App() {
                   <button
                     className="btn-reprovar"
                     onClick={() =>
-                      abrirModal("reprovar")
+                      abrirModal(
+                        "reprovar"
+                      )
                     }
                   >
                     Reprovar
@@ -194,12 +240,14 @@ export default function App() {
             ) : (
               <div className="sem-selecao">
                 <h2>
-                  Selecione um candidato
+                  Selecione um
+                  candidato
                 </h2>
 
                 <p>
-                  Clique em um candidato da
-                  lista para visualizar os
+                  Clique em um
+                  candidato da lista
+                  para visualizar os
                   detalhes.
                 </p>
               </div>
@@ -218,14 +266,13 @@ export default function App() {
             </h2>
 
             <p>
-              Deseja realmente
-              {" "}
-              {acao === "aprovar"
-                ? "aprovar"
-                : "reprovar"}
-              {" "}
-              o candidato
-              {" "}
+              Deseja realmente{" "}
+              <strong>
+                {acao === "aprovar"
+                  ? "aprovar"
+                  : "reprovar"}
+              </strong>{" "}
+              o candidato{" "}
               <strong>
                 {selecionado.nome}
               </strong>
@@ -236,7 +283,9 @@ export default function App() {
               <button
                 className="btn-cancelar"
                 onClick={() =>
-                  setModalAberto(false)
+                  setModalAberto(
+                    false
+                  )
                 }
               >
                 Cancelar
@@ -244,7 +293,9 @@ export default function App() {
 
               <button
                 className="btn-confirmar"
-                onClick={confirmarAcao}
+                onClick={
+                  confirmarAcao
+                }
               >
                 Confirmar
               </button>

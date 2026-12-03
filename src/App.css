@@ -78,14 +78,13 @@ body {
   margin-bottom: 35px;
 }
 
-/* LAYOUT */
 
 .layout {
   display: flex;
   gap: 25px;
 }
 
-/* LISTA */
+
 
 .candidatos {
   width: 320px;
@@ -126,8 +125,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* STATUS */
-
 .status {
   font-size: 14px;
   font-weight: 600;
@@ -145,7 +142,6 @@ body {
   color: #f3a73b;
 }
 
-/* DETALHES */
 
 .detalhes {
   flex: 1;
@@ -173,8 +169,6 @@ body {
   text-align: center;
   padding-top: 80px;
 }
-
-/* BOTÕES */
 
 .acoes {
   margin-top: 30px;
@@ -209,8 +203,6 @@ body {
 .btn-reprovar:hover {
   background: #264b75;
 }
-
-/* MODAL */
 
 .overlay {
   position: fixed;
@@ -267,8 +259,35 @@ body {
 .btn-confirmar:hover {
   background: #244c79;
 }
+.barra-pesquisa {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
 
-/* RESPONSIVO */
+.barra-pesquisa input {
+  flex: 1;
+  height: 50px;
+  border: 1px solid #d6e0ea;
+  border-radius: 10px;
+  padding: 0 15px;
+  font-size: 15px;
+  outline: none;
+}
+
+.barra-pesquisa input:focus {
+  border-color: #67d0c0;
+}
+
+.barra-pesquisa button {
+  background: #2f5f96;
+  color: white;
+  border: none;
+  padding: 0 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
 
 @media (max-width: 900px) {
   .layout {
