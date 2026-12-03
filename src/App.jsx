@@ -1,8 +1,8 @@
-import { TelaQuestoes } from './pages/TelaProvaQuest/TelaQuestoes';
+import { TelaProva } from './pages/TelaProva/TelaProva';
 import './App.css';
 
 function App() {
-  return <TelaQuestoes />;
+  return <TelaProva />;
 }
 
 export default App;
