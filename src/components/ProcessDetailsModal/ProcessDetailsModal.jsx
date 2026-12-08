@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
   CANDIDATE_STATUS_CONFIG,
   STAGE_CONTEXT_DESCRIPTIONS,
@@ -8,13 +8,30 @@ import {
   getExamAvailability,
 } from '../../utils/selectionProcessUtils'
 import ProcessStepper from '../ProcessStepper/ProcessStepper'
+import '../../styles/accessibility.css'
 import './ProcessDetailsModal.css'
 
 /** Accessible modal showing vacancy details, 6-step progress, and contextual action. */
 export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
   const titleId = useId()
+  const descriptionId = useId()
+  const detailsHeadingId = useId()
+  const progressHeadingId = useId()
+  const actionHeadingId = useId()
+  const accordionButtonId = useId()
+  const accordionPanelId = useId()
+  const examDescriptionId = useId()
+
   const closeButtonRef = useRef(null)
   const onCloseRef = useRef(onClose)
+  const [expandedProcessId, setExpandedProcessId] = useState(null)
+
+  const isAccordionOpen = Boolean(process && expandedProcessId === process.id)
+
+  const handleRequestClose = useCallback(() => {
+    setExpandedProcessId(null)
+    onCloseRef.current?.()
+  }, [])
 
   useEffect(() => {
     onCloseRef.current = onClose
@@ -30,7 +47,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        onCloseRef.current?.()
+        handleRequestClose()
       }
     }
 
@@ -42,7 +59,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
         previousActiveElement.focus()
       }
     }
-  }, [process])
+  }, [process, handleRequestClose])
 
   if (!process) return null
 
@@ -62,7 +79,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
       className="mainrh-modal-backdrop"
       role="presentation"
       onClick={event => {
-        if (event.target === event.currentTarget) onClose()
+        if (event.target === event.currentTarget) handleRequestClose()
       }}
     >
       <div
@@ -70,12 +87,15 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        aria-describedby={descriptionId}
       >
         <header className="mainrh-modal__header">
           <div className="mainrh-modal__title-group">
-            <div className="mainrh-modal__badges">
+            <div id={descriptionId} className="mainrh-modal__badges">
               <span className={`mainrh-modal__status mainrh-modal__status--${statusInfo.tone}`}>
+                <span className="mainrh-sr-only">Status: </span>
                 {statusInfo.label}
+                <span className="mainrh-sr-only">. </span>
               </span>
               <span className="mainrh-modal__process-subtitle">{process.processName}</span>
             </div>
@@ -86,7 +106,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
             ref={closeButtonRef}
             type="button"
             className="mainrh-modal__close"
-            onClick={onClose}
+            onClick={handleRequestClose}
             aria-label="Fechar detalhes do processo seletivo"
           >
             <svg
@@ -99,6 +119,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
+              focusable="false"
             >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
@@ -106,8 +127,8 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
         </header>
 
         <div className="mainrh-modal__body">
-          <section className="mainrh-modal__section" aria-label="Detalhes da vaga">
-            <h3 className="mainrh-modal__section-title">Detalhes da vaga</h3>
+          <section className="mainrh-modal__section" aria-labelledby={detailsHeadingId}>
+            <h3 id={detailsHeadingId} className="mainrh-modal__section-title">Detalhes da vaga</h3>
             <dl className="mainrh-modal__details-grid">
               <div className="mainrh-modal__detail-item">
                 <dt>Nível</dt>
@@ -128,8 +149,17 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
             </dl>
 
             {(process.requirements.length > 0 || process.activities.length > 0) && (
-              <details className="mainrh-modal__accordion">
-                <summary className="mainrh-modal__accordion-summary">
+              <div className="mainrh-modal__accordion">
+                <button
+                  id={accordionButtonId}
+                  type="button"
+                  className="mainrh-modal__accordion-summary"
+                  aria-expanded={isAccordionOpen}
+                  aria-controls={accordionPanelId}
+                  onClick={() =>
+                    setExpandedProcessId(prev => (prev === process.id ? null : process.id))
+                  }
+                >
                   <span>Requisitos e Atividades da vaga</span>
                   <svg
                     className="mainrh-modal__accordion-icon"
@@ -142,12 +172,19 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
+                    focusable="false"
                   >
                     <path d="m6 9 6 6 6-6" />
                   </svg>
-                </summary>
+                </button>
 
-                <div className="mainrh-modal__accordion-content">
+                <div
+                  id={accordionPanelId}
+                  className="mainrh-modal__accordion-content"
+                  role="region"
+                  aria-labelledby={accordionButtonId}
+                  hidden={!isAccordionOpen}
+                >
                   {process.requirements.length > 0 && (
                     <div className="mainrh-modal__list-block">
                       <h4>Requisitos</h4>
@@ -170,12 +207,12 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
                     </div>
                   )}
                 </div>
-              </details>
+              </div>
             )}
           </section>
 
-          <section className="mainrh-modal__section" aria-label="Andamento do processo">
-            <h3 className="mainrh-modal__section-title">Andamento do processo</h3>
+          <section className="mainrh-modal__section" aria-labelledby={progressHeadingId}>
+            <h3 id={progressHeadingId} className="mainrh-modal__section-title">Andamento do processo</h3>
             <div className="mainrh-modal__stepper-box">
               <ProcessStepper
                 stages={process.stages}
@@ -184,17 +221,17 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
             </div>
           </section>
 
-          <section className="mainrh-modal__section" aria-label="Ação da etapa atual">
+          <section className="mainrh-modal__section" aria-labelledby={actionHeadingId}>
             {isExamAvailable || isExamPendingRelease ? (
               <div
                 className={`mainrh-modal__action-box${isExamAvailable ? ' mainrh-modal__action-box--available' : ''}`}
               >
                 <div className="mainrh-modal__action-info">
-                  <h3 className="mainrh-modal__action-title">Prova</h3>
+                  <h3 id={actionHeadingId} className="mainrh-modal__action-title">Prova</h3>
                   <p className="mainrh-modal__action-highlight">
                     {isExamAvailable ? 'Prova liberada' : 'Aguardando liberação'}
                   </p>
-                  <p className="mainrh-modal__action-description">
+                  <p id={examDescriptionId} className="mainrh-modal__action-description">
                     {isExamAvailable
                       ? 'Sua avaliação técnica está liberada. Clique no botão ao lado para iniciar a prova.'
                       : 'A prova técnica desta etapa será liberada pelo recrutador responsável pelo processo seletivo.'}
@@ -206,6 +243,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
                   className="mainrh-modal__exam-button"
                   disabled={isExamPendingRelease}
                   aria-disabled={isExamPendingRelease ? 'true' : undefined}
+                  aria-describedby={examDescriptionId}
                   onClick={() => {
                     if (isExamAvailable) onStartExam?.(process)
                   }}
@@ -218,7 +256,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
                 className={`mainrh-modal__action-box mainrh-modal__action-box--${statusInfo.tone}`}
               >
                 <div className="mainrh-modal__action-info">
-                  <h3 className="mainrh-modal__action-title">{contextInfo.title}</h3>
+                  <h3 id={actionHeadingId} className="mainrh-modal__action-title">{contextInfo.title}</h3>
                   <p className="mainrh-modal__action-description">{contextInfo.description}</p>
                 </div>
               </div>

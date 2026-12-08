@@ -40,6 +40,7 @@ export default function Pagination({
       <button
         type="button"
         className="mainrh-pagination__nav"
+        aria-label="Página anterior"
         disabled={disabled || safeCurrentPage <= 1}
         onClick={() => onPageChange?.(safeCurrentPage - 1)}
       >
@@ -53,6 +54,7 @@ export default function Pagination({
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
+          focusable="false"
         >
           <path d="m15 18-6-6 6-6" />
         </svg>
@@ -75,7 +77,7 @@ export default function Pagination({
               <button
                 type="button"
                 className={`mainrh-pagination__page${isActive ? ' mainrh-pagination__page--active' : ''}`}
-                aria-label={`Página ${item}`}
+                aria-label={isActive ? `Página ${item}, página atual` : `Ir para página ${item}`}
                 aria-current={isActive ? 'page' : undefined}
                 disabled={disabled}
                 onClick={() => {
@@ -92,6 +94,7 @@ export default function Pagination({
       <button
         type="button"
         className="mainrh-pagination__nav"
+        aria-label="Próxima página"
         disabled={disabled || safeCurrentPage >= safeTotalPages}
         onClick={() => onPageChange?.(safeCurrentPage + 1)}
       >
@@ -106,6 +109,7 @@ export default function Pagination({
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
+          focusable="false"
         >
           <path d="m9 18 6-6-6-6" />
         </svg>

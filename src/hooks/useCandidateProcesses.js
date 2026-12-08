@@ -63,18 +63,24 @@ export function useCandidateProcesses() {
 
   function handleSearchInputChange(nextValue) {
     setSearchInput(nextValue)
-    if (nextValue !== '') return
+    if (nextValue !== '') return false
 
     if (submittedQuery !== '' || currentPage !== 1) {
       setIsLoading(true)
       setErrorMessage('')
       setCurrentPage(1)
       setSubmittedQuery('')
-    } else if (errorMessage) {
+      return true
+    }
+
+    if (errorMessage) {
       setIsLoading(true)
       setErrorMessage('')
       setRetryToken(prev => prev + 1)
+      return true
     }
+
+    return false
   }
 
   function handleSearchSubmit(trimmedQuery) {
@@ -85,11 +91,17 @@ export function useCandidateProcesses() {
       setErrorMessage('')
       setCurrentPage(1)
       setSubmittedQuery(trimmedQuery)
-    } else if (errorMessage) {
+      return true
+    }
+
+    if (errorMessage) {
       setIsLoading(true)
       setErrorMessage('')
       setRetryToken(prev => prev + 1)
+      return true
     }
+
+    return false
   }
 
   function handleFiltersChange(nextFilters) {
@@ -97,6 +109,7 @@ export function useCandidateProcesses() {
     setErrorMessage('')
     setCurrentPage(1)
     setFilters(nextFilters)
+    return true
   }
 
   function handleResetAll() {
@@ -109,17 +122,24 @@ export function useCandidateProcesses() {
       setSubmittedQuery('')
       setFilters({})
       setCurrentPage(1)
-    } else if (errorMessage) {
+      return true
+    }
+
+    if (errorMessage) {
       setIsLoading(true)
       setErrorMessage('')
       setRetryToken(prev => prev + 1)
+      return true
     }
+
+    return false
   }
 
   function handleRetry() {
     setIsLoading(true)
     setErrorMessage('')
     setRetryToken(prev => prev + 1)
+    return true
   }
 
   function handlePageChange(nextPage) {
