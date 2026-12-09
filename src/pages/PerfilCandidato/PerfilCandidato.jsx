@@ -280,8 +280,6 @@ const handleVoiceCommand = useCallback(
     return raw;
   }
 
-  
-
   return (
     <div className={`perfil-page ${theme === 'dark' ? 'dark-mode' : ''}`}>
       <Header

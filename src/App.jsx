@@ -1,19 +1,15 @@
-import { PerfilCandidato } from './pages/PerfilCandidato/PerfilCandidato';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useState } from 'react'
+import AdminDashboard from './pages/AdminDashboard/AdminDashboard'
+import RecruiterDashboard from './pages/RecruiterDashboard/RecruiterDashboard'
+import './App.css'
 
-export function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        {/* Rota da tela PerfilCandidato */}
-        <Route path="/perfil" element={<PerfilCandidato />} />
-        {/* Rota dos zotos*/}
-        
-        {/* Rota fallback (caso acessar caminho inexistente)*/}
-        <Route path="*" element={<Navigate to="/perfil" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
+function App() {
+  // Seletor de prévia das telas. Não representa autenticação ou permissões.
+  const [role, setRole] = useState('admin')
+  return role === 'admin'
+    ? <AdminDashboard onRoleChange={setRole} />
+    : <RecruiterDashboard onRoleChange={setRole} /> 
+    
 }
 
 export default App;
