@@ -78,13 +78,10 @@ body {
   margin-bottom: 35px;
 }
 
-
 .layout {
   display: flex;
   gap: 25px;
 }
-
-
 
 .candidatos {
   width: 320px;
@@ -141,7 +138,6 @@ body {
 .pendente {
   color: #f3a73b;
 }
-
 
 .detalhes {
   flex: 1;
@@ -259,6 +255,7 @@ body {
 .btn-confirmar:hover {
   background: #244c79;
 }
+
 .barra-pesquisa {
   display: flex;
   gap: 10px;
@@ -288,6 +285,53 @@ body {
   cursor: pointer;
   font-weight: 600;
 }
+
+.fonte-grande {
+  font-size: 1.25rem;
+}
+
+.fonte-grande .logo h1 {
+  font-size: 2.5rem;
+}
+
+.fonte-grande .subtitulo {
+  font-size: 0.95rem;
+}
+
+.fonte-grande .titulo {
+  font-size: 3.2rem;
+}
+
+.fonte-grande h2 {
+  font-size: 1.8rem;
+}
+
+.fonte-grande h3 {
+  font-size: 1.45rem;
+}
+
+.fonte-grande h4 {
+  font-size: 1.3rem;
+}
+
+.fonte-grande p,
+.fonte-grande button,
+.fonte-grande input,
+.fonte-grande span,
+.fonte-grande strong,
+.fonte-grande label,
+.fonte-grande li {
+  font-size: 1.2rem;
+}
+
+.fonte-grande .status {
+  font-size: 1.05rem;
+}
+
+.fonte-grande .barra-pesquisa input {
+  height: 58px;
+}
+
 
 @media (max-width: 900px) {
   .layout {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
 export default function App() {
@@ -40,14 +40,21 @@ export default function App() {
   const [acao, setAcao] = useState("");
   const [pesquisa, setPesquisa] = useState("");
 
+  const [modalAcessibilidade, setModalAcessibilidade] = useState(false);
+  const [fonteGrande, setFonteGrande] = useState(false);
+
+  useEffect(() => {
+    if (fonteGrande) {
+      document.documentElement.classList.add("fonte-grande");
+    } else {
+      document.documentElement.classList.remove("fonte-grande");
+    }
+  }, [fonteGrande]);
+
   const candidatosFiltrados = candidatos.filter(
     (candidato) =>
-      candidato.nome
-        .toLowerCase()
-        .includes(pesquisa.toLowerCase()) ||
-      candidato.cargo
-        .toLowerCase()
-        .includes(pesquisa.toLowerCase())
+      candidato.nome.toLowerCase().includes(pesquisa.toLowerCase()) ||
+      candidato.cargo.toLowerCase().includes(pesquisa.toLowerCase())
   );
 
   const abrirModal = (tipo) => {
@@ -56,26 +63,16 @@ export default function App() {
   };
 
   const confirmarAcao = () => {
-    const novoStatus =
-      acao === "aprovar" ? "Aprovado" : "Reprovado";
+    const novoStatus = acao === "aprovar" ? "Aprovado" : "Reprovado";
 
-    const candidatosAtualizados = candidatos.map(
-      (candidato) =>
-        candidato.id === selecionado.id
-          ? {
-              ...candidato,
-              status: novoStatus,
-            }
-          : candidato
+    const candidatosAtualizados = candidatos.map((candidato) =>
+      candidato.id === selecionado.id
+        ? { ...candidato, status: novoStatus }
+        : candidato
     );
 
     setCandidatos(candidatosAtualizados);
-
-    setSelecionado({
-      ...selecionado,
-      status: novoStatus,
-    });
-
+    setSelecionado({ ...selecionado, status: novoStatus });
     setModalAberto(false);
   };
 
@@ -88,23 +85,21 @@ export default function App() {
           </h1>
         </div>
 
-        <button className="perfil-btn">
-          Meu Perfil
+        <button
+          className="perfil-btn"
+          onClick={() => setModalAcessibilidade(true)}
+        >
+          Acessibilidade
         </button>
       </header>
 
       <main className="pagina">
-        <p className="subtitulo">
-          ÁREA DO RH
-        </p>
+        <p className="subtitulo">ÁREA DO RH</p>
 
-        <h2 className="titulo">
-          Avaliação de Currículos
-        </h2>
+        <h2 className="titulo">Avaliação de Currículos</h2>
 
         <p className="descricao">
-          Analise os currículos recebidos e
-          decida quais candidatos avançarão
+          Analise os currículos recebidos e decida quais candidatos avançarão
           para as próximas etapas do processo.
         </p>
 
@@ -113,125 +108,84 @@ export default function App() {
             type="text"
             placeholder="Pesquisar candidato ou cargo..."
             value={pesquisa}
-            onChange={(e) =>
-              setPesquisa(e.target.value)
-            }
+            onChange={(e) => setPesquisa(e.target.value)}
           />
 
-          <button>Buscar</button>
+          <button type="button">Buscar</button>
         </div>
 
         <div className="layout">
           <aside className="candidatos">
             <h3>Candidatos</h3>
 
-            {candidatosFiltrados.map(
-              (candidato) => (
-                <div
-                  key={candidato.id}
-                  className={`card ${
-                    selecionado?.id ===
-                    candidato.id
-                      ? "ativo"
-                      : ""
+            {candidatosFiltrados.map((candidato) => (
+              <div
+                key={candidato.id}
+                className={`card ${
+                  selecionado?.id === candidato.id ? "ativo" : ""
+                }`}
+                onClick={() => setSelecionado(candidato)}
+              >
+                <h4>{candidato.nome}</h4>
+                <p>{candidato.cargo}</p>
+
+                <span
+                  className={`status ${
+                    candidato.status === "Aprovado"
+                      ? "aprovado"
+                      : candidato.status === "Reprovado"
+                      ? "reprovado"
+                      : "pendente"
                   }`}
-                  onClick={() =>
-                    setSelecionado(candidato)
-                  }
                 >
-                  <h4>{candidato.nome}</h4>
-
-                  <p>{candidato.cargo}</p>
-
-                  <span
-                    className={`status ${
-                      candidato.status ===
-                      "Aprovado"
-                        ? "aprovado"
-                        : candidato.status ===
-                          "Reprovado"
-                        ? "reprovado"
-                        : "pendente"
-                    }`}
-                  >
-                    {candidato.status}
-                  </span>
-                </div>
-              )
-            )}
+                  {candidato.status}
+                </span>
+              </div>
+            ))}
           </aside>
 
           <section className="detalhes">
             {selecionado ? (
               <>
-                <h2>
-                  Detalhes do Candidato
-                </h2>
+                <h2>Detalhes do Candidato</h2>
 
                 <div className="info">
                   <p>
-                    <strong>Nome:</strong>{" "}
-                    {selecionado.nome}
+                    <strong>Nome:</strong> {selecionado.nome}
                   </p>
-
                   <p>
-                    <strong>Cargo:</strong>{" "}
-                    {selecionado.cargo}
+                    <strong>Cargo:</strong> {selecionado.cargo}
                   </p>
-
                   <p>
-                    <strong>
-                      Experiência:
-                    </strong>{" "}
-                    {
-                      selecionado.experiencia
-                    }
+                    <strong>Experiência:</strong> {selecionado.experiencia}
                   </p>
-
                   <p>
-                    <strong>E-mail:</strong>{" "}
-                    {selecionado.email}
+                    <strong>E-mail:</strong> {selecionado.email}
                   </p>
-
                   <p>
-                    <strong>
-                      Telefone:
-                    </strong>{" "}
-                    {
-                      selecionado.telefone
-                    }
+                    <strong>Telefone:</strong> {selecionado.telefone}
                   </p>
-
                   <p>
-                    <strong>Score:</strong>{" "}
-                    {selecionado.score}%
+                    <strong>Score:</strong> {selecionado.score}%
                   </p>
-
                   <p>
-                    <strong>Status:</strong>{" "}
-                    {selecionado.status}
+                    <strong>Status:</strong> {selecionado.status}
                   </p>
                 </div>
 
                 <div className="acoes">
                   <button
+                    type="button"
                     className="btn-aprovar"
-                    onClick={() =>
-                      abrirModal(
-                        "aprovar"
-                      )
-                    }
+                    onClick={() => abrirModal("aprovar")}
                   >
                     Aprovar
                   </button>
 
                   <button
+                    type="button"
                     className="btn-reprovar"
-                    onClick={() =>
-                      abrirModal(
-                        "reprovar"
-                      )
-                    }
+                    onClick={() => abrirModal("reprovar")}
                   >
                     Reprovar
                   </button>
@@ -239,16 +193,9 @@ export default function App() {
               </>
             ) : (
               <div className="sem-selecao">
-                <h2>
-                  Selecione um
-                  candidato
-                </h2>
-
+                <h2>Selecione um candidato</h2>
                 <p>
-                  Clique em um
-                  candidato da lista
-                  para visualizar os
-                  detalhes.
+                  Clique em um candidato da lista para visualizar os detalhes.
                 </p>
               </div>
             )}
@@ -256,7 +203,7 @@ export default function App() {
         </div>
       </main>
 
-      {modalAberto && (
+      {modalAberto && selecionado && (
         <div className="overlay">
           <div className="modal">
             <h2>
@@ -267,37 +214,53 @@ export default function App() {
 
             <p>
               Deseja realmente{" "}
-              <strong>
-                {acao === "aprovar"
-                  ? "aprovar"
-                  : "reprovar"}
-              </strong>{" "}
-              o candidato{" "}
-              <strong>
-                {selecionado.nome}
-              </strong>
-              ?
+              <strong>{acao === "aprovar" ? "aprovar" : "reprovar"}</strong> o
+              candidato <strong>{selecionado.nome}</strong>?
             </p>
 
             <div className="modal-botoes">
               <button
+                type="button"
                 className="btn-cancelar"
-                onClick={() =>
-                  setModalAberto(
-                    false
-                  )
-                }
+                onClick={() => setModalAberto(false)}
               >
                 Cancelar
               </button>
 
               <button
+                type="button"
                 className="btn-confirmar"
-                onClick={
-                  confirmarAcao
-                }
+                onClick={confirmarAcao}
               >
                 Confirmar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {modalAcessibilidade && (
+        <div className="overlay">
+          <div className="modal">
+            <h2>Acessibilidade</h2>
+
+            <p>Ajuste o tamanho das letras da aplicação.</p>
+
+            <div className="modal-botoes">
+              <button
+                type="button"
+                className="btn-confirmar"
+                onClick={() => setFonteGrande(!fonteGrande)}
+              >
+                {fonteGrande ? "Fonte Normal" : "Fonte Grande"}
+              </button>
+
+              <button
+                type="button"
+                className="btn-cancelar"
+                onClick={() => setModalAcessibilidade(false)}
+              >
+                Fechar
               </button>
             </div>
           </div>
