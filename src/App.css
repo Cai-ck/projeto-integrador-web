@@ -14,8 +14,6 @@ body {
   min-height: 100vh;
 }
 
-/* HEADER */
-
 .topbar {
   height: 80px;
   background: #dce8f6;
@@ -52,8 +50,6 @@ body {
   background: #244c79;
 }
 
-/* CONTEÚDO */
-
 .pagina {
   max-width: 1400px;
   margin: 0 auto;
@@ -81,8 +77,6 @@ body {
   margin-bottom: 30px;
 }
 
-/* LAYOUT PRINCIPAL */
-
 .layout {
   display: flex;
   align-items: flex-start;
@@ -90,7 +84,7 @@ body {
   margin-top: 25px;
 }
 
-/* LISTA DE CANDIDATOS */
+
 
 .candidatos {
   width: 380px;
@@ -102,8 +96,6 @@ body {
   margin-bottom: 18px;
   font-size: 1.7rem;
 }
-
-/* CARD */
 
 .card {
   background: #fff;
@@ -161,7 +153,6 @@ body {
   color: #f39c12;
 }
 
-/* DETALHES */
 
 .detalhes {
   flex: 1;
@@ -206,7 +197,7 @@ body {
   color: #6b7d93;
 }
 
-/* BOTÕES */
+
 
 .acoes {
   display: flex;
@@ -338,7 +329,7 @@ body {
   padding: 0 25px;
 }
 
-/* FONTE GRANDE */
+
 
 .fonte-grande {
   font-size: 1.2rem;
@@ -357,7 +348,6 @@ body {
   font-size: 1.15rem;
 }
 
-/* RESPONSIVO */
 
 @media (max-width: 1024px) {
   .layout {
