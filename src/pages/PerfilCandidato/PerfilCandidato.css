@@ -1,4 +1,10 @@
-:root {
+.perfil-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  transition: background-color 0.2s, color 0.2s;
   --color-bg-page: #F2F4F7;
   --color-bg-card: #FFFFFF;
   --color-primary-dark: #234E83;
@@ -10,24 +16,6 @@
   --color-border: #CBD5E1;
 }
 
-.perfil-page.dark-mode {
-  --color-bg-page: #0F172A;
-  --color-bg-card: #1E293B;
-  --color-primary-dark: #38BDF8;
-  --color-primary-hover: #0284C7;
-  --color-text-main: #F8FAFC;
-  --color-text-muted: #94A3B8;
-  --color-border: #334155;
-}
-
-.perfil-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-bg-page);
-  color: var(--color-text-main);
-  transition: background-color 0.2s, color 0.2s;
-}
 
 .perfil-container {
   flex: 1;

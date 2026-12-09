@@ -4,7 +4,6 @@ export const PATHS = Object.freeze({
   CANDIDATE_PROCESSES: '/processos-candidato',
   ADMIN_DASHBOARD: '/admin',
   RECRUITER_DASHBOARD: '/recrutador',
-
   // Rotas reservadas para integração futura do time
   LOGIN: '/login',
   REGISTER: '/cadastro',

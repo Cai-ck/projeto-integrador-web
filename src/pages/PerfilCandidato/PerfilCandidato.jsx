@@ -4,13 +4,11 @@ import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import { VoiceControl } from '../../components/Accessibility/VoiceControl/VoiceControl';
 import { PERFIL_VOICE_COMMANDS } from '../../constants/VoiceCommand/voiceCommands';
-import { useAudioLevel } from "../../hooks/VoiceNavigation/useAudioLevel";
 import './PerfilCandidato.css';
 
 const STORAGE_KEY = 'mainrh_perfil_candidato';
 
 export function PerfilCandidato() {
-  const [theme, setTheme] = useState('light');
 
   const [perfil, setPerfil] = useState(() => {
     const salvo = localStorage.getItem(STORAGE_KEY);
@@ -48,14 +46,6 @@ export function PerfilCandidato() {
   });
 
   const initializedRef = useRef(false);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
 
   const persistirPerfil = useCallback((dadosAtualizados) => {
     try {
@@ -245,7 +235,6 @@ const handleVoiceCommand = useCallback(
   [
     handleSavePerfil,
     handleAtualizarSenha,
-    toggleTheme,
     focusEditableField,
     moveFieldFocus,
   ]
@@ -281,13 +270,11 @@ const handleVoiceCommand = useCallback(
   }
 
   return (
-    <div className={`perfil-page ${theme === 'dark' ? 'dark-mode' : ''}`}>
+    <div className={`perfil-page`}>
       <Header
         authenticated={true}
         homeHref="/"
         profileHref="/perfil"
-        theme={theme}
-        onThemeToggle={toggleTheme}
       />
 
       <main className="perfil-container">
