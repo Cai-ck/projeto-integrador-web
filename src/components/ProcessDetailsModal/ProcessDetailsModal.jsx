@@ -89,7 +89,7 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
       >
-        <header className="mainrh-modal__header">
+        <div className="mainrh-modal__header">
           <div className="mainrh-modal__title-group">
             <div id={descriptionId} className="mainrh-modal__badges">
               <span className={`mainrh-modal__status mainrh-modal__status--${statusInfo.tone}`}>
@@ -124,28 +124,20 @@ export default function ProcessDetailsModal({ process, onClose, onStartExam }) {
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
-        </header>
+        </div>
 
         <div className="mainrh-modal__body">
           <section className="mainrh-modal__section" aria-labelledby={detailsHeadingId}>
             <h3 id={detailsHeadingId} className="mainrh-modal__section-title">Detalhes da vaga</h3>
             <dl className="mainrh-modal__details-grid">
-              <div className="mainrh-modal__detail-item">
-                <dt>Nível</dt>
-                <dd>{process.levelLabel}</dd>
-              </div>
-              <div className="mainrh-modal__detail-item">
-                <dt>Setor</dt>
-                <dd>{process.sectorLabel}</dd>
-              </div>
-              <div className="mainrh-modal__detail-item">
-                <dt>Salário base</dt>
-                <dd>{formatCurrencyBRL(process.salaryBase)}</dd>
-              </div>
-              <div className="mainrh-modal__detail-item">
-                <dt>Período do processo</dt>
-                <dd>{process.startDate} a {process.endDate}</dd>
-              </div>
+              <dt>Nível</dt>
+              <dd>{process.levelLabel}</dd>
+              <dt>Setor</dt>
+              <dd>{process.sectorLabel}</dd>
+              <dt>Salário base</dt>
+              <dd>{formatCurrencyBRL(process.salaryBase)}</dd>
+              <dt>Período do processo</dt>
+              <dd>{process.startDate} a {process.endDate}</dd>
             </dl>
 
             {(process.requirements.length > 0 || process.activities.length > 0) && (

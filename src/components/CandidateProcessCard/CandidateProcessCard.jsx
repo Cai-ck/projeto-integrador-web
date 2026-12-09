@@ -95,19 +95,15 @@ export default function CandidateProcessCard({ process, onSelect }) {
         </ul>
 
         <dl className="mainrh-candidate-process-card__meta">
-          <div className="mainrh-candidate-process-card__meta-row">
-            <dt>Salário base</dt>
-            <dd>{formatCurrencyBRL(process.salaryBase)}</dd>
-          </div>
-          <div className="mainrh-candidate-process-card__meta-row">
-            <dt>Vigência</dt>
-            <dd>
-              {process.startDate}
-              <span aria-hidden="true"> – </span>
-              <span className="mainrh-sr-only"> a </span>
-              {process.endDate}
-            </dd>
-          </div>
+          <dt>Salário base</dt>
+          <dd>{formatCurrencyBRL(process.salaryBase)}</dd>
+          <dt>Vigência</dt>
+          <dd>
+            {process.startDate}
+            <span aria-hidden="true"> – </span>
+            <span className="mainrh-sr-only"> a </span>
+            {process.endDate}
+          </dd>
         </dl>
 
         <div className="mainrh-candidate-process-card__progress">

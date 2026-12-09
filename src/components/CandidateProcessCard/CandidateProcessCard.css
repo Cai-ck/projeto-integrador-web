@@ -20,7 +20,7 @@
 }
 
 .mainrh-candidate-process-card--highlight:hover {
-  border-color: var(--mainrh-teal-dark, #098a70);
+  border-color: var(--mainrh-teal-dark, #047857);
 }
 
 .mainrh-candidate-process-card__body {
@@ -63,7 +63,7 @@
 .mainrh-candidate-process-card__badge--available,
 .mainrh-candidate-process-card__badge--success {
   background: var(--mainrh-teal-soft, #e6f9f5);
-  color: var(--mainrh-teal-dark, #098a70);
+  color: var(--mainrh-teal-dark, #047857);
 }
 
 .mainrh-candidate-process-card__badge--danger {
@@ -115,26 +115,22 @@
 
 .mainrh-candidate-process-card__meta {
   display: grid;
-  gap: 6px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  row-gap: 6px;
+  column-gap: 12px;
   margin: 0;
   padding: 12px;
   border-radius: 8px;
   background: var(--mainrh-surface-soft, #f8fbff);
-}
-
-.mainrh-candidate-process-card__meta-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
   font-size: 0.8125rem;
 }
 
-.mainrh-candidate-process-card__meta-row dt {
+.mainrh-candidate-process-card__meta dt {
   color: var(--mainrh-text-muted, #595959);
 }
 
-.mainrh-candidate-process-card__meta-row dd {
+.mainrh-candidate-process-card__meta dd {
   margin: 0;
   color: var(--mainrh-navy, #1F3550);
   font-weight: 600;
@@ -231,7 +227,7 @@
 }
 
 .mainrh-candidate-process-card__cta--exam {
-  color: var(--mainrh-teal-dark, #098a70);
+  color: var(--mainrh-teal-dark, #047857);
 }
 
 .mainrh-candidate-process-card__cta--pending {

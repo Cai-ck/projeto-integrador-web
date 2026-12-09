@@ -84,7 +84,7 @@
 }
 
 .mainrh-stepper__item--completed .mainrh-stepper__status {
-  color: var(--mainrh-teal-dark, #098a70);
+  color: var(--mainrh-teal-dark, #047857);
   font-weight: 600;
 }
 

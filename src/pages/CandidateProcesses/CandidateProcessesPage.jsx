@@ -200,7 +200,7 @@ export default function CandidateProcessesPage({ onStartExam }) {
 
       <div
         className="mainrh-candidate-processes__shell"
-        aria-hidden={isModalOpen || undefined}
+        inert={isModalOpen}
       >
         <Header authenticated profileHref="/perfil" />
 
