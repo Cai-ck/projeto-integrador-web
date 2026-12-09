@@ -5,7 +5,7 @@
 }
 
 body {
-  background: #f7f9fc;
+  background: #f4f7fb;
   font-family: "Segoe UI", sans-serif;
   color: #23395d;
 }
@@ -25,12 +25,12 @@ body {
   align-items: center;
   justify-content: space-between;
 
-  padding: 0 50px;
+  padding: 0 40px;
 }
 
 .logo h1 {
   font-size: 2rem;
-  color: #203b63;
+  color: #243b5e;
 }
 
 .logo span {
@@ -42,28 +42,29 @@ body {
   color: white;
   border: none;
   padding: 12px 22px;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
+  transition: 0.3s;
 }
 
 .perfil-btn:hover {
-  background: #274d7a;
+  background: #244c79;
 }
 
 /* CONTEÚDO */
 
 .pagina {
-  max-width: 1200px;
-  margin: auto;
-  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 30px;
 }
 
 .subtitulo {
-  font-size: 12px;
-  font-weight: bold;
-  color: #49658f;
-  letter-spacing: 1px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5d738f;
+  letter-spacing: 2px;
   margin-bottom: 10px;
 }
 
@@ -74,86 +75,124 @@ body {
 }
 
 .descricao {
+  max-width: 800px;
   color: #66768f;
-  margin-bottom: 35px;
+  line-height: 1.7;
+  margin-bottom: 30px;
 }
+
+/* LAYOUT PRINCIPAL */
 
 .layout {
   display: flex;
-  gap: 25px;
+  align-items: flex-start;
+  gap: 35px;
+  margin-top: 25px;
 }
 
+/* LISTA DE CANDIDATOS */
+
 .candidatos {
-  width: 320px;
+  width: 380px;
+  min-width: 380px;
 }
 
 .candidatos h3 {
   color: #243b5e;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
+  font-size: 1.7rem;
 }
 
+/* CARD */
+
 .card {
-  background: white;
+  background: #fff;
   border: 1px solid #dde6ef;
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 15px;
+  border-radius: 18px;
+
+  padding: 24px;
+
+  min-height: 145px;
+  margin-bottom: 18px;
+
   cursor: pointer;
-  transition: 0.3s;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  transition: all 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 .card.ativo {
   border: 2px solid #67d0c0;
-  background: #f8fffd;
+  background: #f6fffd;
 }
 
 .card h4 {
   color: #243b5e;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
+  font-size: 1.6rem;
 }
 
 .card p {
   color: #61748e;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .status {
-  font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .aprovado {
-  color: #39b894;
+  color: #27ae60;
 }
 
 .reprovado {
-  color: #e35d5d;
+  color: #e74c3c;
 }
 
 .pendente {
-  color: #f3a73b;
+  color: #f39c12;
 }
+
+/* DETALHES */
 
 .detalhes {
   flex: 1;
-  background: white;
+
+  background: #fff;
   border: 1px solid #dde6ef;
-  border-radius: 16px;
-  padding: 30px;
+  border-radius: 20px;
+
+  padding: 40px;
+
+  min-height: 640px;
+
+  display: flex;
+  flex-direction: column;
 }
 
 .detalhes h2 {
   color: #243b5e;
-  margin-bottom: 25px;
+  margin-bottom: 35px;
+  font-size: 2rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
 .info p {
-  margin-bottom: 18px;
+  margin: 0;
+  line-height: 1.7;
   color: #55657c;
 }
 
@@ -163,59 +202,72 @@ body {
 
 .sem-selecao {
   text-align: center;
-  padding-top: 80px;
+  padding-top: 100px;
+  color: #6b7d93;
 }
 
+/* BOTÕES */
+
 .acoes {
-  margin-top: 30px;
   display: flex;
-  gap: 15px;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.btn-aprovar,
+.btn-reprovar {
+  min-width: 130px;
+  height: 50px;
+
+  border: none;
+  border-radius: 12px;
+
+  cursor: pointer;
+  font-weight: 700;
+
+  transition: 0.3s;
 }
 
 .btn-aprovar {
   background: #67d0c0;
   color: #203b63;
-  border: none;
-  padding: 14px 24px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 600;
 }
 
 .btn-aprovar:hover {
-  background: #58c1b2;
+  background: #56c0b2;
 }
 
 .btn-reprovar {
   background: #2f5f96;
-  color: white;
-  border: none;
-  padding: 14px 24px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 600;
+  color: #fff;
 }
 
 .btn-reprovar:hover {
-  background: #264b75;
+  background: #244c79;
 }
+
+/* MODAL */
 
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(36, 59, 94, 0.4);
+
+  background: rgba(0, 0, 0, 0.4);
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+
+  z-index: 999;
 }
 
 .modal {
-  width: 450px;
   background: white;
-  border-radius: 18px;
-  padding: 25px;
-  border: 1px solid #dde6ef;
+  width: 100%;
+  max-width: 500px;
+
+  padding: 30px;
+  border-radius: 20px;
 }
 
 .modal h2 {
@@ -224,8 +276,9 @@ body {
 }
 
 .modal p {
-  color: #5d6d82;
-  margin-bottom: 24px;
+  color: #61748e;
+  margin-bottom: 25px;
+  line-height: 1.6;
 }
 
 .modal-botoes {
@@ -237,24 +290,26 @@ body {
 .btn-cancelar {
   background: #edf2f7;
   color: #243b5e;
+
   border: none;
+  border-radius: 10px;
+
   padding: 12px 18px;
-  border-radius: 8px;
   cursor: pointer;
 }
 
 .btn-confirmar {
   background: #2f5f96;
   color: white;
+
   border: none;
+  border-radius: 10px;
+
   padding: 12px 18px;
-  border-radius: 8px;
   cursor: pointer;
 }
 
-.btn-confirmar:hover {
-  background: #244c79;
-}
+/* BARRA DE PESQUISA ANTIGA */
 
 .barra-pesquisa {
   display: flex;
@@ -264,81 +319,98 @@ body {
 
 .barra-pesquisa input {
   flex: 1;
+
   height: 50px;
+
   border: 1px solid #d6e0ea;
   border-radius: 10px;
-  padding: 0 15px;
-  font-size: 15px;
-  outline: none;
-}
 
-.barra-pesquisa input:focus {
-  border-color: #67d0c0;
+  padding: 0 16px;
 }
 
 .barra-pesquisa button {
   background: #2f5f96;
   color: white;
+
   border: none;
-  padding: 0 25px;
   border-radius: 10px;
-  cursor: pointer;
-  font-weight: 600;
+
+  padding: 0 25px;
 }
+
+/* FONTE GRANDE */
 
 .fonte-grande {
-  font-size: 1.25rem;
-}
-
-.fonte-grande .logo h1 {
-  font-size: 2.5rem;
-}
-
-.fonte-grande .subtitulo {
-  font-size: 0.95rem;
+  font-size: 1.2rem;
 }
 
 .fonte-grande .titulo {
   font-size: 3.2rem;
 }
 
-.fonte-grande h2 {
-  font-size: 1.8rem;
-}
-
-.fonte-grande h3 {
-  font-size: 1.45rem;
-}
-
-.fonte-grande h4 {
-  font-size: 1.3rem;
-}
-
 .fonte-grande p,
-.fonte-grande button,
-.fonte-grande input,
-.fonte-grande span,
-.fonte-grande strong,
 .fonte-grande label,
-.fonte-grande li {
-  font-size: 1.2rem;
+.fonte-grande input,
+.fonte-grande button,
+.fonte-grande span,
+.fonte-grande strong {
+  font-size: 1.15rem;
 }
 
-.fonte-grande .status {
-  font-size: 1.05rem;
-}
+/* RESPONSIVO */
 
-.fonte-grande .barra-pesquisa input {
-  height: 58px;
-}
-
-
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .layout {
     flex-direction: column;
   }
 
   .candidatos {
     width: 100%;
+    min-width: 100%;
+  }
+
+  .detalhes {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .titulo {
+    font-size: 32px;
+  }
+
+  .acoes {
+    flex-direction: column;
+  }
+
+  .btn-aprovar,
+  .btn-reprovar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagina {
+    padding: 20px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+    padding: 15px;
+  }
+
+  .titulo {
+    font-size: 28px;
+  }
+
+  .candidatos {
+    min-width: 100%;
   }
 }
