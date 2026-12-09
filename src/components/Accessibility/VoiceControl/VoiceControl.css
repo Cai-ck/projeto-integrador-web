@@ -1,0 +1,150 @@
+.voice-control {
+  z-index: 999;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* Modo botão flutuante no canto inferior direito */
+.voice-control.is-floating {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+/* Modo encaixado dentro de uma caixa/barra de acessibilidade */
+.voice-control.is-inline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botão flutuante compacto */
+.voice-control__fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 46px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(29, 78, 216, 0.35);
+  border-radius: 999px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.voice-control__fab:hover {
+  background-color: #1e40af;
+  transform: translateY(-1px);
+}
+
+.voice-control__fab:active {
+  transform: scale(0.97);
+}
+
+.voice-control__fab:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.voice-control__fab.is-listening {
+  background-color: #0f766e;
+  border-color: rgba(94, 234, 212, 0.55);
+  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.35);
+}
+
+/* Barras estilo medidor de áudio (DAW / editor de som) */
+.voice-control__bars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  height: 18px;
+  width: 24px;
+}
+
+.voice-control__bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.72);
+  transform-origin: center;
+  transition: transform 0.07s linear, background-color 0.2s ease;
+}
+
+.voice-control__fab.is-listening .voice-control__bar {
+  background-color: #5eead4;
+}
+
+/* Balão compacto de transcrição / erro */
+.voice-control__popover {
+  max-width: min(280px, calc(100vw - 2.5rem));
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--voice-border, #cbd5e1);
+  background-color: var(--voice-bg, #ffffff);
+  color: var(--voice-text, #0f172a);
+  font-size: 0.78rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.voice-control__popover p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.voice-control__matched {
+  margin-top: 0.2rem !important;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.voice-control__error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Tema escuro */
+:root[data-theme="dark"] .voice-control__popover,
+.dark-mode .voice-control__popover {
+  --voice-bg: #1e293b;
+  --voice-border: #334155;
+  --voice-text: #f8fafc;
+}
+
+:root[data-theme="dark"] .voice-control__matched,
+.dark-mode .voice-control__matched {
+  color: #5eead4;
+}
+
+:root[data-theme="dark"] .voice-control__error,
+.dark-mode .voice-control__error {
+  color: #fca5a5;
+}
+
+@media (max-width: 600px) {
+  .voice-control.is-floating {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .voice-control__fab {
+    height: 42px;
+    padding: 0 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-control__fab,
+  .voice-control__bar {
+    transition: none;
+  }
+}
