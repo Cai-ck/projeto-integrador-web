@@ -86,3 +86,10 @@
     padding: 6px 10px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mainrh-pagination__nav,
+  .mainrh-pagination__page {
+    transition: none;
+  }
+}

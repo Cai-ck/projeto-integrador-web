@@ -5,7 +5,7 @@ Camada reutilizável do MainRH para anúncios dinâmicos e ocultação visual ac
 ## Como usar nas páginas
 
 ```jsx
-import ScreenReaderAnnouncer from '../../components/ScreenReaderAnnouncer/ScreenReaderAnnouncer'
+import ScreenReaderAnnouncer from '../../components/Accessibility/ScreenReaderAnnouncer/ScreenReaderAnnouncer'
 import { useScreenReaderAnnouncer } from '../../hooks/useScreenReaderAnnouncer'
 import '../../styles/accessibility.css'
 

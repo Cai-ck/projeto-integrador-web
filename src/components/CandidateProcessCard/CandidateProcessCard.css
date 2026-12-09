@@ -244,3 +244,15 @@
 .mainrh-candidate-process-card:hover .mainrh-candidate-process-card__arrow {
   transform: translateX(3px);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mainrh-candidate-process-card,
+  .mainrh-candidate-process-card__arrow {
+    transition: none;
+  }
+
+  .mainrh-candidate-process-card:hover,
+  .mainrh-candidate-process-card:hover .mainrh-candidate-process-card__arrow {
+    transform: none;
+  }
+}

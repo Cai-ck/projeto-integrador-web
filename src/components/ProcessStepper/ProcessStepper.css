@@ -154,3 +154,9 @@
     padding: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mainrh-stepper__node {
+    transition: none;
+  }
+}

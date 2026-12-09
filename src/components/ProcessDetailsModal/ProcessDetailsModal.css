@@ -410,3 +410,10 @@
     width: 100%;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .mainrh-modal__accordion-icon,
+  .mainrh-modal__exam-button {
+    transition: none;
+  }
+}

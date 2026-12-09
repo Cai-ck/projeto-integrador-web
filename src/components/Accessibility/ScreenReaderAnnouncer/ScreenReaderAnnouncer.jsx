@@ -1,4 +1,4 @@
-import '../../styles/accessibility.css'
+import '../../../styles/accessibility.css'
 
 /**
  * Região live WAI-ARIA sempre montada no DOM para anúncios de leitor de tela.
