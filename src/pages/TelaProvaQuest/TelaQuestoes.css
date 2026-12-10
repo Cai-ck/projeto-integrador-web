@@ -7,7 +7,7 @@
   color: #1e293b;
 }
 
-.tela-questoes-main {
+.tela-questoes-container .tela-questoes-main {
   flex: 1;
   display: flex;
   justify-content: center;
@@ -21,7 +21,7 @@
 }
 
 /* Card da Questão */
-.questao-card {
+.tela-questoes-container .questao-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -35,7 +35,7 @@
 }
 
 /* Barra de Progresso */
-.progresso-trilha {
+.tela-questoes-container .progresso-trilha {
   width: 100%;
   height: 10px;
   background-color: #e2e8f0;
@@ -44,7 +44,7 @@
   margin-bottom: 26px;
 }
 
-.progresso-preenchimento {
+.tela-questoes-container .progresso-preenchimento {
   height: 100%;
   background: linear-gradient(90deg, #234E83 0%, #0d9488 100%);
   border-radius: 999px;
@@ -52,7 +52,7 @@
 }
 
 /* Alerta de Questões em Branco */
-.alerta-incompleto {
+.tela-questoes-container .alerta-incompleto {
   background-color: #fef2f2;
   border: 1px solid #fecaca;
   border-left: 4px solid #ef4444;
@@ -65,11 +65,11 @@
 }
 
 /* Títulos */
-.questao-cabecalho {
+.tela-questoes-container .questao-cabecalho {
   margin-bottom: 24px;
 }
 
-.questao-titulo {
+.tela-questoes-container .questao-titulo {
   font-size: 1.45rem;
   font-weight: 700;
   margin: 0 0 10px 0;
@@ -77,7 +77,7 @@
   letter-spacing: -0.01em;
 }
 
-.questao-descricao {
+.tela-questoes-container .questao-descricao {
   font-size: 1.02rem;
   line-height: 1.5;
   margin: 0;
@@ -85,13 +85,13 @@
 }
 
 /* Alternativas */
-.alternativas-lista {
+.tela-questoes-container .alternativas-lista {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.alternativa-item {
+.tela-questoes-container .alternativa-item {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -105,29 +105,29 @@
   transition: all 0.2s ease;
 }
 
-.alternativa-item:hover:not(:disabled) {
+.tela-questoes-container .alternativa-item:hover:not(:disabled) {
   border-color: #234E83;
   background-color: #f0f6ff;
   transform: translateY(-1px);
 }
 
-.alternativa-item:hover:not(:disabled) .alternativa-letra {
+.tela-questoes-container .alternativa-item:hover:not(:disabled) .alternativa-letra {
   background-color: #dbeafe;
   color: #234E83;
 }
 
-.alternativa-item:disabled {
+.tela-questoes-container .alternativa-item:disabled {
   cursor: not-allowed;
   opacity: 0.75;
 }
 
-.alternativa-item.selecionada {
+.tela-questoes-container .alternativa-item.selecionada {
   border-color: #16a34a;
   background-color: #f0fdf4;
   box-shadow: 0 2px 8px rgba(22, 163, 74, 0.08);
 }
 
-.alternativa-letra {
+.tela-questoes-container .alternativa-letra {
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -142,19 +142,19 @@
   transition: all 0.2s ease;
 }
 
-.alternativa-item.selecionada .alternativa-letra {
+.tela-questoes-container .alternativa-item.selecionada .alternativa-letra {
   background-color: #16a34a;
   color: #ffffff;
 }
 
-.alternativa-texto {
+.tela-questoes-container .alternativa-texto {
   font-size: 0.98rem;
   color: #1e293b;
   font-weight: 500;
 }
 
 /* Rodapé de Navegação */
-.questao-rodape {
+.tela-questoes-container .questao-rodape {
   margin-top: 28px;
   padding-top: 18px;
   border-top: 1px solid #f1f5f9;
@@ -163,7 +163,7 @@
   align-items: center;
 }
 
-.btn-navegacao {
+.tela-questoes-container .btn-navegacao {
   background: transparent;
   border: none;
   display: flex;
@@ -179,23 +179,23 @@
   transition: all 0.2s ease;
 }
 
-.btn-navegacao:hover:not(:disabled) {
+.tela-questoes-container .btn-navegacao:hover:not(:disabled) {
   background-color: #f0f6ff;
 }
 
-.btn-navegacao:disabled {
+.tela-questoes-container .btn-navegacao:disabled {
   color: #94a3b8;
   cursor: not-allowed;
 }
 
-.seta-icone {
+.tela-questoes-container .seta-icone {
   font-size: 1.4rem;
   line-height: 1;
 }
 
 /* Botão Enviar */
-.btn-enviar-prova {
-  background-color: #234E83; 
+.tela-questoes-container .btn-enviar-prova {
+  background-color: #234E83;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -206,28 +206,28 @@
   transition: background-color 0.2s ease;
 }
 
-.btn-enviar-prova:hover:not(:disabled) {
+.tela-questoes-container .btn-enviar-prova:hover:not(:disabled) {
   background-color: #183A64;
 }
 
-.btn-enviar-prova:disabled {
+.tela-questoes-container .btn-enviar-prova:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.paginacao-centro {
+.tela-questoes-container .paginacao-centro {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
 
-.bolinhas-indicador {
+.tela-questoes-container .bolinhas-indicador {
   display: flex;
   gap: 7px;
 }
 
-.bolinha {
+.tela-questoes-container .bolinha {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -235,19 +235,19 @@
   transition: all 0.2s ease;
 }
 
-.bolinha.ativa {
+.tela-questoes-container .bolinha.ativa {
   background-color: #234E83;
   transform: scale(1.2);
 }
 
-.paginacao-texto {
+.tela-questoes-container .paginacao-texto {
   font-size: 0.9rem;
   font-weight: 600;
   color: #64748b;
 }
 
 /* Coluna Lateral Direita (Cronômetro + Questionário) */
-.coluna-lateral-direita {
+.tela-questoes-container .coluna-lateral-direita {
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -256,7 +256,7 @@
 }
 
 /* Card do Cronômetro */
-.cronometro-card {
+.tela-questoes-container .cronometro-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -271,7 +271,7 @@
   box-sizing: border-box;
 }
 
-.cronometro-titulo {
+.tela-questoes-container .cronometro-titulo {
   font-size: 1.15rem;
   font-weight: 700;
   color: #0f172a;
@@ -281,7 +281,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.cronometro-tempo {
+.tela-questoes-container .cronometro-tempo {
   font-size: 1.65rem;
   font-weight: 700;
   color: #234E83;
@@ -293,18 +293,18 @@
 }
 
 /* Alerta visual nos últimos 5 minutos */
-.cronometro-card.critico {
+.tela-questoes-container .cronometro-card.critico {
   background-color: #fef2f2;
   border-color: #fecaca;
 }
 
-.cronometro-card.critico .cronometro-titulo,
-.cronometro-card.critico .cronometro-tempo {
+.tela-questoes-container .cronometro-card.critico .cronometro-titulo,
+.tela-questoes-container .cronometro-card.critico .cronometro-tempo {
   color: #dc2626;
 }
 
 /* Painel Lateral: Questionário */
-.questionario-card {
+.tela-questoes-container .questionario-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -316,7 +316,7 @@
   box-sizing: border-box;
 }
 
-.questionario-titulo {
+.tela-questoes-container .questionario-titulo {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 20px 0;
@@ -325,14 +325,14 @@
   color: #0f172a;
 }
 
-.questionario-grid {
+.tela-questoes-container .questionario-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
   justify-items: center;
 }
 
-.questionario-bolinha {
+.tela-questoes-container .questionario-bolinha {
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -348,40 +348,40 @@
   transition: all 0.2s ease;
 }
 
-.questionario-bolinha:hover:not(:disabled) {
+.tela-questoes-container .questionario-bolinha:hover:not(:disabled) {
   border-color: #234E83;
   transform: scale(1.06);
 }
 
-.questionario-bolinha:disabled {
+.tela-questoes-container .questionario-bolinha:disabled {
   cursor: not-allowed;
 }
 
-.questionario-bolinha.respondida {
+.tela-questoes-container .questionario-bolinha.respondida {
   background-color: #dcfce7;
   color: #15803d;
   border-color: #22c55e;
 }
 
-.questionario-bolinha.pulada {
+.tela-questoes-container .questionario-bolinha.pulada {
   background-color: #fef9c3;
   color: #a16207;
   border-color: #eab308;
 }
 
-.questionario-bolinha.pendente-erro {
+.tela-questoes-container .questionario-bolinha.pendente-erro {
   background-color: #fee2e2;
   color: #b91c1c;
   border-color: #ef4444;
 }
 
-.questionario-bolinha.atual {
+.tela-questoes-container .questionario-bolinha.atual {
   box-shadow: 0 0 0 3px #234E83;
   font-weight: 700;
 }
 
 /* Caixinha (Modal) de Confirmação e Aviso */
-.modal-overlay {
+.tela-questoes-container .modal-overlay {
   position: fixed;
   inset: 0;
   background-color: rgba(15, 23, 42, 0.45);
@@ -393,7 +393,7 @@
   z-index: 1000;
 }
 
-.modal-box {
+.tela-questoes-container .modal-box {
   background-color: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 12px;
@@ -405,18 +405,18 @@
   box-sizing: border-box;
 }
 
-.modal-tempo-esgotado {
+.tela-questoes-container .modal-tempo-esgotado {
   border-top: 5px solid #dc2626;
 }
 
-.modal-tempo-titulo {
+.tela-questoes-container .modal-tempo-titulo {
   font-size: 1.25rem;
   font-weight: 700;
   color: #dc2626;
   margin: 0 0 12px 0;
 }
 
-.modal-mensagem {
+.tela-questoes-container .modal-mensagem {
   font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.5;
@@ -424,15 +424,15 @@
   margin: 0 0 24px 0;
 }
 
-.modal-acoes {
+.tela-questoes-container .modal-acoes {
   display: flex;
   justify-content: center;
   gap: 14px;
 }
 
 /* Botões do Modal */
-.btn-modal-cancelar,
-.btn-modal-confirmar {
+.tela-questoes-container .btn-modal-cancelar,
+.tela-questoes-container .btn-modal-confirmar {
   border-radius: 6px;
   padding: 10px 24px;
   min-width: 130px;
@@ -442,51 +442,51 @@
   transition: all 0.2s ease;
 }
 
-.btn-modal-cancelar {
+.tela-questoes-container .btn-modal-cancelar {
   background-color: transparent;
   color: #475569;
   border: 1.5px solid #cbd5e1;
 }
 
-.btn-modal-cancelar:hover {
+.tela-questoes-container .btn-modal-cancelar:hover {
   background-color: #f1f5f9;
   color: #1e293b;
 }
 
-.btn-modal-confirmar {
-  background-color: #234E83; 
+.tela-questoes-container .btn-modal-confirmar {
+  background-color: #234E83;
   color: #ffffff;
   border: none;
 }
 
-.btn-modal-confirmar:hover {
+.tela-questoes-container .btn-modal-confirmar:hover {
   background-color: #183A64;
 }
 
 @media (max-width: 900px) {
-  .tela-questoes-main {
+  .tela-questoes-container .tela-questoes-main {
     flex-direction: column;
     align-items: center;
   }
 
-  .questao-card,
-  .coluna-lateral-direita {
+  .tela-questoes-container .questao-card,
+  .tela-questoes-container .coluna-lateral-direita {
     width: 100%;
     max-width: 720px;
   }
 }
 
 @media (max-width: 600px) {
-  .questao-card {
+  .tela-questoes-container .questao-card {
     padding: 24px 20px;
   }
 
-  .modal-acoes {
+  .tela-questoes-container .modal-acoes {
     flex-direction: column-reverse;
   }
 
-  .btn-modal-cancelar,
-  .btn-modal-confirmar {
+  .tela-questoes-container .btn-modal-cancelar,
+  .tela-questoes-container .btn-modal-confirmar {
     width: 100%;
   }
 }

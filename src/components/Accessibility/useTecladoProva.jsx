@@ -86,7 +86,7 @@ export function useTecladoProva({
         return;
       }
 
-      if (!e.ctrlKey && !e.altKey && !e.metaKey && onSelecionarAlternativa) {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && onSelecionarAlternativa) {
         const tecla = e.key.toUpperCase();
         if (LETRAS_ALTERNATIVAS.includes(tecla)) {
           e.preventDefault();
@@ -94,7 +94,9 @@ export function useTecladoProva({
           return;
         }
 
-        const indiceNumero = Number(e.key) - 1;
+        const matchNumero = e.code?.match(/^Digit([1-5])$/);
+        const numero = matchNumero ? Number(matchNumero[1]) : Number(e.key);
+        const indiceNumero = numero - 1;
         if (indiceNumero >= 0 && indiceNumero < LETRAS_ALTERNATIVAS.length) {
           e.preventDefault();
           onSelecionarAlternativa(LETRAS_ALTERNATIVAS[indiceNumero]);

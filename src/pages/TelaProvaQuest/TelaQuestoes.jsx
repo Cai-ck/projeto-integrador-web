@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Header from '../../components/Header/Header';
-import { AccessibilityNav } from '../../components/accessibility/AccessibilityNav';
-import { useTecladoProva } from '../../components/accessibility/useTecladoProva';
+import { AccessibilityNav } from '../../components/Accessibility/AccessibilityNav';
+import { useTecladoProva } from '../../components/Accessibility/useTecladoProva';
 import './TelaQuestoes.css';
 
 const QUESTOES_EXEMPLO = Array.from({ length: 12 }, (_, i) => ({
@@ -22,7 +22,7 @@ const ATALHOS_TELA_QUESTOES = [
   { acao: 'Navegar entre áreas da tela', tecla: 'Tab / Shift + Tab' },
   { acao: 'Mover entre alternativas A–E', tecla: '↑ / ↓' },
   { acao: 'Confirmar alternativa ou botão', tecla: 'Enter / Espaço' },
-  { acao: 'Marcar alternativa diretamente', tecla: 'A – E ou 1 – 5' },
+  { acao: 'Marcar alternativa diretamente', tecla: 'Alt + A–E ou Alt + 1–5' },
   { acao: 'Próxima questão', tecla: 'Alt + →' },
   { acao: 'Questão anterior', tecla: 'Alt + ←' },
   { acao: 'Enviar prova (na última questão)', tecla: 'Alt + Enter' },
@@ -75,36 +75,35 @@ export function TelaQuestoes({ onEnviarProva }) {
     if (provaFinalizada) return;
 
     const intervalo = setInterval(() => {
-      setTempoRestante((prev) => {
-        if (prev === 301) {
-          setAnuncioLeitor('Atenção: restam 5 minutos para encerrar a prova.');
-        }
-
-        if (prev <= 1) {
-          clearInterval(intervalo);
-          setProvaFinalizada(true);
-          setMostrarModalConfirmacao(false);
-          setMostrarModalTempoEsgotado(true);
-          setAnuncioLeitor(
-            'Tempo esgotado! Suas respostas foram enviadas automaticamente.'
-          );
-
-          if (onEnviarProva) {
-            onEnviarProva(respostasRef.current);
-          } else {
-            console.log(
-              'Tempo esgotado! Prova enviada automaticamente do jeito que está:',
-              respostasRef.current
-            );
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTempoRestante((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
 
     return () => clearInterval(intervalo);
-  }, [provaFinalizada, onEnviarProva]);
+  }, [provaFinalizada]);
+
+  useEffect(() => {
+    if (provaFinalizada || tempoRestante > 0) return;
+
+    const timerEnvio = setTimeout(() => {
+      setProvaFinalizada(true);
+      setMostrarModalConfirmacao(false);
+      setMostrarModalTempoEsgotado(true);
+      setAnuncioLeitor(
+        'Tempo esgotado! Suas respostas foram enviadas automaticamente.'
+      );
+
+      if (onEnviarProva) {
+        onEnviarProva(respostasRef.current);
+      } else {
+        console.log(
+          'Tempo esgotado! Prova enviada automaticamente do jeito que está:',
+          respostasRef.current
+        );
+      }
+    }, 0);
+
+    return () => clearTimeout(timerEnvio);
+  }, [tempoRestante, provaFinalizada, onEnviarProva]);
 
   const navegarParaQuestao = (novoIndice) => {
     if (provaFinalizada || novoIndice < 0 || novoIndice >= totalQuestoes) return;
@@ -213,7 +212,6 @@ export function TelaQuestoes({ onEnviarProva }) {
     modalAberto: algumModalAberto,
     onFecharModal: () => {
       if (mostrarModalConfirmacao) fecharModalConfirmacao();
-      if (ajudaAberta) setAjudaAberta(false);
     },
     modalRef: mostrarModalConfirmacao
       ? modalConfirmacaoRef
@@ -229,12 +227,16 @@ export function TelaQuestoes({ onEnviarProva }) {
   });
 
   const letraSelecionadaAtual = respostas[questaoAtual.id];
+  const anuncioFinal =
+    !provaFinalizada && tempoRestante === 300
+      ? 'Atenção: restam 5 minutos para encerrar a prova.'
+      : anuncioLeitor;
 
   return (
     <div className="tela-questoes-container a11y-scope">
       <AccessibilityNav
         conteudoPrincipalId="questao-principal"
-        anuncio={anuncioLeitor}
+        anuncio={anuncioFinal}
         atalhos={ATALHOS_TELA_QUESTOES}
         abertoExternamente={ajudaAberta}
         onAbrirExterno={() => setAjudaAberta(true)}
@@ -440,7 +442,7 @@ export function TelaQuestoes({ onEnviarProva }) {
               Tem certeza que deseja enviar suas respostas da prova? Essa ação não pode ser revertida
             </p>
 
-            <div className="modal-acoes">
+          <div className="modal-acoes">
               <button
                 type="button"
                 className="btn-modal-cancelar"
@@ -489,4 +491,6 @@ export function TelaQuestoes({ onEnviarProva }) {
       )}
     </div>
   );
-}
+}  
+
+            

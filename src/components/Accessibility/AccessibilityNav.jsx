@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import './AccessibilityNav.css';
 
 export function AccessibilityNav({
@@ -16,11 +16,11 @@ export function AccessibilityNav({
   const modalAjudaRef = useRef(null);
   const btnTriggerRef = useRef(null);
 
-  const fecharAjuda = () => {
+  const fecharAjuda = useCallback(() => {
     setAjudaAbertaInterna(false);
     if (onFecharExterno) onFecharExterno();
     setTimeout(() => btnTriggerRef.current?.focus(), 0);
-  };
+  }, [onFecharExterno]);
 
   const abrirAjuda = () => {
     setAjudaAbertaInterna(true);
@@ -30,19 +30,40 @@ export function AccessibilityNav({
   useEffect(() => {
     if (!ajudaAberta || !modalAjudaRef.current) return;
 
-    const btnFechar = modalAjudaRef.current.querySelector('button');
-    btnFechar?.focus();
+    const container = modalAjudaRef.current;
+    const focaveis = container.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+
+    if (focaveis.length > 0) {
+      focaveis[0].focus();
+    }
 
     const handleKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
         fecharAjuda();
+        return;
+      }
+
+      if (e.key === 'Tab' && focaveis.length > 0) {
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+
+        if (e.shiftKey && document.activeElement === primeiro) {
+          e.preventDefault();
+          ultimo.focus();
+        } else if (!e.shiftKey && document.activeElement === ultimo) {
+          e.preventDefault();
+          primeiro.focus();
+        }
       }
     };
 
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
-  }, [ajudaAberta]);
+  }, [ajudaAberta, fecharAjuda]);
 
   return (
     <>

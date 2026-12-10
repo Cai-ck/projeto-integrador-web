@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Header from '../../components/Header/Header';
-import { AccessibilityNav } from '../../components/accessibility/AccessibilityNav';
-import { useTecladoProva } from '../../components/accessibility/useTecladoProva';
+import { AccessibilityNav } from '../../components/Accessibility/AccessibilityNav';
+import { useTecladoProva } from '../../components/Accessibility/useTecladoProva';
 import './TelaProva.css';
 
 const ATALHOS_TELA_AVISO = [
