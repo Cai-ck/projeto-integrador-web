@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Header from '../../components/Header/Header';
+import { AccessibilityNav } from '../../components/accessibility/AccessibilityNav';
+import { useTecladoProva } from '../../components/accessibility/useTecladoProva';
 import './TelaQuestoes.css';
 
 const QUESTOES_EXEMPLO = Array.from({ length: 12 }, (_, i) => ({
@@ -15,6 +17,18 @@ const QUESTOES_EXEMPLO = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 const TEMPO_TOTAL_SEGUNDOS = 60 * 60; // 1 hora = 3600 segundos
+
+const ATALHOS_TELA_QUESTOES = [
+  { acao: 'Navegar entre áreas da tela', tecla: 'Tab / Shift + Tab' },
+  { acao: 'Mover entre alternativas A–E', tecla: '↑ / ↓' },
+  { acao: 'Confirmar alternativa ou botão', tecla: 'Enter / Espaço' },
+  { acao: 'Marcar alternativa diretamente', tecla: 'A – E ou 1 – 5' },
+  { acao: 'Próxima questão', tecla: 'Alt + →' },
+  { acao: 'Questão anterior', tecla: 'Alt + ←' },
+  { acao: 'Enviar prova (na última questão)', tecla: 'Alt + Enter' },
+  { acao: 'Fechar janela de confirmação', tecla: 'Esc' },
+  { acao: 'Abrir ou fechar este guia', tecla: 'Alt + H' },
+];
 
 function formatarTempo(segundosTotais) {
   const horas = Math.floor(segundosTotais / 3600);
@@ -33,8 +47,15 @@ export function TelaQuestoes({ onEnviarProva }) {
   const [tentouEnviarIncompleto, setTentouEnviarIncompleto] = useState(false);
   const [mostrarModalConfirmacao, setMostrarModalConfirmacao] = useState(false);
   const [mostrarModalTempoEsgotado, setMostrarModalTempoEsgotado] = useState(false);
+  const [ajudaAberta, setAjudaAberta] = useState(false);
   const [tempoRestante, setTempoRestante] = useState(TEMPO_TOTAL_SEGUNDOS);
   const [provaFinalizada, setProvaFinalizada] = useState(false);
+  const [anuncioLeitor, setAnuncioLeitor] = useState('');
+
+  const tituloQuestaoRef = useRef(null);
+  const alternativasRefs = useRef([]);
+  const modalConfirmacaoRef = useRef(null);
+  const modalTempoRef = useRef(null);
 
   const respostasRef = useRef(respostas);
   useEffect(() => {
@@ -55,11 +76,18 @@ export function TelaQuestoes({ onEnviarProva }) {
 
     const intervalo = setInterval(() => {
       setTempoRestante((prev) => {
+        if (prev === 301) {
+          setAnuncioLeitor('Atenção: restam 5 minutos para encerrar a prova.');
+        }
+
         if (prev <= 1) {
           clearInterval(intervalo);
           setProvaFinalizada(true);
           setMostrarModalConfirmacao(false);
           setMostrarModalTempoEsgotado(true);
+          setAnuncioLeitor(
+            'Tempo esgotado! Suas respostas foram enviadas automaticamente.'
+          );
 
           if (onEnviarProva) {
             onEnviarProva(respostasRef.current);
@@ -91,6 +119,11 @@ export function TelaQuestoes({ onEnviarProva }) {
     }));
 
     setIndiceAtual(novoIndice);
+    setAnuncioLeitor(`Questão ${idDestino} de ${totalQuestoes}.`);
+
+    setTimeout(() => {
+      tituloQuestaoRef.current?.focus();
+    }, 0);
   };
 
   const selecionarAlternativa = (letra) => {
@@ -101,10 +134,30 @@ export function TelaQuestoes({ onEnviarProva }) {
       [questaoAtual.id]: letra,
     };
     setRespostas(novasRespostas);
+    setAnuncioLeitor(`Alternativa ${letra} selecionada na questão ${questaoAtual.id}.`);
 
     const aindaFaltaAlguma = QUESTOES_EXEMPLO.some((q) => !novasRespostas[q.id]);
     if (!aindaFaltaAlguma) {
       setTentouEnviarIncompleto(false);
+    }
+  };
+
+  const handleAlternativaKeyDown = (e, indexAtualAlt) => {
+    const totalAlt = questaoAtual.alternativas.length;
+    let proximoIndice = null;
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      proximoIndice = (indexAtualAlt + 1) % totalAlt;
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      proximoIndice = (indexAtualAlt - 1 + totalAlt) % totalAlt;
+    }
+
+    if (proximoIndice !== null) {
+      const proximaLetra = questaoAtual.alternativas[proximoIndice].letra;
+      selecionarAlternativa(proximaLetra);
+      alternativasRefs.current[proximoIndice]?.focus();
     }
   };
 
@@ -121,6 +174,11 @@ export function TelaQuestoes({ onEnviarProva }) {
 
     if (qtdEmBranco > 0) {
       setTentouEnviarIncompleto(true);
+      setAnuncioLeitor(
+        `Atenção: você ainda possui ${qtdEmBranco} ${
+          qtdEmBranco === 1 ? 'questão em branco' : 'questões em branco'
+        }.`
+      );
       return;
     }
 
@@ -135,6 +193,7 @@ export function TelaQuestoes({ onEnviarProva }) {
   const confirmarEnvio = () => {
     setMostrarModalConfirmacao(false);
     setProvaFinalizada(true);
+    setAnuncioLeitor('Prova enviada com sucesso.');
     if (onEnviarProva) {
       onEnviarProva(respostas);
     } else {
@@ -146,13 +205,54 @@ export function TelaQuestoes({ onEnviarProva }) {
     setMostrarModalTempoEsgotado(false);
   };
 
+  const algumModalAberto =
+    mostrarModalConfirmacao || mostrarModalTempoEsgotado || ajudaAberta;
+
+  useTecladoProva({
+    ativo: !provaFinalizada,
+    modalAberto: algumModalAberto,
+    onFecharModal: () => {
+      if (mostrarModalConfirmacao) fecharModalConfirmacao();
+      if (ajudaAberta) setAjudaAberta(false);
+    },
+    modalRef: mostrarModalConfirmacao
+      ? modalConfirmacaoRef
+      : mostrarModalTempoEsgotado
+      ? modalTempoRef
+      : null,
+    onSelecionarAlternativa: selecionarAlternativa,
+    onAvancar: irParaProxima,
+    onVoltar: irParaAnterior,
+    onAbrirConfirmacaoEnvio: handleClicarEnviar,
+    ehUltimaQuestao,
+    onAlternarAjuda: () => setAjudaAberta((prev) => !prev),
+  });
+
+  const letraSelecionadaAtual = respostas[questaoAtual.id];
+
   return (
-    <div className="tela-questoes-container">
+    <div className="tela-questoes-container a11y-scope">
+      <AccessibilityNav
+        conteudoPrincipalId="questao-principal"
+        anuncio={anuncioLeitor}
+        atalhos={ATALHOS_TELA_QUESTOES}
+        abertoExternamente={ajudaAberta}
+        onAbrirExterno={() => setAjudaAberta(true)}
+        onFecharExterno={() => setAjudaAberta(false)}
+      />
+
       <Header />
 
-      <main className="tela-questoes-main">
+      <main id="questao-principal" tabIndex={-1} className="tela-questoes-main">
         <section className="questao-card" aria-labelledby="titulo-questao">
-          <div className="progresso-trilha">
+          <div
+            className="progresso-trilha"
+            role="progressbar"
+            aria-label="Progresso de questões respondidas"
+            aria-valuemin={0}
+            aria-valuemax={totalQuestoes}
+            aria-valuenow={qtdRespondidas}
+          >
             <div
               className="progresso-preenchimento"
               style={{ width: `${progressoPercentual}%` }}
@@ -168,23 +268,46 @@ export function TelaQuestoes({ onEnviarProva }) {
           )}
 
           <div className="questao-cabecalho">
-            <h1 id="titulo-questao" className="questao-titulo">
+            <h1
+              id="titulo-questao"
+              ref={tituloQuestaoRef}
+              tabIndex={-1}
+              className="questao-titulo"
+            >
               Questão {questaoAtual.id} de {totalQuestoes}
             </h1>
             <p className="questao-descricao">{questaoAtual.descricao}</p>
           </div>
 
-          <div className="alternativas-lista">
-            {questaoAtual.alternativas.map((alt) => {
-              const selecionada = respostas[questaoAtual.id] === alt.letra;
+          <div
+            className="alternativas-lista"
+            role="radiogroup"
+            aria-labelledby="titulo-questao"
+          >
+            {questaoAtual.alternativas.map((alt, idx) => {
+              const selecionada = letraSelecionadaAtual === alt.letra;
+              const tabIndexRadio = letraSelecionadaAtual
+                ? selecionada
+                  ? 0
+                  : -1
+                : idx === 0
+                ? 0
+                : -1;
 
               return (
                 <button
                   key={alt.letra}
+                  ref={(el) => {
+                    alternativasRefs.current[idx] = el;
+                  }}
                   type="button"
+                  role="radio"
+                  aria-checked={selecionada}
+                  tabIndex={tabIndexRadio}
                   disabled={provaFinalizada}
                   className={`alternativa-item ${selecionada ? 'selecionada' : ''}`}
                   onClick={() => selecionarAlternativa(alt.letra)}
+                  onKeyDown={(e) => handleAlternativaKeyDown(e, idx)}
                 >
                   <span className="alternativa-letra">{alt.letra}</span>
                   <span className="alternativa-texto">{alt.texto}</span>
@@ -199,13 +322,14 @@ export function TelaQuestoes({ onEnviarProva }) {
               className="btn-navegacao"
               onClick={irParaAnterior}
               disabled={indiceAtual === 0 || provaFinalizada}
+              aria-label="Questão anterior (Alt + Seta Esquerda)"
             >
-              <span className="seta-icone">←</span>
+              <span className="seta-icone" aria-hidden="true">←</span>
               <span>Anterior</span>
             </button>
 
             <div className="paginacao-centro">
-              <div className="bolinhas-indicador">
+              <div className="bolinhas-indicador" aria-hidden="true">
                 {[0, 1, 2, 3, 4, 5].map((dot) => (
                   <span
                     key={dot}
@@ -224,6 +348,7 @@ export function TelaQuestoes({ onEnviarProva }) {
                 className="btn-enviar-prova"
                 onClick={handleClicarEnviar}
                 disabled={provaFinalizada}
+                aria-label="Enviar prova (Alt + Enter)"
               >
                 Enviar
               </button>
@@ -233,8 +358,9 @@ export function TelaQuestoes({ onEnviarProva }) {
                 className="btn-navegacao"
                 onClick={irParaProxima}
                 disabled={provaFinalizada}
+                aria-label="Próxima questão (Alt + Seta Direita)"
               >
-                <span className="seta-icone">→</span>
+                <span className="seta-icone" aria-hidden="true">→</span>
                 <span>Próxima</span>
               </button>
             )}
@@ -244,7 +370,8 @@ export function TelaQuestoes({ onEnviarProva }) {
         <div className="coluna-lateral-direita">
           <div
             className={`cronometro-card ${tempoCritico ? 'critico' : ''}`}
-            aria-live="polite"
+            role="timer"
+            aria-label={`Tempo restante: ${formatarTempo(tempoRestante)}`}
           >
             <h2 className="cronometro-titulo">Cronômetro</h2>
             <p className="cronometro-tempo">{formatarTempo(tempoRestante)}</p>
@@ -276,6 +403,7 @@ export function TelaQuestoes({ onEnviarProva }) {
                     key={q.id}
                     type="button"
                     disabled={provaFinalizada}
+                    aria-current={estaAtual ? 'step' : undefined}
                     title={`Ir para a questão ${q.id}`}
                     aria-label={`Questão ${q.id}${
                       foiRespondida
@@ -307,7 +435,7 @@ export function TelaQuestoes({ onEnviarProva }) {
           aria-modal="true"
           aria-labelledby="modal-titulo"
         >
-          <div className="modal-box">
+          <div className="modal-box" ref={modalConfirmacaoRef}>
             <p id="modal-titulo" className="modal-mensagem">
               Tem certeza que deseja enviar suas respostas da prova? Essa ação não pode ser revertida
             </p>
@@ -339,7 +467,7 @@ export function TelaQuestoes({ onEnviarProva }) {
           aria-modal="true"
           aria-labelledby="modal-tempo-titulo"
         >
-          <div className="modal-box modal-tempo-esgotado">
+          <div className="modal-box modal-tempo-esgotado" ref={modalTempoRef}>
             <h3 id="modal-tempo-titulo" className="modal-tempo-titulo">
               Tempo esgotado!
             </h3>

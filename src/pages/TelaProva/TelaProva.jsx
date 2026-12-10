@@ -1,13 +1,43 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '../../components/Header/Header';
+import { AccessibilityNav } from '../../components/accessibility/AccessibilityNav';
+import { useTecladoProva } from '../../components/accessibility/useTecladoProva';
 import './TelaProva.css';
 
+const ATALHOS_TELA_AVISO = [
+  { acao: 'Navegar entre os botões', tecla: 'Tab / Shift + Tab' },
+  { acao: 'Confirmar ação focada', tecla: 'Enter / Espaço' },
+  { acao: 'Iniciar a prova agora', tecla: 'Alt + Enter' },
+  { acao: 'Voltar para a tela anterior', tecla: 'Alt + ←' },
+  { acao: 'Abrir ou fechar este guia', tecla: 'Alt + H' },
+];
+
 export function TelaProva({ onIniciarProva, onVoltar }) {
+  const [ajudaAberta, setAjudaAberta] = useState(false);
+
+  useTecladoProva({
+    ativo: true,
+    modalAberto: ajudaAberta,
+    onVoltar,
+    onAbrirConfirmacaoEnvio: onIniciarProva,
+    ehUltimaQuestao: true,
+    onAlternarAjuda: () => setAjudaAberta((prev) => !prev),
+  });
+
   return (
-    <div className="tela-prova-container">
+    <div className="tela-prova-container a11y-scope">
+      <AccessibilityNav
+        conteudoPrincipalId="aviso-principal"
+        anuncio="Tela de aviso da avaliação online de Backend carregada. Use Tab para navegar e Enter para confirmar."
+        atalhos={ATALHOS_TELA_AVISO}
+        abertoExternamente={ajudaAberta}
+        onAbrirExterno={() => setAjudaAberta(true)}
+        onFecharExterno={() => setAjudaAberta(false)}
+      />
+
       <Header />
 
-      <main className="tela-prova-main">
+      <main id="aviso-principal" tabIndex={-1} className="tela-prova-main">
         <section className="aviso-card" aria-labelledby="titulo-aviso">
           <div className="aviso-faixa-topo" aria-hidden="true" />
 
@@ -43,7 +73,7 @@ export function TelaProva({ onIniciarProva, onVoltar }) {
               </p>
             </div>
 
-            <div className="aviso-alerta-box">
+            <div className="aviso-alerta-box" role="note">
               <p>
                 <strong>Atenção antes de começar:</strong> Assim que você iniciar, o cronômetro começará a contar e não poderá ser pausado. Trocas de aba ou saídas da tela podem gerar alertas ou encerrar a tentativa automaticamente. Deseja iniciar agora?
               </p>

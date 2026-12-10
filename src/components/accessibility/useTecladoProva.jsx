@@ -1,0 +1,117 @@
+import { useEffect } from 'react';
+
+const LETRAS_ALTERNATIVAS = ['A', 'B', 'C', 'D', 'E'];
+
+export function useTecladoProva({
+  ativo = true,
+  modalAberto = false,
+  onFecharModal,
+  modalRef,
+  onSelecionarAlternativa,
+  onAvancar,
+  onVoltar,
+  onAbrirConfirmacaoEnvio,
+  ehUltimaQuestao = false,
+  onAlternarAjuda,
+}) {
+  useEffect(() => {
+    if (!modalAberto || !modalRef?.current) return;
+
+    const container = modalRef.current;
+    const focaveis = container.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+
+    if (focaveis.length > 0) {
+      focaveis[0].focus();
+    }
+
+    const handleModalKeyDown = (e) => {
+      if (e.key === 'Escape' && onFecharModal) {
+        e.preventDefault();
+        onFecharModal();
+        return;
+      }
+
+      if (e.key === 'Tab' && focaveis.length > 0) {
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+
+        if (e.shiftKey && document.activeElement === primeiro) {
+          e.preventDefault();
+          ultimo.focus();
+        } else if (!e.shiftKey && document.activeElement === ultimo) {
+          e.preventDefault();
+          primeiro.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleModalKeyDown);
+    return () => document.removeEventListener('keydown', handleModalKeyDown);
+  }, [modalAberto, modalRef, onFecharModal]);
+
+  useEffect(() => {
+    if (!ativo) return;
+
+    const handleGlobalKeyDown = (e) => {
+      const tag = e.target?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      if (e.altKey && e.key.toLowerCase() === 'h' && onAlternarAjuda) {
+        e.preventDefault();
+        onAlternarAjuda();
+        return;
+      }
+
+      if (modalAberto) return;
+
+      if (e.altKey && e.key === 'ArrowRight' && onAvancar) {
+        e.preventDefault();
+        onAvancar();
+        return;
+      }
+
+      if (e.altKey && e.key === 'ArrowLeft' && onVoltar) {
+        e.preventDefault();
+        onVoltar();
+        return;
+      }
+
+      if (e.altKey && e.key === 'Enter' && onAbrirConfirmacaoEnvio) {
+        if (ehUltimaQuestao) {
+          e.preventDefault();
+          onAbrirConfirmacaoEnvio();
+        }
+        return;
+      }
+
+      if (!e.ctrlKey && !e.altKey && !e.metaKey && onSelecionarAlternativa) {
+        const tecla = e.key.toUpperCase();
+        if (LETRAS_ALTERNATIVAS.includes(tecla)) {
+          e.preventDefault();
+          onSelecionarAlternativa(tecla);
+          return;
+        }
+
+        const indiceNumero = Number(e.key) - 1;
+        if (indiceNumero >= 0 && indiceNumero < LETRAS_ALTERNATIVAS.length) {
+          e.preventDefault();
+          onSelecionarAlternativa(LETRAS_ALTERNATIVAS[indiceNumero]);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [
+    ativo,
+    modalAberto,
+    onSelecionarAlternativa,
+    onAvancar,
+    onVoltar,
+    onAbrirConfirmacaoEnvio,
+    ehUltimaQuestao,
+    onAlternarAjuda,
+  ]);
+}
