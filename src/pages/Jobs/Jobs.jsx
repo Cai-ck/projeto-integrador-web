@@ -5,6 +5,7 @@ import SearchBar from '../../components/SearchBar/SearchBar'
 import Filters from '../../components/Filters/Filters'
 import JobCard from '../../components/JobCard/JobCard'
 import JobDetails from '../../components/JobDetails/JobDetails'
+import AccessibilityMenu from '../../components/AccessibilityMenu/AccessibilityMenu'
 import ProgressWidget from '../../components/ProgressWidget/ProgressWidget'
 import './Jobs.css'
 
@@ -111,6 +112,7 @@ export default function Jobs() {
       />
 
       <main className="jobs-page__main">
+        <AccessibilityMenu />
         <h1>Encontre sua próxima oportunidade</h1>
         <p className="jobs-page__description">
           Explore as vagas disponíveis e acompanhe o andamento das suas candidaturas.

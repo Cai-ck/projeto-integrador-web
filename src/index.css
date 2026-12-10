@@ -12,3 +12,135 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* ==========================================================================
+   MODO ALTO CONTRASTE (#FFF700 + #FFFFFF sobre fundo #000000)
+   ========================================================================== */
+html[data-theme='high-contrast'] body,
+html[data-theme='high-contrast'] .jobs-page,
+html[data-theme='high-contrast'] .component-test,
+html[data-theme='high-contrast'] header,
+html[data-theme='high-contrast'] footer,
+html[data-theme='high-contrast'] .mainrh-job-card,
+html[data-theme='high-contrast'] .mainrh-job-details,
+html[data-theme='high-contrast'] .mainrh-progress,
+html[data-theme='high-contrast'] .mainrh-progress__item,
+html[data-theme='high-contrast'] .mainrh-filters__field,
+html[data-theme='high-contrast'] .mainrh-filters__panel,
+html[data-theme='high-contrast'] .mainrh-a11y__panel,
+html[data-theme='high-contrast'] .mainrh-a11y__option {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+html[data-theme='high-contrast'] h1,
+html[data-theme='high-contrast'] h2,
+html[data-theme='high-contrast'] h3,
+html[data-theme='high-contrast'] strong {
+  color: #FFF700 !important;
+}
+
+html[data-theme='high-contrast'] p,
+html[data-theme='high-contrast'] span,
+html[data-theme='high-contrast'] li,
+html[data-theme='high-contrast'] a {
+  color: #FFFFFF !important;
+}
+
+html[data-theme='high-contrast'] .mainrh-job-details__apply,
+html[data-theme='high-contrast'] .jobs-page__pagination button.active,
+html[data-theme='high-contrast'] .mainrh-progress__fill,
+html[data-theme='high-contrast'] button[type='submit'] {
+  background: #FFF700 !important;
+  background-color: #FFF700 !important;
+  color: #000000 !important;
+  border: 2px solid #FFF700 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme='high-contrast'] .mainrh-job-card__tag,
+html[data-theme='high-contrast'] .mainrh-job-details__badge,
+html[data-theme='high-contrast'] .jobs-page__feedback {
+  background: #141414 !important;
+  color: #FFF700 !important;
+  border: 1px solid #FFF700 !important;
+}
+
+html[data-theme='high-contrast'] .mainrh-job-card--selected,
+html[data-theme='high-contrast'] .mainrh-filters__field--active,
+html[data-theme='high-contrast'] .mainrh-a11y__option.active,
+html[data-theme='high-contrast'] .mainrh-a11y__trigger {
+  background: #141414 !important;
+  border: 2px solid #FFF700 !important;
+  color: #FFF700 !important;
+}
+
+html[data-theme='high-contrast'] *:focus-visible,
+html[data-theme='high-contrast'] .mainrh-filters__field:focus-within {
+  outline: 3px solid #FFF700 !important;
+  outline-offset: 3px !important;
+}
+
+/* ==========================================================================
+   MODO DALTONISMO (#6804F6 Roxo + #1F3550 Azul Marinho)
+   ========================================================================== */
+html[data-theme='colorblind'] .jobs-page,
+html[data-theme='colorblind'] body {
+  background-color: #F6F7FB !important;
+  color: #1F3550 !important;
+}
+
+html[data-theme='colorblind'] h1,
+html[data-theme='colorblind'] h2,
+html[data-theme='colorblind'] h3,
+html[data-theme='colorblind'] .mainrh-job-card__title,
+html[data-theme='colorblind'] .mainrh-job-details__title,
+html[data-theme='colorblind'] .mainrh-progress__title {
+  color: #1F3550 !important;
+}
+
+html[data-theme='colorblind'] .mainrh-job-details__apply,
+html[data-theme='colorblind'] .jobs-page__pagination button.active,
+html[data-theme='colorblind'] .mainrh-progress__fill,
+html[data-theme='colorblind'] button[type='submit'] {
+  background-color: #6804F6 !important;
+  border-color: #6804F6 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme='colorblind'] .mainrh-job-details__apply:hover,
+html[data-theme='colorblind'] button[type='submit']:hover {
+  background-color: #4F02BD !important;
+}
+
+html[data-theme='colorblind'] .mainrh-job-card--selected,
+html[data-theme='colorblind'] .mainrh-filters__field--active,
+html[data-theme='colorblind'] .mainrh-a11y__option.active {
+  background-color: #EFE6FF !important;
+  border-color: #6804F6 !important;
+  color: #1F3550 !important;
+}
+
+html[data-theme='colorblind'] .mainrh-job-card__tag,
+html[data-theme='colorblind'] .mainrh-job-details__badge,
+html[data-theme='colorblind'] .jobs-page__feedback {
+  background-color: #EFE6FF !important;
+  border-color: #C7A6FF !important;
+  color: #4F02BD !important;
+}
+
+html[data-theme='colorblind'] .mainrh-job-card:hover,
+html[data-theme='colorblind'] .mainrh-filters__field:hover,
+html[data-theme='colorblind'] .mainrh-a11y__trigger {
+  border-color: #6804F6 !important;
+  color: #1F3550 !important;
+}
+
+html[data-theme='colorblind'] *:focus-visible,
+html[data-theme='colorblind'] .mainrh-filters__field:focus-within {
+  outline: 3px solid #6804F6 !important;
+  outline-offset: 3px !important;
+}
+

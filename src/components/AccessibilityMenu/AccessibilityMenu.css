@@ -1,0 +1,118 @@
+.mainrh-a11y {
+  position: sticky;
+  top: 24px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  height: 0;
+  overflow: visible;
+}
+
+.mainrh-a11y__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid #234E83;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #234E83;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.mainrh-a11y__trigger:hover {
+  background: #E2EEFF;
+  transform: translateY(-1px);
+}
+
+.mainrh-a11y__trigger:focus-visible {
+  outline: 3px solid #087ca0;
+  outline-offset: 3px;
+}
+
+.mainrh-a11y__panel {
+  margin-top: 10px;
+  width: 220px;
+  padding: 14px;
+  border: 1px solid #c4d6ed;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mainrh-a11y__heading {
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #1F3550;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mainrh-a11y__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d9e4f2;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #1F3550;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mainrh-a11y__option:hover {
+  border-color: #234E83;
+  background: #E2EEFF;
+}
+
+.mainrh-a11y__option.active {
+  border: 2px solid #234E83;
+  background: #E2EEFF;
+  font-weight: 700;
+}
+
+.mainrh-a11y__swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.mainrh-a11y__swatch--default {
+  background: linear-gradient(135deg, #0DB190 50%, #1F3550 50%);
+}
+
+.mainrh-a11y__swatch--contrast {
+  background: linear-gradient(135deg, #FFF700 50%, #000000 50%);
+}
+
+.mainrh-a11y__swatch--colorblind {
+  background: linear-gradient(135deg, #6804F6 50%, #1F3550 50%);
+}
+
+@media (max-width: 600px) {
+  .mainrh-a11y__trigger-text {
+    display: none; 
+  }
+  .mainrh-a11y__trigger {
+    padding: 10px;
+  }
+}

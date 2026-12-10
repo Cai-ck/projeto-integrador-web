@@ -24,7 +24,6 @@ export default function JobCard({ job, isSelected = false, isCompact = false, on
         {job.company} • {job.location}
       </p>
 
-      {/* Mostra as tags apenas quando a lista não estiver comprimida na direita */}
       {!isCompact && (
         <div className="mainrh-job-card__tags">
           <span className="mainrh-job-card__tag">{job.levelLabel}</span>
