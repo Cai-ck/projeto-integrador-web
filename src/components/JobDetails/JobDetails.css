@@ -1,0 +1,128 @@
+.mainrh-job-details {
+  padding: 28px;
+  border: 1px solid #c4d6ed;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mainrh-job-details__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d9e4f2;
+}
+
+.mainrh-job-details__badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mainrh-job-details__badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #E2EEFF;
+  color: #234E83;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mainrh-job-details__title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #234E83;
+}
+
+.mainrh-job-details__company {
+  margin: 6px 0 0;
+  color: #595959;
+  font-size: 0.95rem;
+}
+
+.mainrh-job-details__close {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #c4d6ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #234E83;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.mainrh-job-details__close:hover {
+  border-color: #234E83;
+  background: #f2f7ff;
+}
+
+.mainrh-job-details__close:focus-visible {
+  outline: 3px solid #087ca0;
+  outline-offset: 3px;
+}
+
+.mainrh-job-details__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid #d9e4f2;
+  font-size: 0.9rem;
+}
+
+.mainrh-job-details__summary strong {
+  display: block;
+  color: #234E83;
+  margin-bottom: 4px;
+}
+
+.mainrh-job-details__summary span {
+  color: #343434;
+}
+
+.mainrh-job-details__content h3 {
+  margin: 22px 0 10px;
+  font-size: 1.05rem;
+  color: #234E83;
+}
+
+.mainrh-job-details__content p,
+.mainrh-job-details__content li {
+  color: #343434;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.mainrh-job-details__content ul {
+  padding-left: 20px;
+}
+
+.mainrh-job-details__actions {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #d9e4f2;
+}
+
+.mainrh-job-details__apply {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #234E83;
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mainrh-job-details__apply:hover {
+  background: #183A64;
+}
+
+.mainrh-job-details__apply:focus-visible {
+  outline: 3px solid #087ca0;
+  outline-offset: 3px;
+}

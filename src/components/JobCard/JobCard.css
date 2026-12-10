@@ -1,0 +1,67 @@
+.mainrh-job-card {
+  padding: 20px;
+  border: 1px solid #c4d6ed;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.mainrh-job-card:hover {
+  border-color: #234E83;
+  background: #f8fbff;
+  transform: translateY(-1px);
+}
+
+.mainrh-job-card:focus-visible {
+  outline: 3px solid #087ca0;
+  outline-offset: 3px;
+}
+
+.mainrh-job-card--selected {
+  border: 2px solid #234E83;
+  background: #E2EEFF;
+}
+
+.mainrh-job-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mainrh-job-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #234E83;
+}
+
+.mainrh-job-card__posted {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: #595959;
+}
+
+.mainrh-job-card__company {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #343434;
+}
+
+.mainrh-job-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mainrh-job-card__tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f2f7ff;
+  border: 1px solid #d9e4f2;
+  color: #234E83;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}

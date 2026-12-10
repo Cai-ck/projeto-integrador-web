@@ -1,0 +1,66 @@
+.mainrh-progress {
+  padding: 20px;
+  border: 1px solid #d9e4f2;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.mainrh-progress__title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #234E83;
+}
+
+.mainrh-progress__subtitle {
+  margin: 4px 0 18px;
+  font-size: 0.85rem;
+  color: #595959;
+}
+
+.mainrh-progress__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mainrh-progress__item {
+  padding: 14px;
+  border: 1px solid #c4d6ed;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.mainrh-progress__role {
+  display: block;
+  font-size: 0.925rem;
+  color: #234E83;
+}
+
+.mainrh-progress__company {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: #595959;
+}
+
+.mainrh-progress__step {
+  display: block;
+  margin: 8px 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #183A64;
+}
+
+.mainrh-progress__bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: #E2EEFF;
+  overflow: hidden;
+}
+
+.mainrh-progress__fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #234E83;
+}
