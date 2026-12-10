@@ -7,25 +7,34 @@ export default function ModalAcessibilidade({
   if (!aberto) return null;
 
   return (
-    <div className="overlay">
-      <div className="modal">
+    <div
+      className="avaliacao-curriculos__overlay"
+      onClick={fechar}
+    >
+      <div
+        className="avaliacao-curriculos__modal"
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2>Acessibilidade</h2>
 
-        <p>Ajuste o tamanho das letras da aplicação.</p>
+        <p>
+          Ajuste o tamanho das letras da aplicação para melhorar a
+          legibilidade.
+        </p>
 
         <div className="modal-botoes">
           <button
+            type="button"
             className="btn-confirmar"
-            onClick={() =>
-              setFonteGrande(!fonteGrande)
-            }
+            onClick={() => setFonteGrande(!fonteGrande)}
           >
             {fonteGrande
-              ? "Fonte Normal"
-              : "Fonte Grande"}
+              ? "Voltar para Fonte Normal"
+              : "Ativar Fonte Grande"}
           </button>
 
           <button
+            type="button"
             className="btn-cancelar"
             onClick={fechar}
           >

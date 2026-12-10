@@ -10,8 +10,10 @@ export default function ListaCandidatos({
       {candidatos.map((candidato) => (
         <div
           key={candidato.id}
-          className={`card ${
-            selecionado?.id === candidato.id ? "ativo" : ""
+          className={`avaliacao-curriculos__card ${
+            selecionado?.id === candidato.id
+              ? "avaliacao-curriculos__card--ativo"
+              : ""
           }`}
           onClick={() => setSelecionado(candidato)}
         >
@@ -20,7 +22,7 @@ export default function ListaCandidatos({
           <p>{candidato.cargo}</p>
 
           <span
-            className={`status ${
+            className={`avaliacao-curriculos__status ${
               candidato.status === "Aprovado"
                 ? "aprovado"
                 : candidato.status === "Reprovado"
