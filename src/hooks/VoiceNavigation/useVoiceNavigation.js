@@ -13,12 +13,14 @@ export function useVoiceNavigation({
   onCommand,
   lang = "pt-BR",
   keepAlive = true,
+  feedbackDuration = 3000,
 }) {
   const recognitionRef = useRef(null);
   const commandsRef = useRef(commands);
   const onCommandRef = useRef(onCommand);
   const shouldStayActiveRef = useRef(false);
   const restartTimerRef = useRef(null);
+  const feedbackTimerRef = useRef(null);
 
   commandsRef.current = commands;
   onCommandRef.current = onCommand;
@@ -42,41 +44,65 @@ export function useVoiceNavigation({
     }
   }, []);
 
-  const matchCommand = useCallback((spokenText) => {
-    const normalizedSpoken = normalizeText(spokenText);
-    if (!normalizedSpoken) return null;
+  const scheduleFeedbackClear = useCallback(() => {
+    if (feedbackTimerRef.current) {
+      clearTimeout(feedbackTimerRef.current);
+    }
+    if (!feedbackDuration) return;
 
-    // Comandos com prefixo (ex: "alterar nome para Caíque")
-    for (const cmd of commandsRef.current) {
-      if (!cmd.prefixes?.length) continue;
+    feedbackTimerRef.current = setTimeout(() => {
+      setTranscript("");
+      setLastMatched("");
+      setError("");
+    }, feedbackDuration);
+  }, [feedbackDuration]);
 
-      for (const prefix of cmd.prefixes) {
-        const normalizedPrefix = normalizeText(prefix);
-        if (normalizedSpoken.startsWith(normalizedPrefix)) {
-          const rawValue = spokenText.trim().slice(prefix.length).trim();
-          setLastMatched(`${cmd.action}: ${rawValue}`);
-          onCommandRef.current?.(cmd.action, rawValue, spokenText);
+  const matchCommand = useCallback(
+    (spokenText) => {
+      const normalizedSpoken = normalizeText(spokenText);
+      if (!normalizedSpoken) return null;
+
+      //Comandos com prefixo (ex.: "alterar nome para Caíque")
+      for (const cmd of commandsRef.current) {
+        if (!cmd.prefixes?.length) continue;
+
+        for (const prefix of cmd.prefixes) {
+          const normalizedPrefix = normalizeText(prefix);
+          if (normalizedSpoken.startsWith(normalizedPrefix)) {
+            const rawValue = spokenText.trim().slice(prefix.length).trim();
+            const friendlyLabel = cmd.label
+              ? `${cmd.label}: ${rawValue}`
+              : rawValue;
+
+            setLastMatched(friendlyLabel);
+            scheduleFeedbackClear();
+            onCommandRef.current?.(cmd.action, rawValue, spokenText);
+            return cmd.action;
+          }
+        }
+      }
+
+      // Comandos simples de navegação/ação
+      for (const cmd of commandsRef.current) {
+        if (!cmd.phrases?.length) continue;
+
+        const found = cmd.phrases.some((phrase) =>
+          normalizedSpoken.includes(normalizeText(phrase))
+        );
+        if (found) {
+          setLastMatched(cmd.label || "");
+          scheduleFeedbackClear();
+          onCommandRef.current?.(cmd.action, null, spokenText);
           return cmd.action;
         }
       }
-    }
 
-    // Comandos simples de navegação/ação
-    for (const cmd of commandsRef.current) {
-      if (!cmd.phrases?.length) continue;
-
-      const found = cmd.phrases.some((phrase) =>
-        normalizedSpoken.includes(normalizeText(phrase))
-      );
-      if (found) {
-        setLastMatched(cmd.action);
-        onCommandRef.current?.(cmd.action, null, spokenText);
-        return cmd.action;
-      }
-    }
-
-    return null;
-  }, []);
+      // Se falou algo que não casou com nenhum comando, limpa depois do tempo
+      scheduleFeedbackClear();
+      return null;
+    },
+    [scheduleFeedbackClear]
+  );
 
   useEffect(() => {
     if (!SpeechRecognitionCtor) return;
@@ -107,19 +133,22 @@ export function useVoiceNavigation({
         shouldStayActiveRef.current = false;
         setError("Permissão de microfone negada no navegador.");
         setIsListening(false);
+        scheduleFeedbackClear();
       } else if (event.error === "audio-capture") {
         shouldStayActiveRef.current = false;
         setError("Nenhum microfone disponível foi detectado.");
         setIsListening(false);
+        scheduleFeedbackClear();
       } else if (event.error === "no-speech") {
-        // Em modo contínuo, silêncio momentâneo não é erro fatal; deixa o onend reiniciar
         if (!shouldStayActiveRef.current) {
           setError("Nenhuma fala detectada.");
           setIsListening(false);
+          scheduleFeedbackClear();
         }
       } else if (event.error !== "aborted") {
         setError(`Erro no reconhecimento de voz: ${event.error}`);
         setIsListening(false);
+        scheduleFeedbackClear();
       }
     };
 
@@ -144,10 +173,20 @@ export function useVoiceNavigation({
     return () => {
       shouldStayActiveRef.current = false;
       clearRestartTimer();
+      if (feedbackTimerRef.current) {
+        clearTimeout(feedbackTimerRef.current);
+      }
       recognition.abort();
       recognitionRef.current = null;
     };
-  }, [SpeechRecognitionCtor, lang, keepAlive, matchCommand, clearRestartTimer]);
+  }, [
+    SpeechRecognitionCtor,
+    lang,
+    keepAlive,
+    matchCommand,
+    clearRestartTimer,
+    scheduleFeedbackClear,
+  ]);
 
   const startListening = useCallback(() => {
     if (!recognitionRef.current) return;

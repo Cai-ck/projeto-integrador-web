@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import avatarCandidato from '../../assets/avatar_do_candidato.png';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
@@ -7,9 +7,38 @@ import { PERFIL_VOICE_COMMANDS } from '../../constants/VoiceCommand/voiceCommand
 import './PerfilCandidato.css';
 
 const STORAGE_KEY = 'mainrh_perfil_candidato';
+const FIELD_ORDER = ['nome', 'email', 'telefone', 'dataNascimento'];
+
+function formatSpokenEmail(raw = '') {
+  return raw
+    .toLowerCase()
+    .replace(/\s+arroba\s+/g, '@')
+    .replace(/arroba/g, '@')
+    .replace(/\s+ponto\s+/g, '.')
+    .replace(/ponto/g, '.')
+    .replace(/\s+/g, '');
+}
+
+function formatSpokenPhone(raw = '') {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 11) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  }
+  if (digits.length === 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
+  return raw;
+}
+
+function formatSpokenDate(raw = '') {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 8) {
+    return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+  }
+  return raw;
+}
 
 export function PerfilCandidato() {
-
   const [perfil, setPerfil] = useState(() => {
     const salvo = localStorage.getItem(STORAGE_KEY);
     if (salvo) {
@@ -20,7 +49,7 @@ export function PerfilCandidato() {
           email: parsed.email ?? 'email@gmail.com',
           telefone: parsed.telefone ?? '(00) 0000-0000',
           dataNascimento: parsed.dataNascimento ?? '11/09/2001',
-          foto: parsed.foto ?? avatarCandidato
+          foto: parsed.foto ?? avatarCandidato,
         };
       } catch {
         // Fallback caso o JSON esteja corrompido
@@ -32,7 +61,7 @@ export function PerfilCandidato() {
       email: 'email@gmail.com',
       telefone: '(00) 0000-0000',
       dataNascimento: '11/09/2001',
-      foto: avatarCandidato
+      foto: avatarCandidato,
     };
   });
 
@@ -42,7 +71,7 @@ export function PerfilCandidato() {
   const [senhas, setSenhas] = useState({
     atual: '',
     nova: '',
-    confirmar: ''
+    confirmar: '',
   });
 
   const initializedRef = useRef(false);
@@ -99,178 +128,133 @@ export function PerfilCandidato() {
     alert('Dados do perfil salvos com sucesso!');
   }, [perfil, persistirPerfil]);
 
-  // Bloco de uso de voz para navegação e ações na tela
-  const FIELD_ORDER = ['nome', 'email', 'telefone', 'dataNascimento'];
+  const nomeInputRef = useRef(null);
+  const emailInputRef = useRef(null);
+  const telefoneInputRef = useRef(null);
+  const nascimentoInputRef = useRef(null);
+  const [pendingFocus, setPendingFocus] = useState(null);
 
-const nomeInputRef = useRef(null);
-const emailInputRef = useRef(null);
-const telefoneInputRef = useRef(null);
-const nascimentoInputRef = useRef(null);
-const [pendingFocus, setPendingFocus] = useState(null);
-
-const applyFocusNow = useCallback((fieldName) => {
-  const refsMap = {
-    nome: nomeInputRef,
-    email: emailInputRef,
-    telefone: telefoneInputRef,
-    dataNascimento: nascimentoInputRef,
-  };
-  const target = refsMap[fieldName]?.current;
-  if (target) {
-    target.focus();
-    target.select?.();
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-}, []);
-
-useEffect(() => {
-  if (!isEditing || !pendingFocus) return;
-  applyFocusNow(pendingFocus);
-  setPendingFocus(null);
-}, [isEditing, pendingFocus, applyFocusNow]);
-
-const focusEditableField = useCallback(
-  (fieldName) => {
-    if (isEditing) {
-      applyFocusNow(fieldName);
-    } else {
-      setPendingFocus(fieldName);
-      setIsEditing(true);
+  const applyFocusNow = useCallback((fieldName) => {
+    const refsMap = {
+      nome: nomeInputRef,
+      email: emailInputRef,
+      telefone: telefoneInputRef,
+      dataNascimento: nascimentoInputRef,
+    };
+    const target = refsMap[fieldName]?.current;
+    if (target) {
+      target.focus();
+      target.select?.();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  },
-  [isEditing, applyFocusNow]
-);
+  }, []);
 
-const moveFieldFocus = useCallback(
-  (step) => {
-    const activeName = document.activeElement?.name;
-    const currentIndex = FIELD_ORDER.indexOf(activeName);
-    const nextIndex =
-      currentIndex === -1
-        ? 0
-        : (currentIndex + step + FIELD_ORDER.length) % FIELD_ORDER.length;
-    focusEditableField(FIELD_ORDER[nextIndex]);
-  },
-  [focusEditableField]
-);
+  useEffect(() => {
+    if (!isEditing || !pendingFocus) return;
+    applyFocusNow(pendingFocus);
+    setPendingFocus(null);
+  }, [isEditing, pendingFocus, applyFocusNow]);
 
-const handleVoiceCommand = useCallback(
-  (action, value) => {
-    switch (action) {
-      case 'TOGGLE_EDIT':
-        setIsEditing((prev) => !prev);
-        break;
-      case 'SAVE_PROFILE':
-        handleSavePerfil();
-        break;
-      case 'TOGGLE_PASSWORD':
-        setShowPasswordSection((prev) => !prev);
-        break;
-      case 'UPDATE_PASSWORD':
-        handleAtualizarSenha();
-        break;
-      case 'TOGGLE_THEME':
-        toggleTheme();
-        break;
+  const focusEditableField = useCallback(
+    (fieldName) => {
+      if (isEditing) {
+        applyFocusNow(fieldName);
+      } else {
+        setPendingFocus(fieldName);
+        setIsEditing(true);
+      }
+    },
+    [isEditing, applyFocusNow]
+  );
 
-      // Navegação entre inputs
-      case 'FOCUS_NOME':
-        focusEditableField('nome');
-        break;
-      case 'FOCUS_EMAIL':
-        focusEditableField('email');
-        break;
-      case 'FOCUS_TELEFONE':
-        focusEditableField('telefone');
-        break;
-      case 'FOCUS_NASCIMENTO':
-        focusEditableField('dataNascimento');
-        break;
-      case 'NEXT_FIELD':
-        moveFieldFocus(1);
-        break;
-      case 'PREV_FIELD':
-        moveFieldFocus(-1);
-        break;
+  const moveFieldFocus = useCallback(
+    (step) => {
+      const activeName = document.activeElement?.name;
+      const currentIndex = FIELD_ORDER.indexOf(activeName);
+      const nextIndex =
+        currentIndex === -1
+          ? 0
+          : (currentIndex + step + FIELD_ORDER.length) % FIELD_ORDER.length;
+      focusEditableField(FIELD_ORDER[nextIndex]);
+    },
+    [focusEditableField]
+  );
 
-      // Reescrever textos dos campos por voz
-      case 'SET_NOME':
-        if (value) {
-          setPerfil((prev) => ({ ...prev, nome: value }));
+  const handleVoiceCommand = useCallback(
+    (action, value) => {
+      switch (action) {
+        case 'TOGGLE_EDIT':
+          setIsEditing((prev) => !prev);
+          break;
+        case 'SAVE_PROFILE':
+          handleSavePerfil();
+          break;
+        case 'TOGGLE_PASSWORD':
+          setShowPasswordSection((prev) => !prev);
+          break;
+        case 'UPDATE_PASSWORD':
+          handleAtualizarSenha();
+          break;
+        case 'FOCUS_NOME':
           focusEditableField('nome');
-        }
-        break;
-      case 'SET_EMAIL':
-        if (value) {
-          setPerfil((prev) => ({ ...prev, email: formatSpokenEmail(value) }));
+          break;
+        case 'FOCUS_EMAIL':
           focusEditableField('email');
-        }
-        break;
-      case 'SET_TELEFONE':
-        if (value) {
-          setPerfil((prev) => ({ ...prev, telefone: formatSpokenPhone(value) }));
+          break;
+        case 'FOCUS_TELEFONE':
           focusEditableField('telefone');
-        }
-        break;
-      case 'SET_NASCIMENTO':
-        if (value) {
-          setPerfil((prev) => ({
-            ...prev,
-            dataNascimento: formatSpokenDate(value),
-          }));
+          break;
+        case 'FOCUS_NASCIMENTO':
           focusEditableField('dataNascimento');
-        }
-        break;
-
-      case 'SCROLL_DOWN':
-        window.scrollBy({ top: 400, behavior: 'smooth' });
-        break;
-      case 'SCROLL_UP':
-        window.scrollBy({ top: -400, behavior: 'smooth' });
-        break;
-      default:
-        break;
-    }
-  },
-  [
-    handleSavePerfil,
-    handleAtualizarSenha,
-    focusEditableField,
-    moveFieldFocus,
-  ]
-);
-  // Funções auxiliares para formatar o que foi ditado por voz
-  function formatSpokenEmail(raw = "") {
-    return raw
-      .toLowerCase()
-      .replace(/\s+arroba\s+/g, "@")
-      .replace(/arroba/g, "@")
-      .replace(/\s+ponto\s+/g, ".")
-      .replace(/ponto/g, ".")
-      .replace(/\s+/g, "");
-  }
-
-  function formatSpokenPhone(raw = "") {
-    const digits = raw.replace(/\D/g, "");
-    if (digits.length === 11) {
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-    }
-    if (digits.length === 10) {
-      return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-    }
-    return raw;
-  } 
-
-  function formatSpokenDate(raw = "") {
-    const digits = raw.replace(/\D/g, "");
-    if (digits.length === 8) {
-      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-    }
-    return raw;
-  }
+          break;
+        case 'NEXT_FIELD':
+          moveFieldFocus(1);
+          break;
+        case 'PREV_FIELD':
+          moveFieldFocus(-1);
+          break;
+        case 'SET_NOME':
+          if (value) {
+            setPerfil((prev) => ({ ...prev, nome: value }));
+            focusEditableField('nome');
+          }
+          break;
+        case 'SET_EMAIL':
+          if (value) {
+            setPerfil((prev) => ({ ...prev, email: formatSpokenEmail(value) }));
+            focusEditableField('email');
+          }
+          break;
+        case 'SET_TELEFONE':
+          if (value) {
+            setPerfil((prev) => ({ ...prev, telefone: formatSpokenPhone(value) }));
+            focusEditableField('telefone');
+          }
+          break;
+        case 'SET_NASCIMENTO':
+          if (value) {
+            setPerfil((prev) => ({
+              ...prev,
+              dataNascimento: formatSpokenDate(value),
+            }));
+            focusEditableField('dataNascimento');
+          }
+          break;
+        case 'SCROLL_DOWN':
+          window.scrollBy({ top: 400, behavior: 'smooth' });
+          break;
+        case 'SCROLL_UP':
+          window.scrollBy({ top: -400, behavior: 'smooth' });
+          break;
+        default:
+          break;
+      }
+    },
+    [handleSavePerfil, handleAtualizarSenha, focusEditableField, moveFieldFocus]
+  );
 
   return (
-    <div className={`perfil-page`}>
+    <div className="perfil-page">
       <Header
         authenticated={true}
         homeHref="/"
@@ -284,7 +268,6 @@ const handleVoiceCommand = useCallback(
         />
 
         <section className="perfil-card">
-          {/* Avatar Superior */}
           <div className="avatar-wrapper">
             <div className="avatar-circle">
               {perfil.foto ? (
@@ -295,7 +278,6 @@ const handleVoiceCommand = useCallback(
             </div>
           </div>
 
-          {/* Cabeçalho do Card: Nome e Botão Editar */}
           <div className="perfil-header-row">
             {isEditing ? (
               <input
@@ -319,7 +301,6 @@ const handleVoiceCommand = useCallback(
             </button>
           </div>
 
-          {/* Lista de Informações */}
           <div className="perfil-info-list">
             <div className="info-group">
               <label>Email</label>
@@ -370,7 +351,6 @@ const handleVoiceCommand = useCallback(
             </div>
           </div>
 
-          {/* Seção Expansível: Trocar Senha */}
           <div className="password-accordion">
             <button
               type="button"
@@ -418,14 +398,13 @@ const handleVoiceCommand = useCallback(
             )}
           </div>
 
-          {/* Rodapé do Card: Botão Save */}
           <div className="perfil-footer">
             <button
               type="button"
               className="btn-save"
               onClick={handleSavePerfil}
             >
-              Save
+              Salvar
             </button>
           </div>
         </section>

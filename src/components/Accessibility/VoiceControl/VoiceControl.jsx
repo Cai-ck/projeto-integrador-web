@@ -1,10 +1,11 @@
-import { PERFIL_VOICE_COMMANDS } from "../../../constants/VoiceCommand/voiceCommands";
+import { VOICE_COMMANDS } from "../../../constants/VoiceCommand/voiceCommands";
 import { useVoiceNavigation } from "../../../hooks/VoiceNavigation/useVoiceNavigation";
-import { useAudioLevel } from "../../../hooks/VoiceNavigation/useAudioLevel";
 import "./VoiceControl.css";
 
+const BAR_COUNT = 5;
+
 export function VoiceControl({
-  commands = PERFIL_VOICE_COMMANDS,
+  commands = VOICE_COMMANDS,
   onCommand,
   keepAlive = true,
   floating = true,
@@ -22,8 +23,6 @@ export function VoiceControl({
     lang: "pt-BR",
     keepAlive,
   });
-
-  const levels = useAudioLevel(isListening, 5);
 
   if (!isSupported) {
     return null;
@@ -44,7 +43,7 @@ export function VoiceControl({
             <p className="voice-control__transcript">“{transcript}”</p>
           )}
           {lastMatched && (
-            <p className="voice-control__matched">{lastMatched}</p>
+            <p className="voice-control__matched">✓ {lastMatched}</p>
           )}
           {error && (
             <p className="voice-control__error" role="alert">
@@ -62,13 +61,11 @@ export function VoiceControl({
         title={isListening ? "Desativar comando de voz" : "Ativar comando de voz"}
       >
         <span className="voice-control__bars" aria-hidden="true">
-          {levels.map((level, index) => (
+          {Array.from({ length: BAR_COUNT }).map((_, index) => (
             <span
               key={index}
               className="voice-control__bar"
-              style={{
-                transform: `scaleY(${isListening ? level : 0.25})`,
-              }}
+              style={{ animationDelay: `${index * 0.14}s` }}
             />
           ))}
         </span>

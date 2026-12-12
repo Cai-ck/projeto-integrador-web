@@ -36,6 +36,7 @@ export default function AppRoutes() {
         <Route path={PATHS.HOME} element={<Navigate to={PATHS.CANDIDATE_PROCESSES} replace />} />
 
         {/* Candidato */}
+        <Route path={PATHS.CANDIDATE_PROFILE} element={<PerfilCandidato/>} />
         <Route path={PATHS.CANDIDATE_PROCESSES} element={<CandidateProcessesPage />} />
 
         {/* Gestão */}
@@ -46,10 +47,6 @@ export default function AppRoutes() {
         <Route
           path={PATHS.RECRUITER_DASHBOARD}
           element={<RecruiterDashboard onRoleChange={handleManagementRoleChange} />}
-        />
-        <Route
-          path={PATHS.CANDIDATE_PROFILE}
-          element={<PerfilCandidato onRoleChange={handleManagementRoleChange} />}
         />
         {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
