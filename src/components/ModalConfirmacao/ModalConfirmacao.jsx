@@ -5,11 +5,17 @@ export default function ModalConfirmacao({
   fechar,
   confirmar,
 }) {
-  if (!aberto) return null;
+  if (!aberto || !selecionado) return null;
 
   return (
-    <div className="overlay">
-      <div className="modal">
+    <div
+      className="avaliacao-curriculos__overlay"
+      onClick={fechar}
+    >
+      <div
+        className="avaliacao-curriculos__modal"
+        onClick={(e) => e.stopPropagation()}
+      >
         <h2>
           {acao === "aprovar"
             ? "Confirmar Aprovação"
@@ -27,6 +33,7 @@ export default function ModalConfirmacao({
 
         <div className="modal-botoes">
           <button
+            type="button"
             className="btn-cancelar"
             onClick={fechar}
           >
@@ -34,6 +41,7 @@ export default function ModalConfirmacao({
           </button>
 
           <button
+            type="button"
             className="btn-confirmar"
             onClick={confirmar}
           >
