@@ -23,6 +23,9 @@ export function TelaProva({ onIniciarProva, onVoltar }) {
     ativo: true,
     modalAberto: false,
     ajudaAberta,
+    onVoltar, 
+    onAbrirConfirmacaoEnvio: onIniciarProva, 
+    ehUltimaQuestao: true, 
     onAlternarAjuda: alternarAjuda,
   });
 
