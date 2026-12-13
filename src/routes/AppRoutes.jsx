@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { PATHS } from './paths'
 import CandidateProcessesPage from '../pages/CandidateProcesses/CandidateProcessesPage'
 import AdminDashboard from '../pages/AdminDashboard/AdminDashboard'
@@ -7,7 +7,8 @@ import RecruiterDashboard from '../pages/RecruiterDashboard/RecruiterDashboard'
 import NotFoundPage from '../pages/NotFound/NotFoundPage'
 import CurriculosPage from "../pages/Curriculos/CurriculosPage";
 import PerfilCandidato from "../pages/PerfilCandidato/PerfilCandidato"
-
+import { TelaProva } from '../pages/TelaProva/TelaProva' 
+import { TelaQuestoes } from '../pages/TelaProvaQuest/TelaQuestoes'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -17,6 +18,32 @@ function ScrollToTop() {
   }, [pathname])
 
   return null
+}
+
+function TelaProvaRoute() {
+  const { processId } = useParams()
+  const navigate = useNavigate()
+
+  const destinoQuestoes = PATHS.EXAM_QUESTIONS.replace(':processId', processId ?? '')
+
+  return (
+    <TelaProva
+      onVoltar={() => navigate(PATHS.CANDIDATE_PROCESSES)}
+      onIniciarProva={() => navigate(destinoQuestoes)}
+    />
+  )
+}
+
+function TelaQuestoesRoute() {
+  const navigate = useNavigate()
+
+  return (
+    <TelaQuestoes
+      onEnviarProva={() => {
+        navigate(PATHS.CANDIDATE_PROCESSES)       
+      }}
+    />
+  )
 }
 
 export default function AppRoutes() {
@@ -40,6 +67,8 @@ export default function AppRoutes() {
         {/* Candidato */}
         <Route path={PATHS.CANDIDATE_PROFILE} element={<PerfilCandidato/>} />
         <Route path={PATHS.CANDIDATE_PROCESSES} element={<CandidateProcessesPage />} />
+        <Route path={PATHS.EXAM_NOTICE} element={<TelaProvaRoute />} /> 
+        <Route path={PATHS.EXAM_QUESTIONS} element={<TelaQuestoesRoute />} /> 
 
         {/* Gestão */}
         <Route

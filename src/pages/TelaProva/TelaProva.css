@@ -1,0 +1,175 @@
+.tela-prova-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F6F8FC;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+}
+
+.tela-prova-container .tela-prova-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 24px 56px;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tela-prova-container .aviso-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 720px;
+  padding: 32px 40px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.tela-prova-container .aviso-faixa-topo {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #234E83 0%, #0d9488 100%);
+  border-radius: 999px;
+  margin-bottom: 26px;
+}
+
+.tela-prova-container .aviso-cabecalho {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.tela-prova-container .aviso-badge {
+  display: inline-block;
+  background-color: #eff6ff;
+  color: #234E83;
+  border: 1px solid #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.tela-prova-container .aviso-titulo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.tela-prova-container .aviso-subtitulo {
+  font-size: 1rem;
+  margin: 0;
+  color: #475569;
+}
+
+.tela-prova-container .aviso-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.tela-prova-container .aviso-conteudo p {
+  margin: 0;
+}
+
+.tela-prova-container .aviso-item-box {
+  background-color: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 13px 18px;
+}
+
+.tela-prova-container .aviso-bloco-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tela-prova-container .aviso-recuo {
+  padding-left: 24px;
+  color: #475569;
+}
+
+.tela-prova-container .aviso-alerta-box {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: #78350f;
+  margin-top: 4px;
+}
+
+.tela-prova-container .aviso-acoes {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tela-prova-container .btn-voltar,
+.tela-prova-container .btn-iniciar-prova {
+  border-radius: 6px;
+  padding: 11px 28px;
+  min-width: 160px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tela-prova-container .btn-voltar {
+  background-color: transparent;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
+}
+
+.tela-prova-container .btn-voltar:hover {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.tela-prova-container .btn-iniciar-prova {
+  background-color: #234E83;
+  color: #ffffff;
+  border: none;
+}
+
+.tela-prova-container .btn-iniciar-prova:hover {
+  background-color: #183A64;
+}
+
+@media (max-width: 600px) {
+  .tela-prova-container .aviso-card {
+    padding: 24px 20px;
+  }
+
+  .tela-prova-container .aviso-recuo {
+    padding-left: 12px;
+  }
+
+  .tela-prova-container .aviso-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .tela-prova-container .btn-voltar,
+  .tela-prova-container .btn-iniciar-prova {
+    width: 100%;
+  }
+}
