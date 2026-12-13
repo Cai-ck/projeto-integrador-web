@@ -74,7 +74,7 @@
   min-width: 0;
 }
 
-.avaliacao-curriculos .candidatos h3 {
+.avaliacao-curriculos .candidatos h2 {
   color: #243b5e;
   margin-bottom: 18px;
   font-size: 1.7rem;
@@ -136,15 +136,15 @@
 }
 
 .avaliacao-curriculos .aprovado {
-  color: #27ae60;
+  color: #1e7e34,;
 }
 
 .avaliacao-curriculos .reprovado {
-  color: #e74c3c;
+  color: #c0392b;
 }
 
 .avaliacao-curriculos .pendente {
-  color: #f39c12;
+  color: #9a6700;
 }
 
 .avaliacao-curriculos .detalhes {
@@ -333,7 +333,6 @@
 .avaliacao-curriculos__pagina button,
 
 .avaliacao-curriculos--fonte-grande
-.avaliacao-curriculos__pagina span,
 
 .avaliacao-curriculos--fonte-grande
 .avaliacao-curriculos__pagina h3,

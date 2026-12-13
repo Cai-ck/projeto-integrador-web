@@ -4,10 +4,10 @@ import "./CurriculosPage.css";
 import candidatosIniciais from "../../data/candidatos";
 
 import SearchBar from "../../components/SearchBar/SearchBar";
-import ListaCandidatos from "../../components/ListaCandidatos/ListaCandidatos";
-import DetalhesCandidato from "../../components/DetalhesCandidato/DetalhesCandidato";
-import ModalConfirmacao from "../../components/ModalConfirmacao/ModalConfirmacao";
-import ModalAcessibilidade from "../../components/ModalAcessibilidade/ModalAcessibilidade";
+import ListaCandidatos from "./components/ListaCandidatos/ListaCandidatos";
+import DetalhesCandidato from "./components/DetalhesCandidato/DetalhesCandidato";
+import ModalConfirmacao from "./components/ModalConfirmacao/ModalConfirmacao";
+import ModalAcessibilidade from "./components/ModalAcessibilidade/ModalAcessibilidade";
 
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";

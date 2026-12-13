@@ -5,7 +5,7 @@ export default function ListaCandidatos({
 }) {
   return (
     <aside className="avaliacao-curriculos__lista">
-      <h3>Candidatos</h3>
+      <h2>Candidatos</h2>
 
       {candidatos.map((candidato) => (
         <button
