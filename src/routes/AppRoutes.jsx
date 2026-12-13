@@ -5,6 +5,7 @@ import CandidateProcessesPage from '../pages/CandidateProcesses/CandidateProcess
 import AdminDashboard from '../pages/AdminDashboard/AdminDashboard'
 import RecruiterDashboard from '../pages/RecruiterDashboard/RecruiterDashboard'
 import NotFoundPage from '../pages/NotFound/NotFoundPage'
+import PerfilCandidato from '../pages/PerfilCandidato/PerfilCandidato'
 import { TelaProva } from '../pages/TelaProva/TelaProva'
 import { TelaQuestoes } from '../pages/TelaProvaQuest/TelaQuestoes'
 
@@ -37,9 +38,8 @@ function TelaQuestoesRoute() {
 
   return (
     <TelaQuestoes
-      onEnviarProva={(respostas) => {
-        console.log('Respostas enviadas:', respostas)
-        navigate(PATHS.CANDIDATE_PROCESSES)
+      onEnviarProva={() => {
+        navigate(PATHS.CANDIDATE_PROCESSES)       
       }}
     />
   )
