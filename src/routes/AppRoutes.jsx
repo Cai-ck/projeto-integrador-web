@@ -6,6 +6,8 @@ import AdminDashboard from '../pages/AdminDashboard/AdminDashboard'
 import RecruiterDashboard from '../pages/RecruiterDashboard/RecruiterDashboard'
 import NotFoundPage from '../pages/NotFound/NotFoundPage'
 import CurriculosPage from "../pages/Curriculos/CurriculosPage";
+import PerfilCandidato from "../pages/PerfilCandidato/PerfilCandidato"
+
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -36,6 +38,7 @@ export default function AppRoutes() {
         <Route path={PATHS.HOME} element={<Navigate to={PATHS.CANDIDATE_PROCESSES} replace />} />
 
         {/* Candidato */}
+        <Route path={PATHS.CANDIDATE_PROFILE} element={<PerfilCandidato/>} />
         <Route path={PATHS.CANDIDATE_PROCESSES} element={<CandidateProcessesPage />} />
 
         {/* Gestão */}
@@ -52,7 +55,6 @@ export default function AppRoutes() {
           path={PATHS.HR_RESUMES}
           element={<CurriculosPage />}
         />
-
         {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
