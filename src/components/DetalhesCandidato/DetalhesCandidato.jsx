@@ -51,6 +51,7 @@ export default function DetalhesCandidato({
 
       <div className="acoes">
         <button
+          type="button"
           className="btn-aprovar"
           onClick={() => abrirModal("aprovar")}
         >
@@ -58,6 +59,7 @@ export default function DetalhesCandidato({
         </button>
 
         <button
+          type="button"
           className="btn-reprovar"
           onClick={() => abrirModal("reprovar")}
         >

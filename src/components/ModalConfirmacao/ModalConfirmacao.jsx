@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 export default function ModalConfirmacao({
   aberto,
   acao,
@@ -5,6 +7,22 @@ export default function ModalConfirmacao({
   fechar,
   confirmar,
 }) {
+  useEffect(() => {
+    if (!aberto || !selecionado) return;
+
+    function fecharComEscape(event) {
+      if (event.key === "Escape") {
+        fechar();
+      }
+    }
+
+    document.addEventListener("keydown", fecharComEscape);
+
+    return () => {
+      document.removeEventListener("keydown", fecharComEscape);
+    };
+  }, [aberto, selecionado, fechar]);
+
   if (!aberto || !selecionado) return null;
 
   return (
@@ -14,9 +32,12 @@ export default function ModalConfirmacao({
     >
       <div
         className="avaliacao-curriculos__modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-modal-confirmacao"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2>
+        <h2 id="titulo-modal-confirmacao">
           {acao === "aprovar"
             ? "Confirmar Aprovação"
             : "Confirmar Reprovação"}

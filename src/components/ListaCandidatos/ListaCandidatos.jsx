@@ -4,22 +4,28 @@ export default function ListaCandidatos({
   setSelecionado,
 }) {
   return (
-    <aside className="candidatos">
+    <aside className="avaliacao-curriculos__lista">
       <h3>Candidatos</h3>
 
       {candidatos.map((candidato) => (
-        <div
+        <button
           key={candidato.id}
+          type="button"
           className={`avaliacao-curriculos__card ${
             selecionado?.id === candidato.id
               ? "avaliacao-curriculos__card--ativo"
               : ""
           }`}
           onClick={() => setSelecionado(candidato)}
+          aria-pressed={selecionado?.id === candidato.id}
         >
-          <h4>{candidato.nome}</h4>
+          <span className="avaliacao-curriculos__card-nome">
+            {candidato.nome}
+          </span>
 
-          <p>{candidato.cargo}</p>
+          <span className="avaliacao-curriculos__card-cargo">
+            {candidato.cargo}
+          </span>
 
           <span
             className={`avaliacao-curriculos__status ${
@@ -32,7 +38,7 @@ export default function ListaCandidatos({
           >
             {candidato.status}
           </span>
-        </div>
+        </button>
       ))}
     </aside>
   );

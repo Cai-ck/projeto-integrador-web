@@ -31,6 +31,7 @@
   line-height: 1.7;
   margin-bottom: 24px;
 }
+
 .avaliacao-curriculos .avaliacao-curriculos__acoes-topo {
   display: flex;
   align-items: center;
@@ -63,6 +64,14 @@
 .avaliacao-curriculos .candidatos {
   flex: 0 0 380px;
   max-width: 100%;
+  min-width: 0;
+}
+
+.avaliacao-curriculos .avaliacao-curriculos__lista {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
 }
 
 .avaliacao-curriculos .candidatos h3 {
@@ -71,20 +80,29 @@
   font-size: 1.7rem;
 }
 
-.avaliacao-curriculos .avaliacao-curriculos__card,
-.avaliacao-curriculos .candidatos > div > div,
-.avaliacao-curriculos .candidatos article {
+.avaliacao-curriculos .avaliacao-curriculos__card {
   background: #fff;
   border: 1px solid #dde6ef;
   border-radius: 18px;
+
   padding: 22px 24px;
   min-height: 125px;
   margin-bottom: 16px;
+
+  width: 100%;
+  box-sizing: border-box;
+
   cursor: pointer;
 
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
+
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  color: inherit;
 
   transition: all 0.25s ease;
 }
@@ -99,17 +117,19 @@
   background: #f6fffd;
 }
 
-.avaliacao-curriculos .avaliacao-curriculos__card h4 {
+.avaliacao-curriculos .avaliacao-curriculos__card-nome {
+  display: block;
   color: #243b5e;
   margin-bottom: 8px;
   font-size: 1.35rem;
+  font-weight: 700;
 }
 
-.avaliacao-curriculos .avaliacao-curriculos__card p {
+.avaliacao-curriculos .avaliacao-curriculos__card-cargo {
+  display: block;
   color: #61748e;
   margin-bottom: 8px;
 }
-
 
 .avaliacao-curriculos .avaliacao-curriculos__status {
   font-weight: 700;
@@ -229,6 +249,7 @@
   background: #ffffff;
   width: 100%;
   max-width: 500px;
+  box-sizing: border-box;
 
   padding: 30px;
   border-radius: 20px;
@@ -278,42 +299,6 @@
   cursor: pointer;
 }
 
-.avaliacao-curriculos .barra-pesquisa {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.avaliacao-curriculos .barra-pesquisa input {
-  flex: 1;
-  min-width: 0;
-  height: 50px;
-
-  border: 1px solid #d6e0ea;
-  border-radius: 10px;
-
-  padding: 0 16px;
-}
-
-.avaliacao-curriculos .barra-pesquisa button {
-  background: #2f5f96;
-  color: white;
-
-  border: none;
-  border-radius: 10px;
-
-  padding: 0 25px;
-
-  cursor: pointer;
-  font-weight: 600;
-
-  transition: 0.3s;
-}
-
-.avaliacao-curriculos .barra-pesquisa button:hover {
-  background: #244c79;
-}
-
 .avaliacao-curriculos
 :is(button, a, input, [tabindex]):focus-visible {
   outline: 3px solid #2f5f96;
@@ -351,15 +336,13 @@
 .avaliacao-curriculos__pagina span,
 
 .avaliacao-curriculos--fonte-grande
-.avaliacao-curriculos__pagina strong,
-
-.avaliacao-curriculos--fonte-grande
 .avaliacao-curriculos__pagina h3,
 
 .avaliacao-curriculos--fonte-grande
 .avaliacao-curriculos__pagina h4 {
   font-size: 1.15em;
 }
+
 
 @media (max-width: 1024px) {
   .avaliacao-curriculos .layout {
@@ -373,6 +356,7 @@
 
   .avaliacao-curriculos .detalhes {
     width: 100%;
+    box-sizing: border-box;
     min-height: auto;
   }
 }
@@ -401,19 +385,15 @@
     font-size: 28px;
   }
 
-  .avaliacao-curriculos .barra-pesquisa {
-    flex-direction: column;
-  }
-
-  .avaliacao-curriculos .barra-pesquisa button {
-    min-height: 45px;
-  }
-
   .avaliacao-curriculos .detalhes {
     padding: 24px;
   }
 
   .avaliacao-curriculos .avaliacao-curriculos__modal {
     padding: 24px;
+  }
+
+  .avaliacao-curriculos .modal-botoes {
+    flex-wrap: wrap;
   }
 }

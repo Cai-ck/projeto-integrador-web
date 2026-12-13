@@ -14,9 +14,11 @@ import Footer from "../../components/Footer/Footer";
 
 export default function AvaliacaoCurriculos() {
   const [candidatos, setCandidatos] = useState(candidatosIniciais);
+
   const [selecionadoId, setSelecionadoId] = useState(
     candidatosIniciais[0]?.id ?? null
   );
+
   const [modalAberto, setModalAberto] = useState(false);
   const [acao, setAcao] = useState("");
   const [pesquisa, setPesquisa] = useState("");
@@ -28,16 +30,20 @@ export default function AvaliacaoCurriculos() {
   const candidatosFiltrados = candidatos.filter((candidato) => {
     const nome = (candidato.nome ?? "").toLowerCase();
     const cargo = (candidato.cargo ?? "").toLowerCase();
+
     return nome.includes(termo) || cargo.includes(termo);
   });
 
   const selecionado =
-    candidatosFiltrados.find((candidato) => candidato.id === selecionadoId) ??
+    candidatosFiltrados.find(
+      (candidato) => candidato.id === selecionadoId
+    ) ??
     candidatosFiltrados[0] ??
     null;
 
   const abrirModal = (tipo) => {
     if (tipo !== "aprovar" && tipo !== "reprovar") return;
+
     setAcao(tipo);
     setModalAberto(true);
   };
@@ -47,7 +53,8 @@ export default function AvaliacaoCurriculos() {
       return;
     }
 
-    const novoStatus = acao === "aprovar" ? "Aprovado" : "Reprovado";
+    const novoStatus =
+      acao === "aprovar" ? "Aprovado" : "Reprovado";
 
     setCandidatos((prev) =>
       prev.map((candidato) =>
@@ -75,13 +82,13 @@ export default function AvaliacaoCurriculos() {
       <main className="avaliacao-curriculos__pagina">
         <p className="subtitulo">ÁREA DO RH</p>
 
-        <h2 className="avaliacao-curriculos__titulo">
+        <h1 className="avaliacao-curriculos__titulo">
           Avaliação de Currículos
-        </h2>
+        </h1>
 
         <p className="descricao">
-          Analise os currículos recebidos e decida quais candidatos avançarão
-          para as próximas etapas do processo seletivo.
+          Analise os currículos recebidos e decida quais candidatos
+          avançarão para as próximas etapas do processo seletivo.
         </p>
 
         <div className="avaliacao-curriculos__acoes-topo">
@@ -109,9 +116,9 @@ export default function AvaliacaoCurriculos() {
             <ListaCandidatos
               candidatos={candidatosFiltrados}
               selecionado={selecionado}
-              setSelecionado={(candidato) =>
-                setSelecionadoId(candidato?.id ?? null)
-              }
+              setSelecionado={(candidato) => {
+                setSelecionadoId(candidato?.id ?? null);
+              }}
             />
           </div>
 
