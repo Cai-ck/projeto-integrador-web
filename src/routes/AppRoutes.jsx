@@ -5,7 +5,9 @@ import CandidateProcessesPage from '../pages/CandidateProcesses/CandidateProcess
 import AdminDashboard from '../pages/AdminDashboard/AdminDashboard'
 import RecruiterDashboard from '../pages/RecruiterDashboard/RecruiterDashboard'
 import NotFoundPage from '../pages/NotFound/NotFoundPage'
+import CurriculosPage from "../pages/Curriculos/CurriculosPage";
 import PerfilCandidato from "../pages/PerfilCandidato/PerfilCandidato"
+
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -48,9 +50,15 @@ export default function AppRoutes() {
           path={PATHS.RECRUITER_DASHBOARD}
           element={<RecruiterDashboard onRoleChange={handleManagementRoleChange} />}
         />
+        {/* curriculos */}
+         <Route
+          path={PATHS.HR_RESUMES}
+          element={<CurriculosPage />}
+        />
         {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
+    
   )
 }
