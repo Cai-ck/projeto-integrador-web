@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 const LETRAS_ALTERNATIVAS = ['A', 'B', 'C', 'D', 'E'];
 
 export function useTecladoProva({
   ativo = true,
   modalAberto = false,
+  ajudaAberta = false,
   onFecharModal,
   modalRef,
   onSelecionarAlternativa,
@@ -14,6 +15,12 @@ export function useTecladoProva({
   ehUltimaQuestao = false,
   onAlternarAjuda,
 }) {
+  const onFecharModalRef = useRef(onFecharModal); 
+
+  useEffect(() => {
+    onFecharModalRef.current = onFecharModal;
+  }, [onFecharModal]);
+
   useEffect(() => {
     if (!modalAberto || !modalRef?.current) return;
 
@@ -27,9 +34,9 @@ export function useTecladoProva({
     }
 
     const handleModalKeyDown = (e) => {
-      if (e.key === 'Escape' && onFecharModal) {
+      if (e.key === 'Escape' && onFecharModalRef.current) { 
         e.preventDefault();
-        onFecharModal();
+        onFecharModalRef.current();
         return;
       }
 
@@ -49,7 +56,7 @@ export function useTecladoProva({
 
     document.addEventListener('keydown', handleModalKeyDown);
     return () => document.removeEventListener('keydown', handleModalKeyDown);
-  }, [modalAberto, modalRef, onFecharModal]);
+  }, [modalAberto, modalRef]);
 
   useEffect(() => {
     if (!ativo) return;
@@ -58,13 +65,14 @@ export function useTecladoProva({
       const tag = e.target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-      if (modalAberto) return;
-
       if (e.altKey && e.key.toLowerCase() === 'h' && onAlternarAjuda) {
+        if (modalAberto) return;
         e.preventDefault();
         onAlternarAjuda();
         return;
       }
+
+      if (modalAberto || ajudaAberta) return;
 
       if (e.altKey && e.key === 'ArrowRight' && onAvancar) {
         e.preventDefault();
@@ -109,6 +117,7 @@ export function useTecladoProva({
   }, [
     ativo,
     modalAberto,
+    ajudaAberta,
     onSelecionarAlternativa,
     onAvancar,
     onVoltar,

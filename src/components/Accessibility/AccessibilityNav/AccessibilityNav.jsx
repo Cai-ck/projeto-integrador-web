@@ -84,7 +84,7 @@ export function AccessibilityNav({
           aria-label="Abrir guia de atalhos de teclado (Alt + H)"
           title="Guia de navegação por teclado (Alt + H)"
         >
-          <span>⌨️ Atalhos de Teclado</span>
+          <span><span aria-hidden="true">⌨️</span> Atalhos de Teclado</span>
         </button>
       )}
 

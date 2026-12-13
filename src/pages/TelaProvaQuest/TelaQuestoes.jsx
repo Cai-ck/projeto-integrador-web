@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'; 
 import Header from '../../components/Header/Header';
-import { AccessibilityNav } from '../../components/Accessibility/AccessibilityNav';
-import { useTecladoProva } from '../../components/Accessibility/useTecladoProva';
+import { AccessibilityNav } from '../../components/Accessibility/AccessibilityNav/AccessibilityNav';
+import { useTecladoProva } from './useTecladoProva';
 import './TelaQuestoes.css';
 
 const QUESTOES_EXEMPLO = Array.from({ length: 12 }, (_, i) => ({
@@ -56,6 +56,7 @@ export function TelaQuestoes({ onEnviarProva }) {
   const alternativasRefs = useRef([]);
   const modalConfirmacaoRef = useRef(null);
   const modalTempoRef = useRef(null);
+  const btnEnviarRef = useRef(null);
 
   const respostasRef = useRef(respostas);
   useEffect(() => {
@@ -81,29 +82,21 @@ export function TelaQuestoes({ onEnviarProva }) {
     return () => clearInterval(intervalo);
   }, [provaFinalizada]);
 
-  useEffect(() => {
+ useEffect(() => {
     if (provaFinalizada || tempoRestante > 0) return;
 
     const timerEnvio = setTimeout(() => {
       setProvaFinalizada(true);
+      setAjudaAberta(false);
       setMostrarModalConfirmacao(false);
       setMostrarModalTempoEsgotado(true);
       setAnuncioLeitor(
         'Tempo esgotado! Suas respostas foram enviadas automaticamente.'
       );
-
-      if (onEnviarProva) {
-        onEnviarProva(respostasRef.current);
-      } else {
-        console.log(
-          'Tempo esgotado! Prova enviada automaticamente do jeito que está:',
-          respostasRef.current
-        );
-      }
     }, 0);
 
     return () => clearTimeout(timerEnvio);
-  }, [tempoRestante, provaFinalizada, onEnviarProva]);
+  }, [tempoRestante, provaFinalizada]);
 
   const navegarParaQuestao = (novoIndice) => {
     if (provaFinalizada || novoIndice < 0 || novoIndice >= totalQuestoes) return;
@@ -185,9 +178,10 @@ export function TelaQuestoes({ onEnviarProva }) {
     setMostrarModalConfirmacao(true);
   };
 
-  const fecharModalConfirmacao = () => {
+  const fecharModalConfirmacao = useCallback(() => {
     setMostrarModalConfirmacao(false);
-  };
+    setTimeout(() => btnEnviarRef.current?.focus(), 0); 
+  }, []);
 
   const confirmarEnvio = () => {
     setMostrarModalConfirmacao(false);
@@ -195,28 +189,27 @@ export function TelaQuestoes({ onEnviarProva }) {
     setAnuncioLeitor('Prova enviada com sucesso.');
     if (onEnviarProva) {
       onEnviarProva(respostas);
-    } else {
-      console.log('Respostas enviadas definitivamente:', respostas);
     }
   };
 
- const fecharModalTempoEsgotado = () => {
+ const fecharModalTempoEsgotado = () => { 
     setMostrarModalTempoEsgotado(false);
+    if (onEnviarProva) {
+      onEnviarProva(respostasRef.current);
+    }
   };
 
   const abrirAjuda = useCallback(() => setAjudaAberta(true), []); 
   const fecharAjuda = useCallback(() => setAjudaAberta(false), []); 
   const alternarAjuda = useCallback(() => setAjudaAberta((prev) => !prev), []); 
 
-  const algumModalAberto =
-    mostrarModalConfirmacao || mostrarModalTempoEsgotado || ajudaAberta;
+  const outroModalAberto = mostrarModalConfirmacao || mostrarModalTempoEsgotado;
 
   useTecladoProva({
     ativo: !provaFinalizada,
-    modalAberto: algumModalAberto,
-    onFecharModal: () => {
-      if (mostrarModalConfirmacao) fecharModalConfirmacao();
-    },
+    modalAberto: outroModalAberto, 
+    ajudaAberta, 
+    onFecharModal: fecharModalConfirmacao, 
     modalRef: mostrarModalConfirmacao
       ? modalConfirmacaoRef
       : mostrarModalTempoEsgotado
@@ -227,7 +220,7 @@ export function TelaQuestoes({ onEnviarProva }) {
     onVoltar: irParaAnterior,
     onAbrirConfirmacaoEnvio: handleClicarEnviar,
     ehUltimaQuestao,
-    onAlternarAjuda: alternarAjuda, 
+    onAlternarAjuda: alternarAjuda,
   });
 
   const letraSelecionadaAtual = respostas[questaoAtual.id];
@@ -350,6 +343,7 @@ export function TelaQuestoes({ onEnviarProva }) {
 
             {ehUltimaQuestao ? (
               <button
+                ref={btnEnviarRef}
                 type="button"
                 className="btn-enviar-prova"
                 onClick={handleClicarEnviar}
