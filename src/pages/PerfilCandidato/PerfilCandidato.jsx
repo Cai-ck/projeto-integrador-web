@@ -9,6 +9,14 @@ import './PerfilCandidato.css';
 const STORAGE_KEY = 'mainrh_perfil_candidato';
 const FIELD_ORDER = ['nome', 'email', 'telefone', 'dataNascimento'];
 
+function readStorageItem(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
 function formatSpokenEmail(raw = '') {
   return raw
     .toLowerCase()
@@ -39,8 +47,8 @@ function formatSpokenDate(raw = '') {
 }
 
 export function PerfilCandidato() {
-  const [perfil, setPerfil] = useState(() => {
-    const salvo = localStorage.getItem(STORAGE_KEY);
+  const [perfil, setPerfil] = useState(() => { 
+    const salvo = readStorageItem(STORAGE_KEY);
     if (salvo) {
       try {
         const parsed = JSON.parse(salvo);
@@ -87,7 +95,7 @@ export function PerfilCandidato() {
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
-    if (!localStorage.getItem(STORAGE_KEY)) {
+    if (!readStorageItem(STORAGE_KEY)) {
       persistirPerfil(perfil);
     }
   }, [perfil, persistirPerfil]);
@@ -99,7 +107,7 @@ export function PerfilCandidato() {
 
   const handleSenhaChange = (e) => {
     const { name, value } = e.target;
-    setSenhas((prev) => ({ ...prev, [name]: value }));
+    setSenhas((prev) => ({ ...prev, [name]: value })); 
   };
 
   const handleAtualizarSenha = useCallback(
@@ -284,12 +292,13 @@ export function PerfilCandidato() {
                 ref={nomeInputRef}
                 type="text"
                 name="nome"
+                aria-label="Nome do candidato"
                 value={perfil.nome}
                 onChange={handlePerfilChange}
                 className="input-edit-nome"
               />
             ) : (
-              <h2 className="candidato-nome">{perfil.nome}</h2>
+              <h1 className="candidato-nome">{perfil.nome}</h1>
             )}
 
             <button
@@ -303,9 +312,10 @@ export function PerfilCandidato() {
 
           <div className="perfil-info-list">
             <div className="info-group">
-              <label>Email</label>
+              <label htmlFor="perfil-email">Email</label>
               {isEditing ? (
                 <input
+                  id="perfil-email"
                   ref={emailInputRef}
                   type="email"
                   name="email"
@@ -314,14 +324,15 @@ export function PerfilCandidato() {
                   className="input-field"
                 />
               ) : (
-                <p>{perfil.email}</p>
+                <p id="perfil-email">{perfil.email}</p>
               )}
             </div>
 
             <div className="info-group">
-              <label>Telefone</label>
+              <label htmlFor="perfil-telefone">Telefone</label>
               {isEditing ? (
                 <input
+                  id="perfil-telefone"
                   ref={telefoneInputRef}
                   type="tel"
                   name="telefone"
@@ -330,14 +341,15 @@ export function PerfilCandidato() {
                   className="input-field"
                 />
               ) : (
-                <p>{perfil.telefone}</p>
+                <p id="perfil-telefone">{perfil.telefone}</p>
               )}
             </div>
 
             <div className="info-group">
-              <label>Data de Nascimento</label>
+              <label htmlFor="perfil-data-nascimento">Data de Nascimento</label>
               {isEditing ? (
                 <input
+                  id="perfil-data-nascimento"
                   ref={nascimentoInputRef}
                   type="text"
                   name="dataNascimento"
@@ -346,7 +358,7 @@ export function PerfilCandidato() {
                   className="input-field"
                 />
               ) : (
-                <p>{perfil.dataNascimento}</p>
+                <p id="perfil-data-nascimento">{perfil.dataNascimento}</p>
               )}
             </div>
           </div>
@@ -355,10 +367,14 @@ export function PerfilCandidato() {
             <button
               type="button"
               className="accordion-toggle"
+              aria-expanded={showPasswordSection}
               onClick={() => setShowPasswordSection((prev) => !prev)}
             >
               <span>Trocar Senha</span>
-              <span className={`arrow ${showPasswordSection ? 'up' : 'down'}`}>
+              <span
+                className={`arrow ${showPasswordSection ? 'up' : 'down'}`}
+                aria-hidden="true"
+              >
                 {showPasswordSection ? '▲' : '▼'}
               </span>
             </button>
@@ -368,7 +384,8 @@ export function PerfilCandidato() {
                 <input
                   type="password"
                   name="atual"
-                  placeholder="Senha Atual"
+                  aria-label="Senha Atual"
+                  placeholder="Senha Atual"  
                   value={senhas.atual}
                   onChange={handleSenhaChange}
                   className="input-field"
@@ -376,6 +393,7 @@ export function PerfilCandidato() {
                 <input
                   type="password"
                   name="nova"
+                  aria-label="Senha Nova"
                   placeholder="Senha Nova"
                   value={senhas.nova}
                   onChange={handleSenhaChange}
@@ -385,6 +403,7 @@ export function PerfilCandidato() {
                   <input
                     type="password"
                     name="confirmar"
+                    aria-label="Confirmar Senha"
                     placeholder="Confirmar Senha"
                     value={senhas.confirmar}
                     onChange={handleSenhaChange}
