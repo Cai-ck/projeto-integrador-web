@@ -21,10 +21,8 @@ export function TelaProva({ onIniciarProva, onVoltar }) {
 
   useTecladoProva({
     ativo: true,
-    modalAberto: ajudaAberta,
-    onVoltar,
-    onAbrirConfirmacaoEnvio: onIniciarProva,
-    ehUltimaQuestao: true,
+    modalAberto: false,
+    ajudaAberta,
     onAlternarAjuda: alternarAjuda,
   });
 
