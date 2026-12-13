@@ -5,7 +5,9 @@ import CandidateProcessesPage from '../pages/CandidateProcesses/CandidateProcess
 import AdminDashboard from '../pages/AdminDashboard/AdminDashboard'
 import RecruiterDashboard from '../pages/RecruiterDashboard/RecruiterDashboard'
 import NotFoundPage from '../pages/NotFound/NotFoundPage'
-import { TelaProva } from '../pages/TelaProva/TelaProva'
+import CurriculosPage from "../pages/Curriculos/CurriculosPage";
+import PerfilCandidato from "../pages/PerfilCandidato/PerfilCandidato"
+import { TelaProva } from '../pages/TelaProva/TelaProva' 
 import { TelaQuestoes } from '../pages/TelaProvaQuest/TelaQuestoes'
 
 function ScrollToTop() {
@@ -63,6 +65,7 @@ export default function AppRoutes() {
         <Route path={PATHS.HOME} element={<Navigate to={PATHS.CANDIDATE_PROCESSES} replace />} />
 
         {/* Candidato */}
+        <Route path={PATHS.CANDIDATE_PROFILE} element={<PerfilCandidato/>} />
         <Route path={PATHS.CANDIDATE_PROCESSES} element={<CandidateProcessesPage />} />
         <Route path={PATHS.EXAM_NOTICE} element={<TelaProvaRoute />} /> 
         <Route path={PATHS.EXAM_QUESTIONS} element={<TelaQuestoesRoute />} /> 
@@ -76,10 +79,15 @@ export default function AppRoutes() {
           path={PATHS.RECRUITER_DASHBOARD}
           element={<RecruiterDashboard onRoleChange={handleManagementRoleChange} />}
         />
-
+        {/* curriculos */}
+         <Route
+          path={PATHS.HR_RESUMES}
+          element={<CurriculosPage />}
+        />
         {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
+    
   )
 }
