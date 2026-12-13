@@ -1,0 +1,55 @@
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { PATHS } from './paths'
+import CandidateProcessesPage from '../pages/CandidateProcesses/CandidateProcessesPage'
+import AdminDashboard from '../pages/AdminDashboard/AdminDashboard'
+import RecruiterDashboard from '../pages/RecruiterDashboard/RecruiterDashboard'
+import NotFoundPage from '../pages/NotFound/NotFoundPage'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname])
+
+  return null
+}
+
+export default function AppRoutes() {
+  const navigate = useNavigate()
+
+  function handleManagementRoleChange(nextRole) {
+    if (nextRole === 'admin') {
+      navigate(PATHS.ADMIN_DASHBOARD)
+    } else if (nextRole === 'recruiter') {
+      navigate(PATHS.RECRUITER_DASHBOARD)
+    }
+  }
+
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* Público */}
+        <Route path={PATHS.HOME} element={<Navigate to={PATHS.CANDIDATE_PROCESSES} replace />} />
+
+        {/* Candidato */}
+        <Route path={PATHS.CANDIDATE_PROCESSES} element={<CandidateProcessesPage />} />
+
+        {/* Gestão */}
+        <Route
+          path={PATHS.ADMIN_DASHBOARD}
+          element={<AdminDashboard onRoleChange={handleManagementRoleChange} />}
+        />
+        <Route
+          path={PATHS.RECRUITER_DASHBOARD}
+          element={<RecruiterDashboard onRoleChange={handleManagementRoleChange} />}
+        />
+
+        {/* Fallback */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
+  )
+}
