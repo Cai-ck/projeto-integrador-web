@@ -58,13 +58,13 @@ export function useTecladoProva({
       const tag = e.target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
+      if (modalAberto) return;
+
       if (e.altKey && e.key.toLowerCase() === 'h' && onAlternarAjuda) {
         e.preventDefault();
         onAlternarAjuda();
         return;
       }
-
-      if (modalAberto) return;
 
       if (e.altKey && e.key === 'ArrowRight' && onAvancar) {
         e.preventDefault();

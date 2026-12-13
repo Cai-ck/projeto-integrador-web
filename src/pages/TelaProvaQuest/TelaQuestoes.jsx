@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react'; 
 import Header from '../../components/Header/Header';
 import { AccessibilityNav } from '../../components/Accessibility/AccessibilityNav';
 import { useTecladoProva } from '../../components/Accessibility/useTecladoProva';
@@ -200,9 +200,13 @@ export function TelaQuestoes({ onEnviarProva }) {
     }
   };
 
-  const fecharModalTempoEsgotado = () => {
+ const fecharModalTempoEsgotado = () => {
     setMostrarModalTempoEsgotado(false);
   };
+
+  const abrirAjuda = useCallback(() => setAjudaAberta(true), []); 
+  const fecharAjuda = useCallback(() => setAjudaAberta(false), []); 
+  const alternarAjuda = useCallback(() => setAjudaAberta((prev) => !prev), []); 
 
   const algumModalAberto =
     mostrarModalConfirmacao || mostrarModalTempoEsgotado || ajudaAberta;
@@ -223,7 +227,7 @@ export function TelaQuestoes({ onEnviarProva }) {
     onVoltar: irParaAnterior,
     onAbrirConfirmacaoEnvio: handleClicarEnviar,
     ehUltimaQuestao,
-    onAlternarAjuda: () => setAjudaAberta((prev) => !prev),
+    onAlternarAjuda: alternarAjuda, 
   });
 
   const letraSelecionadaAtual = respostas[questaoAtual.id];
@@ -234,13 +238,13 @@ export function TelaQuestoes({ onEnviarProva }) {
 
   return (
     <div className="tela-questoes-container a11y-scope">
-      <AccessibilityNav
+    <AccessibilityNav
         conteudoPrincipalId="questao-principal"
         anuncio={anuncioFinal}
         atalhos={ATALHOS_TELA_QUESTOES}
         abertoExternamente={ajudaAberta}
-        onAbrirExterno={() => setAjudaAberta(true)}
-        onFecharExterno={() => setAjudaAberta(false)}
+        onAbrirExterno={abrirAjuda} 
+        onFecharExterno={fecharAjuda} 
       />
 
       <Header />

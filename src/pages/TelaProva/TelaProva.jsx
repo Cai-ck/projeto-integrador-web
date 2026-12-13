@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import Header from '../../components/Header/Header';
 import { AccessibilityNav } from '../../components/Accessibility/AccessibilityNav';
 import { useTecladoProva } from '../../components/Accessibility/useTecladoProva';
@@ -15,13 +15,17 @@ const ATALHOS_TELA_AVISO = [
 export function TelaProva({ onIniciarProva, onVoltar }) {
   const [ajudaAberta, setAjudaAberta] = useState(false);
 
+  const abrirAjuda = useCallback(() => setAjudaAberta(true), []);
+  const fecharAjuda = useCallback(() => setAjudaAberta(false), []);
+  const alternarAjuda = useCallback(() => setAjudaAberta((prev) => !prev), []);
+
   useTecladoProva({
     ativo: true,
     modalAberto: ajudaAberta,
     onVoltar,
     onAbrirConfirmacaoEnvio: onIniciarProva,
     ehUltimaQuestao: true,
-    onAlternarAjuda: () => setAjudaAberta((prev) => !prev),
+    onAlternarAjuda: alternarAjuda,
   });
 
   return (
@@ -31,8 +35,8 @@ export function TelaProva({ onIniciarProva, onVoltar }) {
         anuncio="Tela de aviso da avaliação online de Backend carregada. Use Tab para navegar e Enter para confirmar."
         atalhos={ATALHOS_TELA_AVISO}
         abertoExternamente={ajudaAberta}
-        onAbrirExterno={() => setAjudaAberta(true)}
-        onFecharExterno={() => setAjudaAberta(false)}
+        onAbrirExterno={abrirAjuda}
+        onFecharExterno={fecharAjuda}
       />
 
       <Header />
