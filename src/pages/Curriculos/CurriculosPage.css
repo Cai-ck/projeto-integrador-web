@@ -136,7 +136,7 @@
 }
 
 .avaliacao-curriculos .aprovado {
-  color: #1e7e34,;
+  color: #1e7e34;
 }
 
 .avaliacao-curriculos .reprovado {
@@ -333,12 +333,7 @@
 .avaliacao-curriculos__pagina button,
 
 .avaliacao-curriculos--fonte-grande
-
-.avaliacao-curriculos--fonte-grande
-.avaliacao-curriculos__pagina h3,
-
-.avaliacao-curriculos--fonte-grande
-.avaliacao-curriculos__pagina h4 {
+.avaliacao-curriculos__pagina h2 {
   font-size: 1.15em;
 }
 

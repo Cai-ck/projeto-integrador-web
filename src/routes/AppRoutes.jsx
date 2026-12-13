@@ -56,7 +56,6 @@ export default function AppRoutes() {
         {/* Fallback */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      
     </>
     
   )
