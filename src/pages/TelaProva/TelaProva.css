@@ -155,6 +155,29 @@
   background-color: #183A64;
 }
 
+/* BOTÃO FONTE GRANDE */
+
+.mainrh-candidate-processes__font-button {
+  background-color: #244e82;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mainrh-candidate-processes__font-button:hover {
+  background-color: #183b65;
+}
+
+.mainrh-candidate-processes__font-button:focus-visible {
+  outline: 3px solid #00b894;
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .tela-prova-container .aviso-card {
     padding: 24px 20px;

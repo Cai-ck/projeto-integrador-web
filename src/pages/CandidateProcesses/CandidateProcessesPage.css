@@ -278,6 +278,52 @@
   border-color: var(--mainrh-blue-hover);
 }
 
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__main {
+  font-size: 1.2rem;
+}
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__title {
+  font-size: 2.6em;
+}
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__kicker {
+  font-size: 0.95em;
+}
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__main p,
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__main label,
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__main input,
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__main button,
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__main h2 {
+  font-size: 1.15em;
+}
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__stat-label {
+  font-size: 1.15em;
+}
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__stat-value {
+  font-size: 2em;
+}
+
+.mainrh-candidate-processes.fonte-grande
+.mainrh-candidate-processes__notice-content {
+  font-size: 1.15em;
+}
 @media (max-width: 960px) {
   .mainrh-candidate-processes__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
