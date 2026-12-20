@@ -47,6 +47,7 @@ export function TelaQuestoes({ onEnviarProva }) {
   const [tentouEnviarIncompleto, setTentouEnviarIncompleto] = useState(false);
   const [mostrarModalConfirmacao, setMostrarModalConfirmacao] = useState(false);
   const [mostrarModalTempoEsgotado, setMostrarModalTempoEsgotado] = useState(false);
+  const [mostrarModalSucesso, setMostrarModalSucesso] = useState(false);
   const [ajudaAberta, setAjudaAberta] = useState(false);
   const [tempoRestante, setTempoRestante] = useState(TEMPO_TOTAL_SEGUNDOS);
   const [provaFinalizada, setProvaFinalizada] = useState(false);
@@ -56,6 +57,7 @@ export function TelaQuestoes({ onEnviarProva }) {
   const alternativasRefs = useRef([]);
   const modalConfirmacaoRef = useRef(null);
   const modalTempoRef = useRef(null);
+  const modalSucessoRef = useRef(null);
   const btnEnviarRef = useRef(null);
 
   const respostasRef = useRef(respostas);
@@ -186,11 +188,16 @@ export function TelaQuestoes({ onEnviarProva }) {
   const confirmarEnvio = () => {
     setMostrarModalConfirmacao(false);
     setProvaFinalizada(true);
-    setAnuncioLeitor('Prova enviada com sucesso.');
-    if (onEnviarProva) {
-      onEnviarProva(respostas);
-    }
+    setMostrarModalSucesso(true);
+    setAnuncioLeitor('Parabéns! Sua prova foi enviada com sucesso.');
   };
+
+  const fecharModalSucesso = () => {
+    setMostrarModalSucesso(false);
+    if (onEnviarProva) {
+      onEnviarProva(respostasRef.current);
+    }
+  };  
 
  const fecharModalTempoEsgotado = () => { 
     setMostrarModalTempoEsgotado(false);
@@ -203,7 +210,7 @@ export function TelaQuestoes({ onEnviarProva }) {
   const fecharAjuda = useCallback(() => setAjudaAberta(false), []); 
   const alternarAjuda = useCallback(() => setAjudaAberta((prev) => !prev), []); 
 
-  const outroModalAberto = mostrarModalConfirmacao || mostrarModalTempoEsgotado;
+  const outroModalAberto = mostrarModalConfirmacao || mostrarModalTempoEsgotado || mostrarModalSucesso;
 
   useTecladoProva({
     ativo: !provaFinalizada,
@@ -214,6 +221,8 @@ export function TelaQuestoes({ onEnviarProva }) {
       ? modalConfirmacaoRef
       : mostrarModalTempoEsgotado
       ? modalTempoRef
+      : mostrarModalSucesso
+      ? modalSucessoRef
       : null,
     onSelecionarAlternativa: selecionarAlternativa,
     onAvancar: irParaProxima,
@@ -487,8 +496,35 @@ export function TelaQuestoes({ onEnviarProva }) {
           </div>
         </div>
       )}
+
+      {mostrarModalSucesso && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-sucesso-titulo"
+        >
+          <div className="modal-box modal-sucesso" ref={modalSucessoRef}>
+            <h3 id="modal-sucesso-titulo" className="modal-sucesso-titulo">
+              Parabéns! Prova enviada com sucesso
+            </h3>
+            <p className="modal-mensagem">
+              Suas respostas foram registradas com segurança. Acompanhe os próximos passos pela tela de processos seletivos.
+            </p>
+
+            <div className="modal-acoes">
+              <button
+                type="button"
+                className="btn-modal-confirmar"
+                onClick={fecharModalSucesso}
+              >
+                Voltar para os processos
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
-}  
-
-            
+}
+           
