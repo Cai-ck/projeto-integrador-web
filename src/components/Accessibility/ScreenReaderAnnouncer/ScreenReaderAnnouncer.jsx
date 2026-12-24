@@ -1,27 +1,43 @@
 import '../../../styles/accessibility.css'
 
 /**
- * Região live WAI-ARIA sempre montada no DOM para anúncios de leitor de tela.
- * Nunca renderizar condicionalmente para garantir detecção contínua por NVDA, Narrador e ChromeVox.
+ * Duas regiões live WAI-ARIA fixas e sempre montadas no DOM (polite e assertive),
+ * evitando mutar role/aria-live no mesmo nó para detecção confiável por leitores de tela.
  */
 export default function ScreenReaderAnnouncer({
+  politeMessage = '',
+  assertiveMessage = '',
   message = '',
   politeness = 'polite',
   announcement,
 }) {
-  const resolvedMessage = announcement?.message ?? message
-  const resolvedPoliteness =
+  const legacyMessage = announcement?.message ?? message
+  const legacyPoliteness =
     (announcement?.politeness ?? politeness) === 'assertive' ? 'assertive' : 'polite'
-  const role = resolvedPoliteness === 'assertive' ? 'alert' : 'status'
+
+  const resolvedPolite =
+    politeMessage || (legacyPoliteness === 'polite' ? legacyMessage : '')
+  const resolvedAssertive =
+    assertiveMessage || (legacyPoliteness === 'assertive' ? legacyMessage : '')
 
   return (
-    <div
-      className="mainrh-sr-only"
-      role={role}
-      aria-live={resolvedPoliteness}
-      aria-atomic="true"
-    >
-      {resolvedMessage}
-    </div>
+    <>
+      <div
+        className="mainrh-sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {resolvedPolite}
+      </div>
+      <div
+        className="mainrh-sr-only"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        {resolvedAssertive}
+      </div>
+    </>
   )
 }

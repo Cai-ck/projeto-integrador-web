@@ -1,10 +1,15 @@
 import { BrowserRouter } from 'react-router-dom'
+import { ScreenReaderAnnouncerProvider } from './contexts/ScreenReaderAnnouncerProvider'
+import RouteAnnouncer from './components/Accessibility/ScreenReaderAnnouncer/RouteAnnouncer'
 import AppRoutes from './routes/AppRoutes'
 
 function App() {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <ScreenReaderAnnouncerProvider>
+        <RouteAnnouncer />
+        <AppRoutes />
+      </ScreenReaderAnnouncerProvider>
     </BrowserRouter>
   )
 }

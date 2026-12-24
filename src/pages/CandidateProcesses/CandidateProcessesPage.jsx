@@ -6,7 +6,6 @@ import Filters from '../../components/Filters/Filters'
 import CandidateProcessCard from '../../components/CandidateProcessCard/CandidateProcessCard'
 import Pagination from '../../components/Pagination/Pagination'
 import ProcessDetailsModal from '../../components/ProcessDetailsModal/ProcessDetailsModal'
-import ScreenReaderAnnouncer from '../../components/Accessibility/ScreenReaderAnnouncer/ScreenReaderAnnouncer'
 import { useCandidateProcesses } from '../../hooks/useCandidateProcesses'
 import { useScreenReaderAnnouncer } from '../../hooks/useScreenReaderAnnouncer'
 import '../../styles/accessibility.css'
@@ -60,7 +59,7 @@ export default function CandidateProcessesPage({ onStartExam }) {
     handlePageChange,
   } = useCandidateProcesses()
 
-  const { announcement, announce, clearAnnouncement } = useScreenReaderAnnouncer()
+  const { announce, clearAnnouncement } = useScreenReaderAnnouncer()
   const [selectedProcess, setSelectedProcess] = useState(null)
   const [examNotice, setExamNotice] = useState(null)
   const resultsTopRef = useRef(null)
@@ -196,8 +195,6 @@ export default function CandidateProcessesPage({ onStartExam }) {
 
   return (
     <div className="mainrh-candidate-processes">
-      <ScreenReaderAnnouncer announcement={announcement} />
-
       <div
         className="mainrh-candidate-processes__shell"
         inert={isModalOpen}
