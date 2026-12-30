@@ -1,5 +1,6 @@
 import mainrhLogo from '../../assets/mainrh-logo.png'
 import './Header.css'
+import FontSizeToggle from '../Accessibility/FontSizeToggle/FontSizeToggle'
 
 /** Shared navigation. Page navigation and theme state belong to the parent. */
 export default function Header({
@@ -22,7 +23,8 @@ export default function Header({
       </a>
 
       <nav className="mainrh-header__actions" aria-label="Conta">
-        {authenticated ? (
+  <FontSizeToggle />
+  {authenticated ? (
           <>
             {profileHref && (
               <a className="mainrh-header__action" href={profileHref}>Meu perfil</a>
