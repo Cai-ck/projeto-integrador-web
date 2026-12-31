@@ -216,7 +216,11 @@ export function TelaQuestoes({ onEnviarProva }) {
     ativo: !provaFinalizada,
     modalAberto: outroModalAberto, 
     ajudaAberta, 
-    onFecharModal: fecharModalConfirmacao, 
+    onFecharModal: mostrarModalSucesso
+      ? fecharModalSucesso
+      : mostrarModalConfirmacao
+      ? fecharModalConfirmacao
+      : undefined,
     modalRef: mostrarModalConfirmacao
       ? modalConfirmacaoRef
       : mostrarModalTempoEsgotado
@@ -505,9 +509,9 @@ export function TelaQuestoes({ onEnviarProva }) {
           aria-labelledby="modal-sucesso-titulo"
         >
           <div className="modal-box modal-sucesso" ref={modalSucessoRef}>
-            <h3 id="modal-sucesso-titulo" className="modal-sucesso-titulo">
+            <h2 id="modal-sucesso-titulo" className="modal-sucesso-titulo">
               Parabéns! Prova enviada com sucesso
-            </h3>
+            </h2>
             <p className="modal-mensagem">
               Suas respostas foram registradas com segurança. Acompanhe os próximos passos pela tela de processos seletivos.
             </p>
