@@ -7,7 +7,6 @@ import SearchBar from "../../components/SearchBar/SearchBar";
 import ListaCandidatos from "./components/ListaCandidatos/ListaCandidatos";
 import DetalhesCandidato from "./components/DetalhesCandidato/DetalhesCandidato";
 import ModalConfirmacao from "./components/ModalConfirmacao/ModalConfirmacao";
-import ModalAcessibilidade from "./components/ModalAcessibilidade/ModalAcessibilidade";
 
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
@@ -22,8 +21,6 @@ export default function AvaliacaoCurriculos() {
   const [modalAberto, setModalAberto] = useState(false);
   const [acao, setAcao] = useState("");
   const [pesquisa, setPesquisa] = useState("");
-  const [modalAcessibilidade, setModalAcessibilidade] = useState(false);
-  const [fonteGrande, setFonteGrande] = useState(false);
 
   const termo = pesquisa.trim().toLowerCase();
 
@@ -72,11 +69,8 @@ export default function AvaliacaoCurriculos() {
   };
 
   return (
-    <div
-      className={`avaliacao-curriculos ${
-        fonteGrande ? "avaliacao-curriculos--fonte-grande" : ""
-      }`}
-    >
+    <div className="avaliacao-curriculos">
+
       <Header authenticated />
 
       <main className="avaliacao-curriculos__pagina">
@@ -90,18 +84,6 @@ export default function AvaliacaoCurriculos() {
           Analise os currículos recebidos e decida quais candidatos
           avançarão para as próximas etapas do processo seletivo.
         </p>
-
-        <div className="avaliacao-curriculos__acoes-topo">
-          <button
-            type="button"
-            className="perfil-btn"
-            aria-haspopup="dialog"
-            aria-expanded={modalAcessibilidade}
-            onClick={() => setModalAcessibilidade(true)}
-          >
-            Acessibilidade
-          </button>
-        </div>
 
         <SearchBar
           value={pesquisa}
@@ -142,13 +124,6 @@ export default function AvaliacaoCurriculos() {
           setAcao("");
         }}
         confirmar={confirmarAcao}
-      />
-
-      <ModalAcessibilidade
-        aberto={modalAcessibilidade}
-        fonteGrande={fonteGrande}
-        setFonteGrande={setFonteGrande}
-        fechar={() => setModalAcessibilidade(false)}
       />
     </div>
   );
